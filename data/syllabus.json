@@ -1,0 +1,3139 @@
+{
+  "version": "2026.1",
+  "examCode": "AZ-900",
+  "domains": [
+    {
+      "id": "cloud-concepts",
+      "title": "Describe Cloud Concepts",
+      "weightMin": 25,
+      "weightMax": 30,
+      "objectives": [
+        "Describe cloud computing",
+        "Describe the benefits of using cloud services",
+        "Describe cloud service types"
+      ]
+    },
+    {
+      "id": "architecture-services",
+      "title": "Describe Azure Architecture and Services",
+      "weightMin": 35,
+      "weightMax": 40,
+      "objectives": [
+        "Describe the core architectural components of Azure",
+        "Describe Azure compute and networking services",
+        "Describe Azure storage services",
+        "Describe Azure identity, access, and security"
+      ]
+    },
+    {
+      "id": "management-governance",
+      "title": "Describe Azure Management and Governance",
+      "weightMin": 30,
+      "weightMax": 35,
+      "objectives": [
+        "Describe cost management in Azure",
+        "Describe features and tools in Azure for governance and compliance",
+        "Describe features and tools for managing and deploying Azure resources",
+        "Describe monitoring tools in Azure"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "cloud-computing",
+      "domainId": "cloud-concepts",
+      "objective": "Describe cloud computing",
+      "title": "Cloud computing",
+      "summary": "The delivery of computing services such as compute, storage, networking and analytics over the internet.",
+      "facts": [
+        "Cloud computing delivers computing services (servers, storage, databases, networking, software, analytics) over the internet.",
+        "The cloud provider owns and maintains the physical infrastructure; the customer rents capacity instead of building a datacenter.",
+        "Typical benefits are faster provisioning, the ability to scale with demand, and paying only for what you use.",
+        "Compute power and storage are the two most fundamental resources that cloud services provide."
+      ],
+      "traps": [
+        "Cloud computing does not mean the customer stops being responsible for everything: data, devices, accounts and identities always remain the customer's responsibility.",
+        "Cloud computing is not limited to public cloud; private and hybrid deployments are also cloud models."
+      ],
+      "lookalikeIds": [
+        "consumption-based-model",
+        "public-cloud",
+        "shared-responsibility-model"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/",
+      "keywords": [
+        "cloud computing",
+        "internet",
+        "on-demand",
+        "compute",
+        "storage",
+        "networking"
+      ]
+    },
+    {
+      "id": "shared-responsibility-model",
+      "domainId": "cloud-concepts",
+      "objective": "Describe cloud computing",
+      "title": "Shared responsibility model",
+      "summary": "Divides security and operational responsibilities between the cloud provider and the customer depending on the deployment type (on-premises, IaaS, PaaS, SaaS).",
+      "facts": [
+        "In an on-premises datacenter the customer is responsible for everything, from physical security to data.",
+        "The cloud provider is always responsible for the physical datacenter, the physical network and the physical hosts.",
+        "The customer is always responsible for information and data, devices (mobile and PCs), and accounts and identities.",
+        "Responsibility for the operating system, network controls, applications and identity infrastructure varies by service type.",
+        "Customer responsibility is highest with IaaS, lower with PaaS and lowest with SaaS."
+      ],
+      "traps": [
+        "Even with SaaS, the customer remains responsible for its data, devices, accounts and identities.",
+        "With IaaS the customer, not Microsoft, patches and maintains the guest operating system.",
+        "Moving to the cloud transfers physical security to the provider, not data classification or access governance."
+      ],
+      "lookalikeIds": [
+        "iaas",
+        "paas",
+        "saas"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility",
+      "keywords": [
+        "shared responsibility",
+        "on-premises",
+        "customer responsibility",
+        "provider responsibility",
+        "physical security",
+        "data",
+        "identities"
+      ]
+    },
+    {
+      "id": "public-cloud",
+      "domainId": "cloud-concepts",
+      "objective": "Describe cloud computing",
+      "title": "Public cloud",
+      "summary": "Cloud resources owned and operated by a third-party provider and delivered over the internet to anyone who wants to purchase them.",
+      "facts": [
+        "A public cloud is built, controlled and maintained by a third-party cloud provider.",
+        "Anyone can purchase public cloud services; resources are shared across many customers (multi-tenant).",
+        "There is no capital expenditure required to scale up, and applications can be provisioned and deprovisioned quickly.",
+        "Organizations pay only for what they use under a consumption-based model."
+      ],
+      "traps": [
+        "With public cloud, organizations do not have complete control over the underlying resources and physical security.",
+        "Public cloud is not automatically less secure than private cloud; the difference is control and dedication of hardware, not security quality."
+      ],
+      "lookalikeIds": [
+        "private-cloud",
+        "hybrid-cloud",
+        "multi-cloud"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/",
+      "keywords": [
+        "public cloud",
+        "third-party provider",
+        "multi-tenant",
+        "no CapEx",
+        "pay-as-you-go",
+        "shared infrastructure"
+      ]
+    },
+    {
+      "id": "private-cloud",
+      "domainId": "cloud-concepts",
+      "objective": "Describe cloud computing",
+      "title": "Private cloud",
+      "summary": "Cloud environment used by a single organization, hosted either in its own datacenter or by a third-party provider.",
+      "facts": [
+        "A private cloud is used by a single entity and provides much greater control over resources and security.",
+        "A private cloud can be hosted in the organization's own datacenter or in a dedicated third-party datacenter.",
+        "The organization is responsible for the cost of hardware purchase, maintenance and upgrades.",
+        "Private cloud is often chosen for strict data, compliance or legacy constraints."
+      ],
+      "traps": [
+        "A private cloud hosted off-site by a third party is still a private cloud, because it is dedicated to one organization.",
+        "Private cloud requires capital expenditure and does not give the instant global scale of the public cloud."
+      ],
+      "lookalikeIds": [
+        "public-cloud",
+        "hybrid-cloud",
+        "capex-vs-opex"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/",
+      "keywords": [
+        "private cloud",
+        "single organization",
+        "dedicated",
+        "complete control",
+        "own datacenter",
+        "hardware cost"
+      ]
+    },
+    {
+      "id": "hybrid-cloud",
+      "domainId": "cloud-concepts",
+      "objective": "Describe cloud computing",
+      "title": "Hybrid cloud",
+      "summary": "A computing environment that combines public and private clouds and allows data and applications to be shared between them.",
+      "facts": [
+        "Hybrid cloud uses both public and private clouds in an interconnected environment.",
+        "A private cloud can burst into the public cloud for additional temporary capacity when demand spikes.",
+        "Hybrid cloud gives the most flexibility: organizations decide where to run each application and keep control of security, compliance or legal requirements.",
+        "Azure Arc extends Azure management (policy, RBAC, tags, monitoring) to servers and Kubernetes clusters running on-premises or in other clouds."
+      ],
+      "traps": [
+        "Hybrid cloud mixes public and private infrastructure; using several public cloud providers is multi-cloud, not hybrid cloud.",
+        "Azure Arc does not migrate workloads into Azure; it projects external resources into Azure Resource Manager so they can be managed from Azure."
+      ],
+      "lookalikeIds": [
+        "multi-cloud",
+        "private-cloud",
+        "azure-arc",
+        "public-cloud"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/",
+      "keywords": [
+        "hybrid cloud",
+        "public and private",
+        "cloud bursting",
+        "interconnected",
+        "flexibility",
+        "Azure Arc"
+      ]
+    },
+    {
+      "id": "multi-cloud",
+      "domainId": "cloud-concepts",
+      "objective": "Describe cloud computing",
+      "title": "Multi-cloud",
+      "summary": "Using multiple public cloud providers at the same time, for example Azure together with another cloud vendor.",
+      "facts": [
+        "In a multi-cloud scenario an organization uses services from more than one public cloud provider.",
+        "Multi-cloud can result from using different features of different providers or from a gradual migration between providers.",
+        "Multi-cloud means dealing with two or more sets of pricing, management tools and service-level agreements.",
+        "Azure Arc can manage resources running in other public clouds alongside Azure resources."
+      ],
+      "traps": [
+        "Multi-cloud is not the same as hybrid cloud: hybrid combines private and public clouds, multi-cloud combines several public cloud providers.",
+        "Using several Azure regions is not multi-cloud; it is still a single cloud provider."
+      ],
+      "lookalikeIds": [
+        "hybrid-cloud",
+        "public-cloud",
+        "azure-arc"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/",
+      "keywords": [
+        "multi-cloud",
+        "multiple providers",
+        "several public clouds",
+        "cross-cloud management",
+        "vendor",
+        "Azure Arc"
+      ]
+    },
+    {
+      "id": "consumption-based-model",
+      "domainId": "cloud-concepts",
+      "objective": "Describe cloud computing",
+      "title": "Consumption-based model",
+      "summary": "A pricing model where customers pay only for the IT resources they use, with no upfront infrastructure costs.",
+      "facts": [
+        "In a consumption-based model there are no upfront costs and no need to purchase and manage costly infrastructure.",
+        "Customers pay for additional resources when they need them and stop paying for resources they no longer use.",
+        "Cloud consumption is typically billed per unit of usage, such as compute time, storage capacity or data transfer.",
+        "Pay-as-you-go pricing is the cloud's implementation of the consumption-based model and is an operational expenditure."
+      ],
+      "traps": [
+        "Consumption-based pricing is an operational expense (OpEx), not a capital expense (CapEx).",
+        "Paying only for what you use does not mean costs are capped; uncontrolled usage still increases the bill, which is why budgets exist."
+      ],
+      "lookalikeIds": [
+        "capex-vs-opex",
+        "cost-factors",
+        "serverless-computing"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/",
+      "keywords": [
+        "consumption-based",
+        "pay-as-you-go",
+        "no upfront cost",
+        "pay for what you use",
+        "usage billing",
+        "OpEx"
+      ]
+    },
+    {
+      "id": "capex-vs-opex",
+      "domainId": "cloud-concepts",
+      "objective": "Describe cloud computing",
+      "title": "CapEx vs OpEx",
+      "summary": "Capital expenditure is an up-front spend on physical infrastructure deducted over time; operational expenditure is spending on services as they are consumed.",
+      "facts": [
+        "Capital expenditure (CapEx) is a one-time, up-front spend on physical infrastructure such as servers and datacenters.",
+        "CapEx is deducted over time as the asset depreciates.",
+        "Operational expenditure (OpEx) is spending on products and services as you consume them, billed in the period they are used.",
+        "Cloud computing is generally treated as OpEx because you rent capacity instead of buying hardware."
+      ],
+      "traps": [
+        "Building your own datacenter is CapEx; leasing cloud capacity on a pay-as-you-go basis is OpEx.",
+        "Cloud adoption shifts spending from CapEx to OpEx; it does not eliminate operational costs.",
+        "Reserving capacity for one or three years is still an operational cloud expense, not the purchase of a physical asset."
+      ],
+      "lookalikeIds": [
+        "consumption-based-model",
+        "private-cloud",
+        "tco-calculator"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/",
+      "keywords": [
+        "CapEx",
+        "OpEx",
+        "capital expenditure",
+        "operational expenditure",
+        "depreciation",
+        "up-front",
+        "pay-as-you-go"
+      ]
+    },
+    {
+      "id": "serverless-computing",
+      "domainId": "cloud-concepts",
+      "objective": "Describe cloud computing",
+      "title": "Serverless computing",
+      "summary": "A cloud execution model where the provider manages servers entirely and code runs in response to events, billed only while it executes.",
+      "facts": [
+        "In serverless computing the cloud provider manages the infrastructure; developers focus only on code and business logic.",
+        "Serverless workloads are event-driven and scale automatically with demand.",
+        "With consumption-based serverless plans you pay only for execution time and resources used, not for idle servers.",
+        "Azure Functions and Azure Logic Apps are examples of serverless services in Azure."
+      ],
+      "traps": [
+        "Serverless does not mean there are no servers; it means the customer does not manage them.",
+        "Serverless is a form of PaaS-style abstraction, not IaaS: you cannot access or patch the underlying VM."
+      ],
+      "lookalikeIds": [
+        "azure-functions",
+        "paas",
+        "consumption-based-model",
+        "container-apps"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview",
+      "keywords": [
+        "serverless",
+        "event-driven",
+        "no server management",
+        "pay per execution",
+        "automatic scaling",
+        "Azure Functions"
+      ]
+    },
+    {
+      "id": "high-availability",
+      "domainId": "cloud-concepts",
+      "objective": "Describe the benefits of using cloud services",
+      "title": "High availability",
+      "summary": "Designing services so they remain available to users for the maximum amount of time, regardless of disruptions.",
+      "facts": [
+        "High availability focuses on ensuring maximum availability of a workload, regardless of disruptions or events that may occur.",
+        "Azure expresses availability commitments as service-level agreements (SLAs), stated as a percentage of uptime.",
+        "Higher availability is obtained by adding redundancy, for example multiple VM instances across availability zones or availability sets.",
+        "A composite workload's overall availability depends on the availability of every service it relies on."
+      ],
+      "traps": [
+        "High availability minimizes downtime but does not guarantee zero downtime; fault tolerance aims for no interruption.",
+        "High availability is not disaster recovery: HA keeps the service running during routine failures, DR restores it after a major outage.",
+        "An SLA describes Microsoft's commitment for a service, but the customer architecture determines the real availability of the application."
+      ],
+      "lookalikeIds": [
+        "fault-tolerance",
+        "reliability",
+        "disaster-recovery",
+        "availability-zones"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/",
+      "keywords": [
+        "high availability",
+        "uptime",
+        "SLA",
+        "redundancy",
+        "downtime",
+        "availability percentage"
+      ]
+    },
+    {
+      "id": "scalability",
+      "domainId": "cloud-concepts",
+      "objective": "Describe the benefits of using cloud services",
+      "title": "Scalability (vertical vs horizontal)",
+      "summary": "The ability to adjust resources to meet demand, either by adding power to existing resources (vertical) or by adding more instances (horizontal).",
+      "facts": [
+        "Scalability refers to the ability to adjust resources to meet demand, adding resources during peaks and removing them when demand drops.",
+        "Vertical scaling (scaling up or down) changes the capabilities of a resource, such as adding CPUs or RAM to a virtual machine.",
+        "Horizontal scaling (scaling out or in) changes the number of resources, such as adding or removing virtual machine instances.",
+        "Because you pay only for the resources you use, scalability helps avoid paying for unused capacity."
+      ],
+      "traps": [
+        "Scaling up means a bigger machine; scaling out means more machines. Exam questions often swap these terms.",
+        "Scalability is the ability to grow or shrink; elasticity is doing it automatically in response to demand."
+      ],
+      "lookalikeIds": [
+        "elasticity",
+        "vm-scale-sets",
+        "high-availability"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/",
+      "keywords": [
+        "scalability",
+        "vertical scaling",
+        "horizontal scaling",
+        "scale up",
+        "scale out",
+        "add instances",
+        "CPU RAM"
+      ]
+    },
+    {
+      "id": "elasticity",
+      "domainId": "cloud-concepts",
+      "objective": "Describe the benefits of using cloud services",
+      "title": "Elasticity",
+      "summary": "The ability of a system to automatically add or remove resources as demand changes.",
+      "facts": [
+        "Elasticity is the ability to automatically allocate and deallocate resources in response to workload changes.",
+        "Autoscaling rules, for example in virtual machine scale sets or App Service, provide elasticity in Azure.",
+        "Elastic systems can scale back in automatically after a demand spike so you stop paying for unused capacity."
+      ],
+      "traps": [
+        "Elasticity implies automatic adjustment; manually resizing a VM is scalability, not elasticity.",
+        "Elasticity is about matching capacity to demand over time, not about surviving component failures (fault tolerance)."
+      ],
+      "lookalikeIds": [
+        "scalability",
+        "vm-scale-sets",
+        "consumption-based-model"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/",
+      "keywords": [
+        "elasticity",
+        "autoscale",
+        "automatic",
+        "demand spikes",
+        "scale in",
+        "dynamic capacity"
+      ]
+    },
+    {
+      "id": "reliability",
+      "domainId": "cloud-concepts",
+      "objective": "Describe the benefits of using cloud services",
+      "title": "Reliability",
+      "summary": "The ability of a system to recover from failures and continue to function.",
+      "facts": [
+        "Reliability is the ability of a system to recover from failures and continue to function.",
+        "The cloud's decentralized design, with resources deployed in regions around the world, naturally supports reliable and resilient infrastructure.",
+        "Reliability is one of the pillars of the Azure Well-Architected Framework and one of the Azure Advisor recommendation categories."
+      ],
+      "traps": [
+        "Reliability is about recovering and continuing to function; predictability is about forecasting cost and performance.",
+        "Reliability is a design goal achieved through redundancy and recovery, not a single Azure service you enable."
+      ],
+      "lookalikeIds": [
+        "high-availability",
+        "fault-tolerance",
+        "predictability",
+        "disaster-recovery"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/",
+      "keywords": [
+        "reliability",
+        "recover from failure",
+        "resilience",
+        "continue to function",
+        "decentralized",
+        "Well-Architected"
+      ]
+    },
+    {
+      "id": "fault-tolerance",
+      "domainId": "cloud-concepts",
+      "objective": "Describe the benefits of using cloud services",
+      "title": "Fault tolerance",
+      "summary": "The ability of a system to keep operating without interruption when one or more of its components fail.",
+      "facts": [
+        "A fault-tolerant system continues operating without interruption when a component fails.",
+        "Fault tolerance is achieved through redundant components that automatically take over, for example zone-redundant services.",
+        "Fault tolerance generally costs more than basic high availability because it requires fully redundant capacity."
+      ],
+      "traps": [
+        "High availability tolerates brief downtime; fault tolerance aims for no interruption at all when a component fails.",
+        "Fault tolerance handles component failures within a running system; disaster recovery handles restoring service after a large-scale outage."
+      ],
+      "lookalikeIds": [
+        "high-availability",
+        "disaster-recovery",
+        "reliability"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/reliability/overview",
+      "keywords": [
+        "fault tolerance",
+        "no interruption",
+        "redundant components",
+        "failover",
+        "zero downtime",
+        "component failure"
+      ]
+    },
+    {
+      "id": "disaster-recovery",
+      "domainId": "cloud-concepts",
+      "objective": "Describe the benefits of using cloud services",
+      "title": "Disaster recovery",
+      "summary": "The policies, tools and procedures used to restore systems and data after a major disruptive event such as a regional outage.",
+      "facts": [
+        "Disaster recovery (DR) is the process of restoring service and data after a disaster such as a region-wide outage.",
+        "DR plans are measured by recovery time objective (RTO) and recovery point objective (RPO).",
+        "Replicating workloads to a secondary region, for example using region pairs or geo-redundant storage, supports DR.",
+        "Azure Site Recovery replicates workloads to a secondary location so they can fail over during an outage."
+      ],
+      "traps": [
+        "Disaster recovery is reactive (restore after a disaster); high availability and fault tolerance aim to prevent downtime in the first place.",
+        "Availability zones protect against a datacenter failure inside a region; protecting against a full region outage requires a secondary region."
+      ],
+      "lookalikeIds": [
+        "high-availability",
+        "fault-tolerance",
+        "region-pairs",
+        "secondary-region-redundancy"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/reliability/concept-business-continuity-high-availability-disaster-recovery",
+      "keywords": [
+        "disaster recovery",
+        "RTO",
+        "RPO",
+        "secondary region",
+        "failover",
+        "Site Recovery",
+        "backup"
+      ]
+    },
+    {
+      "id": "predictability",
+      "domainId": "cloud-concepts",
+      "objective": "Describe the benefits of using cloud services",
+      "title": "Predictability (cost and performance)",
+      "summary": "Cloud benefit that lets customers forecast both performance and costs with confidence.",
+      "facts": [
+        "Performance predictability means anticipating the resources needed to deliver a positive customer experience.",
+        "Autoscaling, load balancing and high availability contribute to predictable performance.",
+        "Cost predictability means forecasting or predicting cloud spending.",
+        "Tools such as the pricing calculator, the TCO calculator and Cost Management help make costs predictable."
+      ],
+      "traps": [
+        "Predictability covers both cost and performance; exam questions test whether autoscaling (performance) or TCO and pricing calculators (cost) apply.",
+        "Predictability is not reliability: reliability is about recovering from failures, predictability is about forecasting."
+      ],
+      "lookalikeIds": [
+        "reliability",
+        "pricing-calculator",
+        "cost-management"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/",
+      "keywords": [
+        "predictability",
+        "forecast",
+        "cost predictability",
+        "performance predictability",
+        "autoscaling",
+        "load balancing"
+      ]
+    },
+    {
+      "id": "cloud-security-governance",
+      "domainId": "cloud-concepts",
+      "objective": "Describe the benefits of using cloud services",
+      "title": "Security and governance benefits of the cloud",
+      "summary": "Cloud features that help enforce corporate standards, compliance and security, such as templates, policies and provider-managed patching.",
+      "facts": [
+        "Cloud features like templates and Azure Policy help ensure deployed resources meet corporate standards and regulatory requirements.",
+        "Audits can flag resources that are out of compliance and provide mitigation strategies.",
+        "With PaaS and SaaS, patches and maintenance are applied automatically by the provider.",
+        "Cloud providers can deal with large-scale threats such as distributed denial of service (DDoS) attacks at the platform level.",
+        "With IaaS the customer keeps maximum control over security configuration but also more responsibility."
+      ],
+      "traps": [
+        "Choosing IaaS gives maximum control over security but also maximum customer responsibility; PaaS and SaaS shift patching to the provider.",
+        "Governance in the cloud is about enforcing standards (policies, templates, audits), not only about firewalls."
+      ],
+      "lookalikeIds": [
+        "azure-policy",
+        "shared-responsibility-model",
+        "cloud-manageability"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/",
+      "keywords": [
+        "governance",
+        "security",
+        "compliance",
+        "templates",
+        "policies",
+        "patching",
+        "audit"
+      ]
+    },
+    {
+      "id": "cloud-manageability",
+      "domainId": "cloud-concepts",
+      "objective": "Describe the benefits of using cloud services",
+      "title": "Manageability of and in the cloud",
+      "summary": "Covers both managing the cloud resources themselves (automatic scaling, monitoring, templates) and the tools used to manage them (portal, CLI, APIs, PowerShell).",
+      "facts": [
+        "Management of the cloud means managing your resources: scaling automatically, deploying from templates, monitoring health and replacing failing resources.",
+        "Management of the cloud includes receiving alerts based on configured metrics so you know about performance in real time.",
+        "Management in the cloud refers to how you manage the environment: web portal, command-line interface, APIs and PowerShell."
+      ],
+      "traps": [
+        "Automatic scaling and alerts are management OF the cloud; using the portal, CLI or PowerShell is management IN the cloud.",
+        "Manageability is not governance: governance enforces standards, manageability is about operating and controlling resources."
+      ],
+      "lookalikeIds": [
+        "cloud-security-governance",
+        "azure-portal",
+        "azure-monitor"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/",
+      "keywords": [
+        "manageability",
+        "management of the cloud",
+        "management in the cloud",
+        "portal",
+        "CLI",
+        "templates",
+        "monitoring"
+      ]
+    },
+    {
+      "id": "iaas",
+      "domainId": "cloud-concepts",
+      "objective": "Describe cloud service types",
+      "title": "Infrastructure as a Service (IaaS)",
+      "summary": "The most flexible cloud service type, where the provider manages the physical infrastructure and the customer manages the OS, configuration and applications.",
+      "facts": [
+        "IaaS is the most flexible category of cloud services and gives the customer the most control over cloud resources.",
+        "The cloud provider maintains the hardware, network connectivity and physical security.",
+        "The customer is responsible for operating system installation, configuration, maintenance, network configuration, database and storage configuration.",
+        "Common IaaS scenarios include lift-and-shift migration and test and development environments.",
+        "Azure Virtual Machines is the typical Azure IaaS offering."
+      ],
+      "traps": [
+        "With IaaS the customer patches the guest operating system; Microsoft does not.",
+        "IaaS places the most responsibility on the customer of the three cloud service types."
+      ],
+      "lookalikeIds": [
+        "paas",
+        "saas",
+        "virtual-machines",
+        "shared-responsibility-model"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/",
+      "keywords": [
+        "IaaS",
+        "infrastructure as a service",
+        "virtual machines",
+        "lift-and-shift",
+        "operating system",
+        "most control"
+      ]
+    },
+    {
+      "id": "paas",
+      "domainId": "cloud-concepts",
+      "objective": "Describe cloud service types",
+      "title": "Platform as a Service (PaaS)",
+      "summary": "A cloud service type where the provider manages infrastructure, operating systems, middleware and runtime, and the customer manages applications and data.",
+      "facts": [
+        "In PaaS the provider maintains the physical infrastructure, operating systems, middleware, development tools and business intelligence services.",
+        "Customers focus on application development and data instead of managing servers or licensing operating systems.",
+        "Common PaaS scenarios include a development framework for building cloud apps and analytics or business intelligence.",
+        "Azure App Service, Azure Functions and Azure SQL Database are examples of PaaS services."
+      ],
+      "traps": [
+        "With PaaS the customer does not patch the operating system; with IaaS it does.",
+        "In PaaS the customer still owns the security of its application code, data, devices and identities."
+      ],
+      "lookalikeIds": [
+        "iaas",
+        "saas",
+        "app-service",
+        "serverless-computing"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/",
+      "keywords": [
+        "PaaS",
+        "platform as a service",
+        "middleware",
+        "runtime",
+        "development framework",
+        "managed platform"
+      ]
+    },
+    {
+      "id": "saas",
+      "domainId": "cloud-concepts",
+      "objective": "Describe cloud service types",
+      "title": "Software as a Service (SaaS)",
+      "summary": "The most complete cloud service type: a fully developed application rented and used over the internet.",
+      "facts": [
+        "SaaS provides a fully developed application, typically through a subscription, such as email, financial software or messaging apps.",
+        "SaaS places the least responsibility on the customer and gives the least flexibility.",
+        "The provider manages the infrastructure, platform and application, including updates and patching.",
+        "Microsoft 365 is a typical example of SaaS."
+      ],
+      "traps": [
+        "Even with SaaS the customer remains responsible for its data, devices, accounts and identities.",
+        "SaaS is the least flexible model: you use the software as provided and cannot control the underlying platform."
+      ],
+      "lookalikeIds": [
+        "paas",
+        "iaas",
+        "shared-responsibility-model"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/",
+      "keywords": [
+        "SaaS",
+        "software as a service",
+        "Microsoft 365",
+        "subscription",
+        "fully managed application",
+        "least responsibility"
+      ]
+    },
+    {
+      "id": "azure-regions",
+      "domainId": "architecture-services",
+      "objective": "Describe the core architectural components of Azure",
+      "title": "Azure regions",
+      "summary": "A geographical area containing at least one, and potentially multiple, datacenters connected by a low-latency network.",
+      "facts": [
+        "A region is a geographical area on the planet that contains at least one but potentially multiple datacenters that are nearby and networked with a low-latency network.",
+        "When you deploy a resource you often choose the region where it will be deployed.",
+        "Some services or VM features are only available in certain regions.",
+        "Some global services, such as Microsoft Entra ID, Azure Traffic Manager and Azure DNS, do not require you to select a region."
+      ],
+      "traps": [
+        "A region is not a single datacenter; it can contain multiple datacenters grouped into availability zones.",
+        "Not every Azure service or VM size is available in every region."
+      ],
+      "lookalikeIds": [
+        "availability-zones",
+        "region-pairs",
+        "sovereign-regions"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/reliability/regions-overview",
+      "keywords": [
+        "region",
+        "geography",
+        "datacenters",
+        "low-latency network",
+        "deployment location",
+        "global services"
+      ]
+    },
+    {
+      "id": "region-pairs",
+      "domainId": "architecture-services",
+      "objective": "Describe the core architectural components of Azure",
+      "title": "Region pairs",
+      "summary": "Two Azure regions within the same geography, typically at least 300 miles apart, paired for disaster recovery and sequential updates.",
+      "facts": [
+        "Many Azure regions are paired with another region within the same geography, such as US, Europe or Asia, typically at least 300 miles apart where possible.",
+        "If an extensive outage occurs, one region in every pair is prioritized for recovery.",
+        "Planned Azure updates are rolled out to paired regions one region at a time to minimize downtime and the risk of outage.",
+        "Data continues to reside within the same geography as its pair for tax and law enforcement jurisdiction purposes, with Brazil South as a notable exception.",
+        "Not all regions have a pair; some newer regions rely on availability zones and other replication options instead."
+      ],
+      "traps": [
+        "Region pairs protect against a regional outage; availability zones protect against a datacenter failure within one region.",
+        "Brazil South is paired one-directionally with South Central US, which is itself paired with North Central US.",
+        "Replication to the paired region is not automatic for every service; some services such as GRS storage use it, others must be configured."
+      ],
+      "lookalikeIds": [
+        "availability-zones",
+        "azure-regions",
+        "disaster-recovery",
+        "secondary-region-redundancy"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/reliability/regions-paired",
+      "keywords": [
+        "region pair",
+        "300 miles",
+        "same geography",
+        "sequential updates",
+        "regional outage",
+        "recovery priority"
+      ]
+    },
+    {
+      "id": "sovereign-regions",
+      "domainId": "architecture-services",
+      "objective": "Describe the core architectural components of Azure",
+      "title": "Sovereign regions",
+      "summary": "Instances of Azure physically and logically isolated from the main public cloud for compliance or legal purposes.",
+      "facts": [
+        "Sovereign regions are instances of Azure that are isolated from the main instance of Azure.",
+        "Azure Government (for example US DoD Central, US Gov Virginia, US Gov Iowa) serves US government agencies and their partners.",
+        "Azure Government regions are physically and logically network-isolated and operated by screened US personnel.",
+        "Microsoft Azure in China is operated by 21Vianet; Microsoft does not directly maintain the datacenters."
+      ],
+      "traps": [
+        "Sovereign regions are separate cloud instances, not just regions with extra compliance certifications.",
+        "Azure in China is operated by 21Vianet, not directly by Microsoft."
+      ],
+      "lookalikeIds": [
+        "azure-regions",
+        "region-pairs",
+        "service-trust-portal"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/azure-government/documentation-government-welcome",
+      "keywords": [
+        "sovereign region",
+        "Azure Government",
+        "21Vianet",
+        "China",
+        "isolated",
+        "compliance",
+        "US government"
+      ]
+    },
+    {
+      "id": "availability-zones",
+      "domainId": "architecture-services",
+      "objective": "Describe the core architectural components of Azure",
+      "title": "Availability zones",
+      "summary": "Physically separate datacenters within an Azure region, each with independent power, cooling and networking.",
+      "facts": [
+        "Availability zones are physically separate datacenters within an Azure region, each made up of one or more datacenters with independent power, cooling and networking.",
+        "To ensure resiliency, a minimum of three separate availability zones are present in all availability-zone-enabled regions.",
+        "Availability zones are connected through high-speed, private fiber-optic networks.",
+        "Services can be zonal (pinned to one zone), zone-redundant (replicated across zones) or non-regional.",
+        "Not every Azure region supports availability zones."
+      ],
+      "traps": [
+        "Availability zones protect against a datacenter failure inside one region; they do not protect against a full regional outage.",
+        "Availability zones are not the same as availability sets: zones are separate datacenters, sets spread VMs across racks inside one datacenter.",
+        "Deploying redundant resources across zones may incur additional cost, for example for duplicated VMs and inter-zone data transfer."
+      ],
+      "lookalikeIds": [
+        "availability-sets",
+        "region-pairs",
+        "azure-regions",
+        "primary-region-redundancy"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview",
+      "keywords": [
+        "availability zone",
+        "separate datacenters",
+        "independent power",
+        "zone-redundant",
+        "zonal",
+        "minimum three zones"
+      ]
+    },
+    {
+      "id": "management-groups",
+      "domainId": "architecture-services",
+      "objective": "Describe the core architectural components of Azure",
+      "title": "Management groups",
+      "summary": "Containers above subscriptions that let you apply governance conditions to many subscriptions at once.",
+      "facts": [
+        "Management groups organize subscriptions into a hierarchy for unified policy and access management.",
+        "All subscriptions within a management group automatically inherit the conditions (policies and RBAC) applied to the management group.",
+        "A management group tree can support up to six levels of depth, not including the root level or the subscription level.",
+        "10,000 management groups can be supported in a single directory.",
+        "Each management group and subscription can support only one parent."
+      ],
+      "traps": [
+        "Management groups sit above subscriptions; resource groups sit below subscriptions.",
+        "Management groups are for governance across subscriptions, not for billing; billing boundaries are subscriptions."
+      ],
+      "lookalikeIds": [
+        "subscriptions",
+        "resource-groups",
+        "azure-policy",
+        "rbac"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+      "keywords": [
+        "management group",
+        "hierarchy",
+        "multiple subscriptions",
+        "inheritance",
+        "six levels",
+        "root management group"
+      ]
+    },
+    {
+      "id": "subscriptions",
+      "domainId": "architecture-services",
+      "objective": "Describe the core architectural components of Azure",
+      "title": "Subscriptions",
+      "summary": "A unit of management, billing and scale that groups resource groups and is linked to an Azure account.",
+      "facts": [
+        "Using Azure requires a subscription, which provides authenticated and authorized access to Azure products and services.",
+        "A subscription is a billing boundary: Azure generates separate billing reports and invoices per subscription.",
+        "A subscription is also an access control boundary: access-management policies can be applied at the subscription level.",
+        "Organizations create additional subscriptions to separate environments (development, test, production), organizational structures or billing."
+      ],
+      "traps": [
+        "Subscriptions are both a billing boundary and an access control boundary; management groups are not billing boundaries.",
+        "A subscription is not a resource group: resource groups live inside a subscription."
+      ],
+      "lookalikeIds": [
+        "management-groups",
+        "resource-groups",
+        "cost-management"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/",
+      "keywords": [
+        "subscription",
+        "billing boundary",
+        "access control boundary",
+        "invoice",
+        "account",
+        "environments"
+      ]
+    },
+    {
+      "id": "resource-groups",
+      "domainId": "architecture-services",
+      "objective": "Describe the core architectural components of Azure",
+      "title": "Resource groups",
+      "summary": "Logical containers that group Azure resources so they can be managed, secured and deleted as a unit.",
+      "facts": [
+        "Every Azure resource must be placed in exactly one resource group at any time.",
+        "Resource groups cannot be nested inside other resource groups.",
+        "Deleting a resource group deletes all resources it contains.",
+        "Resources can be moved from one resource group to another.",
+        "RBAC permissions, Azure Policy assignments and resource locks applied to a resource group are inherited by its resources."
+      ],
+      "traps": [
+        "RBAC and policies are inherited from the resource group, but tags are not inherited by resources by default.",
+        "A resource can belong to only one resource group at a time, but resources in a group can be in different regions.",
+        "Resource groups cannot contain other resource groups."
+      ],
+      "lookalikeIds": [
+        "subscriptions",
+        "management-groups",
+        "resource-tags",
+        "resource-locks"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal",
+      "keywords": [
+        "resource group",
+        "logical container",
+        "lifecycle",
+        "no nesting",
+        "inheritance",
+        "delete group"
+      ]
+    },
+    {
+      "id": "virtual-machines",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Azure Virtual Machines",
+      "summary": "IaaS offering that provides virtualized servers with full control over the operating system.",
+      "facts": [
+        "Azure Virtual Machines provide infrastructure as a service (IaaS) in the form of virtualized servers.",
+        "VMs give total control over the operating system, custom software and hosting configuration.",
+        "VMs are a good choice for test and development, running applications in the cloud, extending a datacenter, and lift-and-shift migrations.",
+        "You can create a VM from a preconfigured image that includes the OS and often other software."
+      ],
+      "traps": [
+        "With VMs the customer is responsible for patching and maintaining the guest OS, unlike PaaS services.",
+        "A single VM provides no redundancy; availability requires multiple VMs in availability sets, zones or scale sets."
+      ],
+      "lookalikeIds": [
+        "vm-scale-sets",
+        "availability-sets",
+        "container-instances",
+        "iaas"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview",
+      "keywords": [
+        "virtual machine",
+        "VM",
+        "IaaS",
+        "operating system control",
+        "image",
+        "lift-and-shift"
+      ]
+    },
+    {
+      "id": "vm-scale-sets",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Virtual machine scale sets",
+      "summary": "Create and manage a group of identical, load-balanced VMs that can automatically scale in or out.",
+      "facts": [
+        "Virtual machine scale sets let you create and manage a group of identical, load-balanced VMs.",
+        "The number of VM instances can automatically increase or decrease in response to demand or on a defined schedule.",
+        "Scale sets automatically deploy a load balancer to make efficient use of resources.",
+        "Scale sets can distribute instances across availability zones or fault domains for resilience."
+      ],
+      "traps": [
+        "Scale sets provide horizontal autoscaling of identical VMs; availability sets only spread VMs across fault and update domains and do not autoscale.",
+        "Scaling out a scale set adds VM instances; it does not resize existing VMs (that is vertical scaling)."
+      ],
+      "lookalikeIds": [
+        "availability-sets",
+        "virtual-machines",
+        "elasticity",
+        "scalability"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview",
+      "keywords": [
+        "scale set",
+        "VMSS",
+        "identical VMs",
+        "autoscale",
+        "load-balanced",
+        "scale out"
+      ]
+    },
+    {
+      "id": "availability-sets",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Availability sets",
+      "summary": "Logical grouping of VMs that spreads them across fault domains and update domains to protect against hardware failures and planned maintenance.",
+      "facts": [
+        "Availability sets ensure VMs stagger updates and have varied power and network connectivity.",
+        "Availability sets group VMs by update domain: only one update domain is rebooted at a time during planned maintenance, with 30 minutes to recover before the next starts.",
+        "Availability sets group VMs by fault domain: VMs in different fault domains have separate power, cooling and networking hardware.",
+        "An availability set can have up to three fault domains and up to 20 update domains.",
+        "There is no additional cost for configuring an availability set; you pay only for the VM instances."
+      ],
+      "traps": [
+        "Availability sets protect within a single datacenter; availability zones protect against an entire datacenter failure.",
+        "Availability sets do not add or remove VMs automatically; that is the role of virtual machine scale sets.",
+        "Update domains handle planned maintenance; fault domains handle hardware failures."
+      ],
+      "lookalikeIds": [
+        "availability-zones",
+        "vm-scale-sets",
+        "virtual-machines"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview",
+      "keywords": [
+        "availability set",
+        "fault domain",
+        "update domain",
+        "planned maintenance",
+        "rack",
+        "no extra cost"
+      ]
+    },
+    {
+      "id": "azure-virtual-desktop",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Azure Virtual Desktop",
+      "summary": "A desktop and application virtualization service that runs Windows desktops and apps in the cloud.",
+      "facts": [
+        "Azure Virtual Desktop is a desktop and application virtualization service that runs on the cloud.",
+        "It lets users access a cloud-hosted version of Windows from any location and many devices.",
+        "Azure Virtual Desktop supports Windows 10 and Windows 11 Enterprise multi-session, so several users can share one VM.",
+        "Data and apps are separated from local hardware, reducing the risk of confidential data being left on a personal device.",
+        "Azure Virtual Desktop integrates with Microsoft Entra ID and supports multifactor authentication."
+      ],
+      "traps": [
+        "Azure Virtual Desktop delivers full Windows desktops and apps to users; it is not a tool to host web applications.",
+        "Multi-session Windows is a distinctive Azure Virtual Desktop capability; standard VMs host one interactive user session per Windows client license."
+      ],
+      "lookalikeIds": [
+        "virtual-machines",
+        "app-service",
+        "entra-id"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/virtual-desktop/overview",
+      "keywords": [
+        "Azure Virtual Desktop",
+        "AVD",
+        "desktop virtualization",
+        "multi-session",
+        "Windows 11",
+        "remote desktop"
+      ]
+    },
+    {
+      "id": "container-instances",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Azure Container Instances",
+      "summary": "The fastest and simplest way to run a container in Azure without managing virtual machines or orchestration.",
+      "facts": [
+        "Azure Container Instances offer the fastest and simplest way to run a container in Azure without managing VMs or adopting additional services.",
+        "Azure Container Instances is a PaaS offering that lets you upload containers and run them directly.",
+        "Containers are lightweight and virtualize the operating system, unlike VMs which virtualize hardware.",
+        "Azure Container Instances is suited to simple, isolated container workloads that do not require orchestration."
+      ],
+      "traps": [
+        "Azure Container Instances does not provide orchestration; managing many containers at scale requires AKS or Container Apps.",
+        "Containers virtualize the OS and share the host kernel; VMs virtualize hardware and each runs its own OS."
+      ],
+      "lookalikeIds": [
+        "container-apps",
+        "aks",
+        "virtual-machines"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview",
+      "keywords": [
+        "Container Instances",
+        "ACI",
+        "single container",
+        "no orchestration",
+        "simplest",
+        "PaaS container"
+      ]
+    },
+    {
+      "id": "container-apps",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Azure Container Apps",
+      "summary": "A serverless platform for running containerized applications with built-in autoscaling and load balancing.",
+      "facts": [
+        "Azure Container Apps let you run containers without managing infrastructure, similar to Container Instances.",
+        "Container Apps include extra features such as automatic load balancing and scaling, including the ability to scale to zero.",
+        "Container Apps are suited to microservices, APIs, background processing and event-driven applications.",
+        "Container Apps are built on Kubernetes-based technologies, but you do not manage the Kubernetes APIs directly."
+      ],
+      "traps": [
+        "Container Apps add load balancing and autoscaling compared with Container Instances; AKS gives full Kubernetes control.",
+        "With Container Apps you do not manage a Kubernetes cluster; with AKS you manage the cluster's node pools and configuration."
+      ],
+      "lookalikeIds": [
+        "container-instances",
+        "aks",
+        "azure-functions",
+        "serverless-computing"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/container-apps/overview",
+      "keywords": [
+        "Container Apps",
+        "serverless containers",
+        "microservices",
+        "scale to zero",
+        "load balancing",
+        "event-driven"
+      ]
+    },
+    {
+      "id": "aks",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Azure Kubernetes Service (AKS)",
+      "summary": "A managed container orchestration service based on open-source Kubernetes.",
+      "facts": [
+        "Azure Kubernetes Service is a container orchestration service that manages the lifecycle of containers.",
+        "AKS is based on the open-source Kubernetes system.",
+        "Azure manages the Kubernetes control plane; you manage and maintain the agent nodes.",
+        "AKS simplifies deploying, managing and scaling large fleets of containerized applications."
+      ],
+      "traps": [
+        "AKS is for orchestrating many containers; for a single simple container, Azure Container Instances is the simplest option.",
+        "AKS is a managed Kubernetes service, but the customer still manages workloads and node configuration."
+      ],
+      "lookalikeIds": [
+        "container-instances",
+        "container-apps",
+        "vm-scale-sets"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/aks/what-is-aks",
+      "keywords": [
+        "AKS",
+        "Kubernetes",
+        "container orchestration",
+        "cluster",
+        "pods",
+        "managed control plane"
+      ]
+    },
+    {
+      "id": "azure-functions",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Azure Functions",
+      "summary": "An event-driven, serverless compute option that runs code in response to triggers without managing servers.",
+      "facts": [
+        "Azure Functions is an event-driven, serverless compute option that doesn't require maintaining VMs or containers.",
+        "Functions run in response to an event, such as a REST request, a timer, or a message from another Azure service.",
+        "Functions scale automatically based on demand.",
+        "Functions can be stateless (the default) or stateful, using Durable Functions to pass context between runs.",
+        "With the consumption plan you are charged only for the CPU time used while your function runs."
+      ],
+      "traps": [
+        "Azure Functions is serverless; App Service runs continuously on an App Service plan you pay for even when idle.",
+        "Functions are triggered by events; they are not a container orchestrator or a desktop service."
+      ],
+      "lookalikeIds": [
+        "serverless-computing",
+        "app-service",
+        "container-apps"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview",
+      "keywords": [
+        "Azure Functions",
+        "serverless",
+        "event-driven",
+        "trigger",
+        "stateless",
+        "Durable Functions",
+        "consumption plan"
+      ]
+    },
+    {
+      "id": "app-service",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Azure App Service",
+      "summary": "An HTTP-based PaaS service for hosting web apps, REST APIs and mobile back ends.",
+      "facts": [
+        "Azure App Service lets you build and host web apps, background jobs, mobile back ends and RESTful APIs without managing infrastructure.",
+        "App Service supports multiple languages, including .NET, Java, Node.js, Python and PHP, on Windows or Linux.",
+        "App Service provides automatic scaling and high availability.",
+        "App Service supports automated deployments from GitHub, Azure DevOps or any Git repo.",
+        "Types of apps include web apps, API apps, WebJobs and mobile apps back ends."
+      ],
+      "traps": [
+        "App Service is PaaS: Microsoft manages the OS and infrastructure, unlike Azure Virtual Machines (IaaS).",
+        "App Service hosts HTTP-based applications; it is not a desktop virtualization service like Azure Virtual Desktop."
+      ],
+      "lookalikeIds": [
+        "azure-functions",
+        "virtual-machines",
+        "paas",
+        "azure-virtual-desktop"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/app-service/overview",
+      "keywords": [
+        "App Service",
+        "web apps",
+        "API apps",
+        "WebJobs",
+        "HTTP-based",
+        "PaaS hosting"
+      ]
+    },
+    {
+      "id": "virtual-networks",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Virtual networks and subnets",
+      "summary": "Azure Virtual Network enables Azure resources to securely communicate with each other, the internet and on-premises networks.",
+      "facts": [
+        "Azure virtual networks (VNets) enable Azure resources such as VMs, web apps and databases to communicate with each other, users on the internet and on-premises client computers.",
+        "VNets provide isolation and segmentation; you can divide a VNet into multiple subnets with their own address ranges.",
+        "VNet capabilities include internet communications, communication between Azure resources, on-premises connectivity, routing and filtering of network traffic.",
+        "VNets support both public endpoints, accessible from the internet, and private endpoints, accessible only within the network.",
+        "Azure routes traffic between subnets by default; user-defined routes let you control routing tables."
+      ],
+      "traps": [
+        "A VNet is scoped to a single region; connecting VNets requires peering or a gateway.",
+        "A subnet segments a VNet; it does not by itself filter traffic, which is the role of network security groups."
+      ],
+      "lookalikeIds": [
+        "vnet-peering",
+        "network-security-groups",
+        "private-endpoints"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview",
+      "keywords": [
+        "virtual network",
+        "VNet",
+        "subnet",
+        "address space",
+        "isolation",
+        "segmentation",
+        "routing"
+      ]
+    },
+    {
+      "id": "network-security-groups",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Network security groups (NSG)",
+      "summary": "Filter inbound and outbound network traffic to and from Azure resources using security rules.",
+      "facts": [
+        "A network security group contains security rules that allow or deny inbound and outbound traffic to Azure resources.",
+        "Rules filter by source and destination IP address, port and protocol.",
+        "NSGs can be associated with subnets and with network interfaces.",
+        "Rules are processed in priority order; a lower priority number is processed first, and processing stops at the first match.",
+        "NSGs include default rules that cannot be removed but can be overridden by higher-priority rules."
+      ],
+      "traps": [
+        "An NSG filters traffic at layers 3 and 4; it does not inspect HTTP content like a web application firewall on Application Gateway.",
+        "NSGs filter traffic; they do not provide DDoS mitigation or encryption.",
+        "A lower priority number means a higher precedence."
+      ],
+      "lookalikeIds": [
+        "virtual-networks",
+        "application-gateway",
+        "ddos-protection"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+      "keywords": [
+        "network security group",
+        "NSG",
+        "inbound rule",
+        "outbound rule",
+        "priority",
+        "allow deny",
+        "port"
+      ]
+    },
+    {
+      "id": "vnet-peering",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Virtual network peering",
+      "summary": "Connects two Azure virtual networks so they behave as one for connectivity purposes, using the Microsoft backbone.",
+      "facts": [
+        "Virtual network peering lets you link virtual networks together directly.",
+        "Traffic between peered networks is private and travels on the Microsoft backbone network, never entering the public internet.",
+        "Peering can connect virtual networks in the same region or in different regions (global virtual network peering).",
+        "Peering does not require a VPN gateway."
+      ],
+      "traps": [
+        "VNet peering connects Azure VNets to each other; connecting on-premises networks requires VPN Gateway or ExpressRoute.",
+        "Peering traffic stays on the Microsoft backbone, so it does not need encryption over the public internet like a site-to-site VPN."
+      ],
+      "lookalikeIds": [
+        "vpn-gateway",
+        "expressroute",
+        "virtual-networks"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview",
+      "keywords": [
+        "peering",
+        "VNet peering",
+        "global peering",
+        "Microsoft backbone",
+        "connect virtual networks",
+        "private traffic"
+      ]
+    },
+    {
+      "id": "vpn-gateway",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "VPN Gateway",
+      "summary": "Sends encrypted traffic between an Azure virtual network and an on-premises location over the public internet.",
+      "facts": [
+        "A VPN gateway is a type of virtual network gateway that sends encrypted traffic over the public internet.",
+        "VPN Gateway supports site-to-site, point-to-site and network-to-network (VNet-to-VNet) connections.",
+        "You can deploy only one VPN gateway in each virtual network, but it can connect to multiple locations.",
+        "VPN gateways can be policy-based or route-based.",
+        "Active/standby, active/active and zone-redundant configurations increase gateway resiliency."
+      ],
+      "traps": [
+        "VPN Gateway traffic travels over the public internet, encrypted; ExpressRoute uses a private connection that does not go over the internet.",
+        "Point-to-site connects individual client devices; site-to-site connects an entire on-premises network."
+      ],
+      "lookalikeIds": [
+        "expressroute",
+        "vnet-peering",
+        "virtual-networks"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways",
+      "keywords": [
+        "VPN Gateway",
+        "site-to-site",
+        "point-to-site",
+        "encrypted tunnel",
+        "public internet",
+        "IPsec",
+        "route-based"
+      ]
+    },
+    {
+      "id": "expressroute",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "ExpressRoute",
+      "summary": "Extends on-premises networks into the Microsoft cloud over a private connection facilitated by a connectivity provider.",
+      "facts": [
+        "ExpressRoute extends on-premises networks into the Microsoft cloud over a private connection, called an ExpressRoute circuit.",
+        "ExpressRoute connections do not go over the public internet, offering more reliability, consistent latency and higher speeds.",
+        "Connectivity models include CloudExchange colocation, point-to-point Ethernet, any-to-any (IP VPN) and ExpressRoute Direct.",
+        "ExpressRoute Global Reach can exchange data between on-premises sites by connecting their ExpressRoute circuits.",
+        "ExpressRoute provides connectivity to Microsoft cloud services across regions in a geopolitical region, including Microsoft 365."
+      ],
+      "traps": [
+        "ExpressRoute is private but not encrypted by default; VPN Gateway is encrypted but travels over the internet.",
+        "With ExpressRoute, DNS queries, certificate revocation list checks and Azure CDN requests are still sent over the public internet."
+      ],
+      "lookalikeIds": [
+        "vpn-gateway",
+        "vnet-peering",
+        "private-endpoints"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction",
+      "keywords": [
+        "ExpressRoute",
+        "private connection",
+        "circuit",
+        "connectivity provider",
+        "not over internet",
+        "Global Reach"
+      ]
+    },
+    {
+      "id": "azure-dns",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Azure DNS",
+      "summary": "A hosting service for DNS domains that provides name resolution using Microsoft Azure infrastructure.",
+      "facts": [
+        "Azure DNS hosts DNS domains and provides name resolution using Azure infrastructure.",
+        "Azure DNS uses anycast networking, so each DNS query is answered by the closest available DNS server.",
+        "Azure DNS supports private DNS zones for name resolution within virtual networks.",
+        "Azure DNS supports alias record sets that can point to an Azure resource such as a public IP address.",
+        "Access to DNS zones is controlled with Azure RBAC, activity logs and resource locks."
+      ],
+      "traps": [
+        "You cannot buy a domain name with Azure DNS; you host it there. Domains are purchased through a registrar or App Service domains.",
+        "Azure DNS resolves names; it does not load-balance HTTP traffic."
+      ],
+      "lookalikeIds": [
+        "private-endpoints",
+        "virtual-networks",
+        "load-balancer"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/dns/dns-overview",
+      "keywords": [
+        "Azure DNS",
+        "name resolution",
+        "DNS zone",
+        "anycast",
+        "private DNS",
+        "alias record",
+        "domain hosting"
+      ]
+    },
+    {
+      "id": "private-endpoints",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Public vs private endpoints (Private Link)",
+      "summary": "Public endpoints expose a service on a public IP; private endpoints, powered by Azure Private Link, give a PaaS service a private IP inside your VNet.",
+      "facts": [
+        "A public endpoint is reachable from the internet through a public IP address.",
+        "A private endpoint is a network interface that uses a private IP address from your virtual network.",
+        "Private endpoints are powered by Azure Private Link and connect you privately to services such as Azure Storage or Azure SQL Database.",
+        "With a private endpoint, traffic to the service stays on the Microsoft backbone network and is not exposed to the public internet."
+      ],
+      "traps": [
+        "A private endpoint gives the service a private IP in your VNet; it does not create a VPN or ExpressRoute connection to on-premises.",
+        "Creating a private endpoint does not automatically block the public endpoint; public network access must be disabled separately."
+      ],
+      "lookalikeIds": [
+        "virtual-networks",
+        "expressroute",
+        "storage-accounts",
+        "network-security-groups"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview",
+      "keywords": [
+        "private endpoint",
+        "Private Link",
+        "public endpoint",
+        "private IP",
+        "PaaS access",
+        "Microsoft backbone"
+      ]
+    },
+    {
+      "id": "load-balancer",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Azure Load Balancer",
+      "summary": "A layer 4 (TCP/UDP) load balancer that distributes inbound traffic across healthy backend instances.",
+      "facts": [
+        "Azure Load Balancer operates at layer 4 of the OSI model (TCP and UDP).",
+        "Load Balancer distributes incoming traffic across healthy backend instances using health probes.",
+        "Load Balancer can be public (internet-facing) or internal (private).",
+        "Load Balancer supports zone-redundant frontends for high availability."
+      ],
+      "traps": [
+        "Load Balancer works at layer 4 and cannot route by URL path or terminate TLS; Application Gateway works at layer 7.",
+        "Load Balancer does not include a web application firewall."
+      ],
+      "lookalikeIds": [
+        "application-gateway",
+        "vm-scale-sets",
+        "azure-dns"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview",
+      "keywords": [
+        "Load Balancer",
+        "layer 4",
+        "TCP UDP",
+        "health probe",
+        "backend pool",
+        "internal load balancer"
+      ]
+    },
+    {
+      "id": "application-gateway",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure compute and networking services",
+      "title": "Azure Application Gateway",
+      "summary": "A layer 7 web traffic load balancer with URL-based routing, TLS termination and an optional web application firewall.",
+      "facts": [
+        "Application Gateway is a web traffic (OSI layer 7) load balancer for HTTP and HTTPS.",
+        "It can route traffic based on URL path or host headers.",
+        "It supports TLS/SSL termination and cookie-based session affinity.",
+        "It can include a web application firewall (WAF) that protects against common exploits such as SQL injection and cross-site scripting."
+      ],
+      "traps": [
+        "Application Gateway routes HTTP requests by URL path (layer 7); Load Balancer only routes by IP and port (layer 4).",
+        "The WAF on Application Gateway protects web applications; it is not the same as DDoS Protection or network security groups."
+      ],
+      "lookalikeIds": [
+        "load-balancer",
+        "network-security-groups",
+        "ddos-protection"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/application-gateway/overview",
+      "keywords": [
+        "Application Gateway",
+        "layer 7",
+        "URL path routing",
+        "WAF",
+        "TLS termination",
+        "HTTP load balancer"
+      ]
+    },
+    {
+      "id": "storage-accounts",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure storage services",
+      "title": "Storage accounts",
+      "summary": "A container providing a unique namespace for Azure Storage data, accessible from anywhere over HTTP or HTTPS.",
+      "facts": [
+        "A storage account provides a unique namespace for Azure Storage data that is accessible from anywhere in the world over HTTP or HTTPS.",
+        "Storage account names must be globally unique, 3 to 24 characters long, and use only lowercase letters and numbers.",
+        "Account types include Standard general-purpose v2, Premium block blobs, Premium file shares and Premium page blobs.",
+        "Each storage service has its own endpoint, such as https://<account>.blob.core.windows.net for Blob Storage.",
+        "The storage account type determines the supported services and redundancy options."
+      ],
+      "traps": [
+        "Storage account names are globally unique across all of Azure, not only within your subscription.",
+        "Premium storage accounts support only LRS and ZRS, not geo-redundant options."
+      ],
+      "lookalikeIds": [
+        "blob-storage",
+        "primary-region-redundancy",
+        "azure-files"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview",
+      "keywords": [
+        "storage account",
+        "general-purpose v2",
+        "unique namespace",
+        "endpoint",
+        "Premium",
+        "globally unique name"
+      ]
+    },
+    {
+      "id": "primary-region-redundancy",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure storage services",
+      "title": "Redundancy in the primary region (LRS, ZRS)",
+      "summary": "Azure Storage always replicates data three times in the primary region, either in one datacenter (LRS) or across three availability zones (ZRS).",
+      "facts": [
+        "Data in an Azure Storage account is always replicated three times in the primary region.",
+        "Locally redundant storage (LRS) replicates data three times within a single datacenter and is the lowest-cost option.",
+        "LRS provides at least 99.999999999% (11 nines) durability of objects over a given year.",
+        "Zone-redundant storage (ZRS) replicates data synchronously across three availability zones in the primary region.",
+        "ZRS provides at least 99.9999999999% (12 nines) durability of objects over a given year."
+      ],
+      "traps": [
+        "LRS does not protect against a datacenter-level disaster such as fire or flooding; ZRS does, because copies are in separate zones.",
+        "Neither LRS nor ZRS protects against a full regional outage; that requires GRS or GZRS."
+      ],
+      "lookalikeIds": [
+        "secondary-region-redundancy",
+        "availability-zones",
+        "storage-accounts"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy",
+      "keywords": [
+        "LRS",
+        "ZRS",
+        "locally redundant",
+        "zone-redundant",
+        "three copies",
+        "primary region",
+        "durability"
+      ]
+    },
+    {
+      "id": "secondary-region-redundancy",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure storage services",
+      "title": "Redundancy in a secondary region (GRS, GZRS, RA-GRS, RA-GZRS)",
+      "summary": "Geo-redundant options copy data asynchronously to a secondary region, optionally with read access to the secondary.",
+      "facts": [
+        "Geo-redundant storage (GRS) copies data synchronously three times within one location in the primary region using LRS, then asynchronously to a single location in the secondary region.",
+        "Geo-zone-redundant storage (GZRS) combines ZRS in the primary region with replication to a secondary region using LRS.",
+        "GRS and GZRS provide at least 99.99999999999999% (16 nines) durability of objects over a given year.",
+        "By default, data in the secondary region is not available for read or write access unless there is a failover to the secondary region.",
+        "Read-access options (RA-GRS and RA-GZRS) allow read access to the secondary region at all times."
+      ],
+      "traps": [
+        "Plain GRS does not allow reading from the secondary region until failover; RA-GRS does.",
+        "Replication to the secondary region is asynchronous, so the secondary may lag behind the primary (recovery point objective is not zero).",
+        "GZRS uses zones in the primary region; GRS uses a single datacenter (LRS) in the primary region."
+      ],
+      "lookalikeIds": [
+        "primary-region-redundancy",
+        "region-pairs",
+        "disaster-recovery"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy",
+      "keywords": [
+        "GRS",
+        "GZRS",
+        "RA-GRS",
+        "RA-GZRS",
+        "geo-redundant",
+        "secondary region",
+        "asynchronous replication",
+        "read access"
+      ]
+    },
+    {
+      "id": "blob-storage",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure storage services",
+      "title": "Azure Blob Storage",
+      "summary": "Object storage optimized for storing massive amounts of unstructured data such as text, images and video.",
+      "facts": [
+        "Azure Blob Storage is an object storage solution for massive amounts of unstructured data, such as text or binary data.",
+        "Blob Storage is ideal for serving images or documents to a browser, storing files for distributed access, streaming video and audio, and storing data for backup, restore, disaster recovery and archiving.",
+        "Objects can be accessed via HTTP or HTTPS from anywhere, using the Azure Storage REST API, Azure PowerShell, Azure CLI or client libraries.",
+        "Blob Storage does not restrict the kinds of data stored, and blobs are organized in containers."
+      ],
+      "traps": [
+        "Blob Storage is object storage for unstructured data; for SMB/NFS file shares use Azure Files, and for VM disks use Azure Disks.",
+        "Blob Storage is not a relational database or a message queue."
+      ],
+      "lookalikeIds": [
+        "azure-files",
+        "azure-disks",
+        "blob-access-tiers"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction",
+      "keywords": [
+        "Blob Storage",
+        "object storage",
+        "unstructured data",
+        "containers",
+        "REST API",
+        "streaming",
+        "backup"
+      ]
+    },
+    {
+      "id": "blob-access-tiers",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure storage services",
+      "title": "Blob access tiers (Hot, Cool, Cold, Archive)",
+      "summary": "Access tiers balance storage cost against access cost depending on how frequently data is accessed.",
+      "facts": [
+        "The Hot tier is optimized for data that is accessed frequently and has the highest storage cost but the lowest access cost.",
+        "The Cool tier is for infrequently accessed data stored for at least 30 days; the Cold tier is for data stored for at least 90 days.",
+        "The Archive tier is for rarely accessed data stored for at least 180 days with flexible latency requirements of several hours.",
+        "Archived blobs are offline and must be rehydrated to an online tier (Hot, Cool or Cold) before they can be read, which can take up to 15 hours at standard priority.",
+        "Only Hot, Cool and Cold can be set as the account-level default access tier; Archive is set at the blob level."
+      ],
+      "traps": [
+        "Archive has the lowest storage cost but the highest retrieval cost and latency; data cannot be read immediately.",
+        "Deleting or moving a blob before the minimum retention period (30, 90 or 180 days) incurs an early deletion charge.",
+        "Archive cannot be the default access tier of a storage account."
+      ],
+      "lookalikeIds": [
+        "blob-storage",
+        "storage-accounts",
+        "secondary-region-redundancy"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview",
+      "keywords": [
+        "access tier",
+        "Hot",
+        "Cool",
+        "Cold",
+        "Archive",
+        "rehydration",
+        "early deletion",
+        "lifecycle"
+      ]
+    },
+    {
+      "id": "azure-files",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure storage services",
+      "title": "Azure Files",
+      "summary": "Fully managed file shares in the cloud accessible via SMB or NFS protocols.",
+      "facts": [
+        "Azure Files offers fully managed file shares in the cloud accessible via Server Message Block (SMB) or Network File System (NFS) protocols.",
+        "Azure file shares can be mounted concurrently by cloud or on-premises deployments.",
+        "SMB file shares are accessible from Windows, Linux and macOS clients.",
+        "Azure file shares can be cached on Windows Servers with Azure File Sync for fast access near where data is used."
+      ],
+      "traps": [
+        "Azure Files provides shared file system access (SMB/NFS); Blob Storage is object storage accessed via HTTP/REST.",
+        "Azure Files can replace or supplement on-premises file servers; Azure Disks attach to a single VM as block storage."
+      ],
+      "lookalikeIds": [
+        "blob-storage",
+        "azure-disks",
+        "file-movement-tools"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction",
+      "keywords": [
+        "Azure Files",
+        "file share",
+        "SMB",
+        "NFS",
+        "mount",
+        "lift-and-shift file server"
+      ]
+    },
+    {
+      "id": "azure-disks",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure storage services",
+      "title": "Azure Disks",
+      "summary": "Block-level storage volumes managed by Azure and used with Azure virtual machines.",
+      "facts": [
+        "Azure Disk Storage (managed disks) provides block-level storage volumes managed by Azure for use with Azure VMs.",
+        "Conceptually, managed disks are like physical disks in an on-premises server, but virtualized.",
+        "With managed disks you specify the disk size and disk type and provision the disk; Azure handles the rest.",
+        "Disk types include Ultra disks, Premium SSD, Standard SSD and Standard HDD."
+      ],
+      "traps": [
+        "Azure Disks are block storage attached to VMs; Azure Files is a network file share accessible by many clients.",
+        "Azure Disks are not intended to store objects accessed directly over HTTP like Blob Storage."
+      ],
+      "lookalikeIds": [
+        "azure-files",
+        "blob-storage",
+        "virtual-machines"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview",
+      "keywords": [
+        "Azure Disks",
+        "managed disks",
+        "block storage",
+        "VM disk",
+        "Premium SSD",
+        "Standard HDD"
+      ]
+    },
+    {
+      "id": "queue-table-storage",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure storage services",
+      "title": "Azure Queue Storage and Table Storage",
+      "summary": "Queue Storage stores large numbers of messages for asynchronous processing; Table Storage stores structured NoSQL data in a schemaless key/attribute store.",
+      "facts": [
+        "Azure Queue Storage is a service for storing large numbers of messages that can be accessed from anywhere via HTTP or HTTPS.",
+        "A queue can contain as many messages as the storage account capacity allows, and each message can be up to 64 KB.",
+        "Queues are commonly used to create a backlog of work to process asynchronously.",
+        "Azure Table Storage stores large amounts of structured, non-relational (NoSQL) data in a key/attribute store with a schemaless design."
+      ],
+      "traps": [
+        "Queue Storage handles messages between application components; Table Storage stores structured NoSQL entities. Neither is a relational database.",
+        "Table Storage is schemaless NoSQL; it is not Azure SQL Database."
+      ],
+      "lookalikeIds": [
+        "blob-storage",
+        "azure-files",
+        "storage-accounts"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/storage/queues/storage-queues-introduction",
+      "keywords": [
+        "Queue Storage",
+        "Table Storage",
+        "messages",
+        "asynchronous",
+        "NoSQL",
+        "key/attribute",
+        "schemaless"
+      ]
+    },
+    {
+      "id": "file-movement-tools",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure storage services",
+      "title": "File movement options (AzCopy, Storage Explorer, Azure File Sync)",
+      "summary": "Tools to move or synchronize files between on-premises and Azure Storage.",
+      "facts": [
+        "AzCopy is a command-line utility for copying blobs or files to or from a storage account, and it can synchronize files in one direction.",
+        "Azure Storage Explorer is a standalone app with a graphical interface to manage files and blobs on Windows, macOS and Linux; it uses AzCopy on the back end.",
+        "Azure File Sync centralizes file shares in Azure Files while keeping the flexibility, performance and compatibility of a Windows file server.",
+        "Azure File Sync can use cloud tiering so frequently accessed files stay local while infrequently accessed files are tiered to Azure."
+      ],
+      "traps": [
+        "AzCopy sync is one-directional; Azure File Sync provides bi-directional synchronization between Windows Server and Azure Files.",
+        "Storage Explorer is a graphical tool; AzCopy is command-line. Both can transfer data, but neither keeps a file server synchronized continuously."
+      ],
+      "lookalikeIds": [
+        "data-migration-options",
+        "azure-files",
+        "azure-cli"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction",
+      "keywords": [
+        "AzCopy",
+        "Storage Explorer",
+        "Azure File Sync",
+        "cloud tiering",
+        "command-line",
+        "synchronize",
+        "Windows Server"
+      ]
+    },
+    {
+      "id": "data-migration-options",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure storage services",
+      "title": "Data migration options (Azure Migrate, Azure Data Box)",
+      "summary": "Azure Migrate is a hub for discovering, assessing and migrating workloads; Azure Data Box is a physical device for offline bulk data transfer.",
+      "facts": [
+        "Azure Migrate is a service that helps you migrate from an on-premises environment to the cloud, acting as a unified migration platform.",
+        "Azure Migrate includes tools such as Discovery and assessment, Migration and modernization, Data Migration Assistant, Azure Database Migration Service, the web app migration assistant and Azure Data Box.",
+        "Azure Data Box is a physical migration service for transferring large amounts of data quickly and securely when network bandwidth is limited.",
+        "A Data Box device has a maximum usable storage capacity of 80 terabytes and is shipped in a ruggedized case.",
+        "After data is uploaded to Azure, the disks on the Data Box device are wiped clean according to NIST 800-88r1 standards."
+      ],
+      "traps": [
+        "Data Box transfers data offline by shipping a device; AzCopy and Azure File Sync transfer over the network.",
+        "Azure Migrate assesses and migrates servers, databases and apps; it is not a backup service.",
+        "Data Box can also export data from Azure, for example for disaster recovery copies on-premises."
+      ],
+      "lookalikeIds": [
+        "file-movement-tools",
+        "tco-calculator",
+        "azure-arc"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview",
+      "keywords": [
+        "Azure Migrate",
+        "Data Box",
+        "offline transfer",
+        "80 TB",
+        "assessment",
+        "limited bandwidth",
+        "migration hub"
+      ]
+    },
+    {
+      "id": "entra-id",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure identity, access, and security",
+      "title": "Microsoft Entra ID (formerly Azure Active Directory)",
+      "summary": "Microsoft's cloud-based identity and access management service, formerly named Azure Active Directory (Azure AD).",
+      "facts": [
+        "Microsoft Entra ID is a directory service that enables you to sign in and access both Microsoft cloud applications and cloud applications that you develop.",
+        "Microsoft Entra ID was formerly known as Azure Active Directory (Azure AD); only the name changed.",
+        "Entra ID provides authentication, single sign-on, application management and device management.",
+        "Microsoft Entra Connect synchronizes user identities between on-premises Active Directory and Microsoft Entra ID.",
+        "Microsoft Entra ID is a global service: you do not choose a region when using it."
+      ],
+      "traps": [
+        "Microsoft Entra ID is the new name of Azure AD; exam answers may use either name for the same service.",
+        "Entra ID is not a cloud copy of Active Directory Domain Services: it does not natively offer Kerberos, NTLM, LDAP or Group Policy; that is Microsoft Entra Domain Services.",
+        "Microsoft, not the customer, hosts and runs Entra ID; the customer manages the identities in it."
+      ],
+      "lookalikeIds": [
+        "entra-external-id",
+        "single-sign-on",
+        "authentication-vs-authorization",
+        "rbac"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra",
+      "keywords": [
+        "Microsoft Entra ID",
+        "Azure AD",
+        "Azure Active Directory",
+        "identity",
+        "directory service",
+        "Entra Connect",
+        "tenant"
+      ]
+    },
+    {
+      "id": "authentication-vs-authorization",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure identity, access, and security",
+      "title": "Authentication vs authorization",
+      "summary": "Authentication proves who someone is (AuthN); authorization determines what an authenticated identity is allowed to do (AuthZ).",
+      "facts": [
+        "Authentication (AuthN) is the process of establishing the identity of a person or service that wants to access a resource.",
+        "Authentication is sometimes shortened to AuthN and involves challenging a party for legitimate credentials.",
+        "Authorization (AuthZ) is the process of establishing what level of access an authenticated person or service has.",
+        "Authentication always comes before authorization."
+      ],
+      "traps": [
+        "MFA strengthens authentication (who you are); RBAC is an authorization mechanism (what you can do).",
+        "Authentication is like showing your ID; authorization is like a badge that determines which rooms you can enter."
+      ],
+      "lookalikeIds": [
+        "rbac",
+        "mfa-passwordless",
+        "entra-id"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/entra/identity-platform/authentication-vs-authorization",
+      "keywords": [
+        "authentication",
+        "authorization",
+        "AuthN",
+        "AuthZ",
+        "identity proof",
+        "permissions",
+        "credentials"
+      ]
+    },
+    {
+      "id": "single-sign-on",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure identity, access, and security",
+      "title": "Single sign-on (SSO)",
+      "summary": "Lets a user sign in once and use one set of credentials to access multiple resources and applications.",
+      "facts": [
+        "Single sign-on enables a user to sign in one time and use that credential to access multiple resources and applications from different providers.",
+        "For SSO to work, the different applications and providers must trust the initial authenticator.",
+        "With SSO there is only one identity to manage, so disabling that identity removes access to all connected apps.",
+        "SSO reduces the number of passwords users must remember, lowering the risk of weak or reused passwords."
+      ],
+      "traps": [
+        "SSO is about signing in once to many apps; it does not add a second verification factor like MFA.",
+        "SSO is only as secure as the initial authenticator, which is why it is often combined with MFA."
+      ],
+      "lookalikeIds": [
+        "mfa-passwordless",
+        "entra-id",
+        "conditional-access"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on",
+      "keywords": [
+        "single sign-on",
+        "SSO",
+        "one credential",
+        "multiple applications",
+        "trust",
+        "identity provider"
+      ]
+    },
+    {
+      "id": "mfa-passwordless",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure identity, access, and security",
+      "title": "Multifactor authentication and passwordless",
+      "summary": "MFA requires two or more elements to verify identity; passwordless methods remove the password and replace it with something you have plus something you are or know.",
+      "facts": [
+        "Multifactor authentication requires more than one form of identification: something you know, something you have, and something you are.",
+        "Microsoft Entra multifactor authentication can use verification such as the Microsoft Authenticator app, phone calls or text messages.",
+        "Passwordless authentication methods include Windows Hello for Business, the Microsoft Authenticator app and FIDO2 security keys (passkeys).",
+        "Passwordless authentication replaces the password with something you have plus something you are or something you know."
+      ],
+      "traps": [
+        "A password plus a security question is not MFA because both are something you know.",
+        "Passwordless is still strong authentication; it is not weaker than password-based sign-in.",
+        "MFA is an authentication control; Conditional Access is the policy engine that decides when to require it."
+      ],
+      "lookalikeIds": [
+        "conditional-access",
+        "single-sign-on",
+        "authentication-vs-authorization"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mfa-howitworks",
+      "keywords": [
+        "MFA",
+        "multifactor",
+        "something you know",
+        "something you have",
+        "something you are",
+        "passwordless",
+        "FIDO2",
+        "Windows Hello"
+      ]
+    },
+    {
+      "id": "entra-external-id",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure identity, access, and security",
+      "title": "Microsoft Entra External ID (B2B and B2C)",
+      "summary": "Lets people outside your organization, such as partners and customers, securely access your apps and resources.",
+      "facts": [
+        "Microsoft Entra External ID refers to all the ways you can securely interact with users outside of your organization.",
+        "B2B collaboration lets external users sign in to your apps using their own identities as guest users.",
+        "B2B direct connect establishes a mutual, two-way trust with another Microsoft Entra organization.",
+        "Customer identity and access management (B2C scenarios) lets you publish consumer-facing apps where customers sign in with social or local accounts."
+      ],
+      "traps": [
+        "B2B is for partners and guests collaborating with your organization; B2C is for customers using your consumer apps.",
+        "External users bring their own identity; you do not have to create and manage a separate password for each partner."
+      ],
+      "lookalikeIds": [
+        "entra-id",
+        "single-sign-on",
+        "conditional-access"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/entra/external-id/external-identities-overview",
+      "keywords": [
+        "External ID",
+        "B2B",
+        "B2C",
+        "guest users",
+        "partners",
+        "customers",
+        "external identities"
+      ]
+    },
+    {
+      "id": "conditional-access",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure identity, access, and security",
+      "title": "Conditional Access",
+      "summary": "A Microsoft Entra ID policy engine that uses identity signals to allow, block or require extra verification for access.",
+      "facts": [
+        "Conditional Access is a tool Microsoft Entra ID uses to allow or deny access to resources based on identity signals.",
+        "Signals include who the user is, where the user is, the device requesting access and the application being accessed.",
+        "Based on signals, Conditional Access can allow access, require multifactor authentication, or block access.",
+        "Conditional Access can require access only from approved client applications or managed devices.",
+        "Conditional Access requires Microsoft Entra ID P1 or P2 licensing."
+      ],
+      "traps": [
+        "Conditional Access is an if-then policy engine; it does not authenticate users itself but decides when MFA is required.",
+        "Conditional Access controls sign-in access based on signals; RBAC controls what an identity can do on Azure resources."
+      ],
+      "lookalikeIds": [
+        "mfa-passwordless",
+        "rbac",
+        "zero-trust",
+        "entra-id"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+      "keywords": [
+        "Conditional Access",
+        "signals",
+        "location",
+        "device",
+        "require MFA",
+        "block access",
+        "if-then policy"
+      ]
+    },
+    {
+      "id": "rbac",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure identity, access, and security",
+      "title": "Azure role-based access control (RBAC)",
+      "summary": "Authorization system that grants fine-grained access to Azure resources by assigning roles to security principals at a scope.",
+      "facts": [
+        "Azure RBAC manages access to Azure resources by assigning roles to users, groups, service principals or managed identities.",
+        "A role assignment combines a security principal, a role definition and a scope.",
+        "Scopes include a management group, a subscription, a resource group or a single resource, and access is inherited by child scopes.",
+        "Built-in roles include Owner, Contributor, Reader and User Access Administrator.",
+        "Azure RBAC is additive (an allow model): if a user has Reader and Contributor on a scope, the effective permissions are the union."
+      ],
+      "traps": [
+        "RBAC controls what users can do; Azure Policy controls what properties resources can have. A Contributor can still be blocked by a deny policy.",
+        "Contributor can manage resources but cannot grant access to others; Owner and User Access Administrator can.",
+        "RBAC permissions do not override resource locks: even an Owner cannot delete a resource with a CanNotDelete lock until the lock is removed."
+      ],
+      "lookalikeIds": [
+        "azure-policy",
+        "resource-locks",
+        "authentication-vs-authorization",
+        "conditional-access"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+      "keywords": [
+        "RBAC",
+        "role assignment",
+        "Owner",
+        "Contributor",
+        "Reader",
+        "scope",
+        "least privilege",
+        "security principal"
+      ]
+    },
+    {
+      "id": "zero-trust",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure identity, access, and security",
+      "title": "Zero Trust",
+      "summary": "A security model that assumes breach and verifies each request as though it originated from an uncontrolled network.",
+      "facts": [
+        "Zero Trust is a security model that assumes the worst-case scenario and protects resources with that expectation.",
+        "Zero Trust guiding principles are: verify explicitly, use least privilege access, and assume breach.",
+        "Under Zero Trust, every access request is fully authenticated, authorized and encrypted before access is granted.",
+        "Zero Trust moves away from the traditional model where everything inside the corporate network was trusted."
+      ],
+      "traps": [
+        "Zero Trust does not trust requests just because they come from inside the corporate network.",
+        "Zero Trust is a strategy based on principles, not a single product that can be purchased."
+      ],
+      "lookalikeIds": [
+        "defense-in-depth",
+        "conditional-access",
+        "rbac"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview",
+      "keywords": [
+        "Zero Trust",
+        "verify explicitly",
+        "least privilege",
+        "assume breach",
+        "never trust always verify",
+        "network perimeter"
+      ]
+    },
+    {
+      "id": "defense-in-depth",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure identity, access, and security",
+      "title": "Defense in depth",
+      "summary": "A layered security strategy that slows the advance of an attack aimed at acquiring unauthorized access to data.",
+      "facts": [
+        "Defense in depth uses a series of mechanisms to slow the advance of an attack that aims at acquiring unauthorized access to data.",
+        "Its layers are physical security, identity and access, perimeter, network, compute, application and data.",
+        "If one layer is breached, a subsequent layer is already in place to prevent further exposure.",
+        "Data is at the center of the layers because it is the asset attackers ultimately target."
+      ],
+      "traps": [
+        "The perimeter layer uses DDoS protection and perimeter firewalls; the network layer limits communication between resources through segmentation and access controls.",
+        "The physical layer is the first line of defense and is Microsoft's responsibility in Azure datacenters.",
+        "Defense in depth is about layered controls, not about trusting a single strong firewall."
+      ],
+      "lookalikeIds": [
+        "zero-trust",
+        "ddos-protection",
+        "network-security-groups"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/",
+      "keywords": [
+        "defense in depth",
+        "layers",
+        "physical security",
+        "perimeter",
+        "network",
+        "compute",
+        "application",
+        "data"
+      ]
+    },
+    {
+      "id": "defender-for-cloud",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure identity, access, and security",
+      "title": "Microsoft Defender for Cloud",
+      "summary": "A cloud-native application protection platform providing security posture management and threat protection for Azure, hybrid and multicloud resources.",
+      "facts": [
+        "Microsoft Defender for Cloud is a monitoring tool for security posture management and threat protection.",
+        "It monitors cloud, on-premises, hybrid and multicloud environments, including AWS and Google Cloud.",
+        "Defender for Cloud provides a secure score that measures your security posture and gives hardening recommendations.",
+        "Many Azure PaaS services are protected by Defender for Cloud without requiring any deployment.",
+        "Defender for Cloud can detect threats and generate security alerts for workloads such as VMs, storage, containers and databases."
+      ],
+      "traps": [
+        "Defender for Cloud focuses on posture management and workload protection; Microsoft Sentinel is the SIEM/SOAR that correlates security data across the enterprise.",
+        "Defender for Cloud's secure score is about security; Azure Advisor gives broader recommendations including cost and performance."
+      ],
+      "lookalikeIds": [
+        "sentinel",
+        "azure-advisor",
+        "azure-policy"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction",
+      "keywords": [
+        "Defender for Cloud",
+        "secure score",
+        "security posture",
+        "CSPM",
+        "workload protection",
+        "multicloud",
+        "security alerts"
+      ]
+    },
+    {
+      "id": "sentinel",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure identity, access, and security",
+      "title": "Microsoft Sentinel",
+      "summary": "A scalable, cloud-native security information and event management (SIEM) and security orchestration, automation and response (SOAR) solution.",
+      "facts": [
+        "Microsoft Sentinel is a cloud-native SIEM and SOAR solution.",
+        "Sentinel collects data at cloud scale across users, devices, applications and infrastructure, including other clouds and on-premises.",
+        "Sentinel detects threats using analytics and threat intelligence, investigates incidents and responds with automated playbooks.",
+        "Sentinel is built on top of Log Analytics workspaces."
+      ],
+      "traps": [
+        "Sentinel is the SIEM/SOAR; Defender for Cloud is the posture management and workload protection platform.",
+        "Sentinel is for security operations; Azure Monitor is for general performance and operational monitoring."
+      ],
+      "lookalikeIds": [
+        "defender-for-cloud",
+        "log-analytics",
+        "azure-monitor"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/sentinel/overview",
+      "keywords": [
+        "Sentinel",
+        "SIEM",
+        "SOAR",
+        "threat detection",
+        "incident response",
+        "playbooks",
+        "security operations"
+      ]
+    },
+    {
+      "id": "key-vault",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure identity, access, and security",
+      "title": "Azure Key Vault",
+      "summary": "A cloud service for securely storing and accessing secrets, encryption keys and certificates.",
+      "facts": [
+        "Azure Key Vault securely stores and controls access to secrets such as tokens, passwords, certificates and API keys.",
+        "Key Vault provides key management for creating and controlling encryption keys used to encrypt data.",
+        "Key Vault provides certificate management for public and private TLS/SSL certificates.",
+        "Keys can be protected by software or by FIPS-validated hardware security modules (HSMs).",
+        "Access to Key Vault is controlled through Microsoft Entra ID authentication and RBAC or access policies."
+      ],
+      "traps": [
+        "Key Vault stores secrets, keys and certificates; it is not a general-purpose file or blob storage service.",
+        "Key Vault protects secrets used by applications; it does not provide SIEM or threat detection."
+      ],
+      "lookalikeIds": [
+        "defender-for-cloud",
+        "entra-id",
+        "storage-accounts"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/key-vault/general/overview",
+      "keywords": [
+        "Key Vault",
+        "secrets",
+        "keys",
+        "certificates",
+        "HSM",
+        "encryption keys",
+        "secret management"
+      ]
+    },
+    {
+      "id": "ddos-protection",
+      "domainId": "architecture-services",
+      "objective": "Describe Azure identity, access, and security",
+      "title": "Azure DDoS Protection",
+      "summary": "Protects Azure resources against distributed denial of service attacks that try to overwhelm and exhaust an application's resources.",
+      "facts": [
+        "A distributed denial of service (DDoS) attack attempts to overwhelm and exhaust an application's resources, making it slow or unresponsive.",
+        "Azure DDoS infrastructure protection is automatically included for Azure services at no extra charge.",
+        "Azure DDoS Network Protection provides additional mitigation capabilities tuned to resources in a virtual network.",
+        "DDoS IP Protection is a per-IP model offering protection for individual public IP addresses.",
+        "DDoS Protection continuously monitors traffic and automatically mitigates attacks once detected."
+      ],
+      "traps": [
+        "DDoS Protection mitigates volumetric and protocol attacks at the network edge; it is not a web application firewall or an NSG.",
+        "DDoS protection belongs to the perimeter layer of defense in depth."
+      ],
+      "lookalikeIds": [
+        "network-security-groups",
+        "application-gateway",
+        "defense-in-depth"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview",
+      "keywords": [
+        "DDoS",
+        "denial of service",
+        "Network Protection",
+        "IP Protection",
+        "mitigation",
+        "perimeter",
+        "volumetric attack"
+      ]
+    },
+    {
+      "id": "cost-factors",
+      "domainId": "management-governance",
+      "objective": "Describe cost management in Azure",
+      "title": "Factors that affect cost (resource type, consumption, geography, network traffic)",
+      "summary": "Azure costs depend on resource type, consumption, maintenance, geography, subscription type, Marketplace purchases and network traffic.",
+      "facts": [
+        "Resource type affects cost: each resource has its own billing meters, and settings such as tier, size and region change the price.",
+        "Consumption affects cost: pay-as-you-go charges for what you use, while reserving capacity can provide discounts.",
+        "Geography affects cost: the same service can cost different amounts in different regions.",
+        "Bandwidth affects cost: inbound data transfers (ingress) into Azure datacenters are free, while most outbound transfers (egress) are charged.",
+        "Data transfer between availability zones or regions may incur charges, and billing zones determine outbound transfer prices."
+      ],
+      "traps": [
+        "Ingress (data into Azure) is generally free; egress (data out of Azure) is charged. Exam questions often reverse this.",
+        "Deallocated or unused resources that still exist, such as orphaned disks or public IPs, can still generate costs.",
+        "Azure Marketplace third-party products may carry additional costs on top of the Azure resources they use."
+      ],
+      "lookalikeIds": [
+        "pricing-calculator",
+        "consumption-based-model",
+        "cost-management"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/",
+      "keywords": [
+        "cost factors",
+        "resource type",
+        "geography",
+        "egress",
+        "ingress",
+        "bandwidth",
+        "billing zone"
+      ]
+    },
+    {
+      "id": "pricing-calculator",
+      "domainId": "management-governance",
+      "objective": "Describe cost management in Azure",
+      "title": "Azure pricing calculator",
+      "summary": "A web tool to estimate the cost of provisioning resources in Azure before deploying them.",
+      "facts": [
+        "The pricing calculator helps you estimate the cost of Azure services you plan to use.",
+        "You can configure options such as region, tier, instance size, storage redundancy and billing options.",
+        "The pricing calculator is for estimation only; it does not provision resources or charge you.",
+        "Estimates can be exported or shared."
+      ],
+      "traps": [
+        "The pricing calculator estimates the cost of new Azure resources; the TCO calculator compares on-premises costs with Azure costs.",
+        "Pricing calculator estimates are not guaranteed bills; actual costs are tracked in Cost Management."
+      ],
+      "lookalikeIds": [
+        "tco-calculator",
+        "cost-management",
+        "cost-factors"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/pricing-calculator",
+      "keywords": [
+        "pricing calculator",
+        "estimate",
+        "provisioning cost",
+        "configure services",
+        "region",
+        "tier"
+      ]
+    },
+    {
+      "id": "tco-calculator",
+      "domainId": "management-governance",
+      "objective": "Describe cost management in Azure",
+      "title": "Total Cost of Ownership (TCO) calculator",
+      "summary": "Compares the cost of running an on-premises infrastructure with the cost of running it in Azure.",
+      "facts": [
+        "The TCO calculator compares the cost of on-premises infrastructure with the cost of an Azure cloud infrastructure.",
+        "You enter current infrastructure details such as servers, databases, storage, networking and outbound bandwidth.",
+        "You can adjust assumptions such as power and IT labor costs.",
+        "The TCO calculator produces a side-by-side report of on-premises versus Azure costs over a chosen period."
+      ],
+      "traps": [
+        "TCO calculator = on-premises vs Azure comparison; pricing calculator = estimate for new Azure resources.",
+        "The TCO calculator does not migrate workloads or assess servers automatically; that is Azure Migrate."
+      ],
+      "lookalikeIds": [
+        "pricing-calculator",
+        "data-migration-options",
+        "capex-vs-opex"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/",
+      "keywords": [
+        "TCO",
+        "total cost of ownership",
+        "on-premises comparison",
+        "migration savings",
+        "power",
+        "IT labor"
+      ]
+    },
+    {
+      "id": "cost-management",
+      "domainId": "management-governance",
+      "objective": "Describe cost management in Azure",
+      "title": "Microsoft Cost Management (budgets and alerts)",
+      "summary": "Analyze, manage and optimize Azure costs with cost analysis, budgets, alerts and recommendations.",
+      "facts": [
+        "Cost Management provides the ability to quickly check Azure resource costs, create alerts based on resource spend, and create budgets.",
+        "Cost analysis lets you visualize and break down costs by resource, resource group, service, location or tags.",
+        "A budget sets a spending limit for a scope such as a subscription, resource group or service type, and triggers alerts when thresholds are reached.",
+        "Cost alerts include budget alerts, credit alerts and department spending quota alerts.",
+        "Budgets can trigger automation, for example through action groups, to suspend or modify resources."
+      ],
+      "traps": [
+        "A budget does not automatically stop resources when exceeded; it sends alerts unless you configure automation.",
+        "Cost Management tracks actual spending; the pricing calculator only estimates future costs.",
+        "Cost analysis can group by tags only if resources are tagged; tags are not inherited from resource groups by default."
+      ],
+      "lookalikeIds": [
+        "pricing-calculator",
+        "resource-tags",
+        "azure-advisor",
+        "monitor-alerts"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/overview-cost-management",
+      "keywords": [
+        "Cost Management",
+        "cost analysis",
+        "budget",
+        "cost alert",
+        "spending",
+        "billing",
+        "credit alert"
+      ]
+    },
+    {
+      "id": "reservations",
+      "domainId": "management-governance",
+      "objective": "Describe cost management in Azure",
+      "title": "Azure Reservations",
+      "summary": "A discount in exchange for committing to a specific resource type, region and term of one or three years.",
+      "facts": [
+        "Azure Reservations provide a discount when you commit to spend on a specific resource for a one-year or three-year term.",
+        "Reservations apply to resources such as VMs, SQL Database compute, Cosmos DB throughput and storage capacity.",
+        "The reservation discount is applied automatically to matching running resources.",
+        "Reservations can be paid up front or monthly."
+      ],
+      "traps": [
+        "A reservation is a billing discount, not a capacity guarantee for a specific VM; it does not deploy any resource.",
+        "Reservations lock you to a specific resource type and region; savings plans offer more flexibility across services and regions."
+      ],
+      "lookalikeIds": [
+        "savings-plans",
+        "cost-management",
+        "consumption-based-model"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/save-compute-costs-reservations",
+      "keywords": [
+        "reservation",
+        "reserved instance",
+        "one-year",
+        "three-year",
+        "commitment discount",
+        "specific resource"
+      ]
+    },
+    {
+      "id": "savings-plans",
+      "domainId": "management-governance",
+      "objective": "Describe cost management in Azure",
+      "title": "Azure savings plan for compute",
+      "summary": "A flexible discount in exchange for committing to a fixed hourly spend on compute services for one or three years.",
+      "facts": [
+        "An Azure savings plan for compute is a commitment to spend a fixed hourly amount on compute services for one or three years.",
+        "The savings plan discount applies automatically across eligible compute services, regions and VM sizes.",
+        "Usage above the hourly commitment is billed at pay-as-you-go rates.",
+        "Savings plans are suited to dynamic workloads that change size or region over time."
+      ],
+      "traps": [
+        "Savings plans commit to an hourly spend amount; reservations commit to a specific resource type and region.",
+        "Unused hourly commitment is not carried over to the next hour."
+      ],
+      "lookalikeIds": [
+        "reservations",
+        "cost-management",
+        "cost-factors"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/savings-plan-overview",
+      "keywords": [
+        "savings plan",
+        "hourly commitment",
+        "compute",
+        "flexible discount",
+        "one-year",
+        "three-year"
+      ]
+    },
+    {
+      "id": "resource-tags",
+      "domainId": "management-governance",
+      "objective": "Describe features and tools in Azure for governance and compliance",
+      "title": "Resource tags",
+      "summary": "Name-value metadata applied to resources, resource groups and subscriptions for organization, cost tracking and automation.",
+      "facts": [
+        "Tags are name-value pairs that provide extra information or metadata about resources.",
+        "Tags help with resource management, cost management and optimization, operations management, security, governance and regulatory compliance, and workload optimization and automation.",
+        "Tags can be added and modified with the portal, PowerShell, Azure CLI, ARM templates or the REST API.",
+        "Resources do not inherit tags from their subscription or resource group by default.",
+        "Azure Policy can enforce tagging rules, for example require a tag or inherit a tag from the resource group."
+      ],
+      "traps": [
+        "Tags are NOT inherited by default, unlike RBAC and Azure Policy assignments; use Azure Policy to inherit or enforce them.",
+        "Not all resource types support tags, and tags should never contain sensitive information such as secrets."
+      ],
+      "lookalikeIds": [
+        "azure-policy",
+        "resource-groups",
+        "cost-management"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources",
+      "keywords": [
+        "tags",
+        "name-value pair",
+        "metadata",
+        "cost center",
+        "not inherited",
+        "tag policy"
+      ]
+    },
+    {
+      "id": "azure-policy",
+      "domainId": "management-governance",
+      "objective": "Describe features and tools in Azure for governance and compliance",
+      "title": "Azure Policy",
+      "summary": "A service to create, assign and manage policies that enforce rules on resource properties and evaluate compliance.",
+      "facts": [
+        "Azure Policy enables you to create, assign and manage policies that control or audit your resources.",
+        "Policies can be applied at management group, subscription, resource group or individual resource scope, and are inherited by child scopes.",
+        "Policy effects include Deny (block non-compliant creation), Audit (log non-compliance), Append, Modify and DeployIfNotExists.",
+        "An Azure Policy initiative is a group of related policy definitions assigned together to track compliance with a larger goal.",
+        "Azure Policy can remediate non-compliant existing resources and integrates with Azure DevOps pipelines."
+      ],
+      "traps": [
+        "Azure Policy governs resource properties (for example allowed regions or VM sizes); RBAC governs user actions. A user with Owner rights is still blocked by a Deny policy.",
+        "An Audit effect only reports non-compliance; it does not block the deployment.",
+        "Policy initiatives group several policy definitions; they are not the same as management groups."
+      ],
+      "lookalikeIds": [
+        "rbac",
+        "resource-locks",
+        "resource-tags",
+        "management-groups"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+      "keywords": [
+        "Azure Policy",
+        "policy definition",
+        "initiative",
+        "deny",
+        "audit",
+        "compliance",
+        "remediation"
+      ]
+    },
+    {
+      "id": "resource-locks",
+      "domainId": "management-governance",
+      "objective": "Describe features and tools in Azure for governance and compliance",
+      "title": "Resource locks",
+      "summary": "Prevent resources from being accidentally deleted or changed, even by users with Owner permissions.",
+      "facts": [
+        "Resource locks prevent resources from being accidentally deleted or changed.",
+        "There are two lock types: CanNotDelete (Delete) allows read and modify but not deletion, and ReadOnly allows only read operations.",
+        "Locks can be applied to a subscription, a resource group or an individual resource, and child resources inherit them.",
+        "Locks apply regardless of RBAC permissions: even an Owner must remove the lock before deleting or modifying the resource.",
+        "Removing a lock requires permissions on Microsoft.Authorization/locks, such as the Owner or User Access Administrator role."
+      ],
+      "traps": [
+        "Resource locks block even Owners; RBAC alone cannot protect against an Owner deleting a resource.",
+        "A ReadOnly lock can have unexpected effects, for example blocking operations that use POST such as listing storage account keys.",
+        "CanNotDelete still allows modification; ReadOnly blocks both modification and deletion."
+      ],
+      "lookalikeIds": [
+        "azure-policy",
+        "rbac",
+        "resource-groups"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+      "keywords": [
+        "resource lock",
+        "CanNotDelete",
+        "ReadOnly",
+        "prevent deletion",
+        "accidental change",
+        "Owner blocked"
+      ]
+    },
+    {
+      "id": "microsoft-purview",
+      "domainId": "management-governance",
+      "objective": "Describe features and tools in Azure for governance and compliance",
+      "title": "Microsoft Purview",
+      "summary": "A family of data governance, risk and compliance solutions that gives a unified view of an organization's data.",
+      "facts": [
+        "Microsoft Purview is a family of data governance, risk and compliance solutions that help you get a single, unified view into your data.",
+        "Purview brings insights about on-premises, multicloud and software-as-a-service data together.",
+        "Risk and compliance capabilities help protect sensitive data across Microsoft 365, identify data risks and manage regulatory compliance.",
+        "Unified data governance capabilities help discover, classify and map data, and track data lineage."
+      ],
+      "traps": [
+        "Purview governs and classifies data; Azure Policy governs Azure resource configuration.",
+        "Purview is about data governance and compliance, not about threat detection like Microsoft Sentinel."
+      ],
+      "lookalikeIds": [
+        "compliance-manager",
+        "azure-policy",
+        "service-trust-portal"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/purview/purview",
+      "keywords": [
+        "Purview",
+        "data governance",
+        "data catalog",
+        "classification",
+        "data lineage",
+        "risk and compliance"
+      ]
+    },
+    {
+      "id": "compliance-manager",
+      "domainId": "management-governance",
+      "objective": "Describe features and tools in Azure for governance and compliance",
+      "title": "Microsoft Purview Compliance Manager",
+      "summary": "Helps manage regulatory compliance requirements with assessments, improvement actions and a compliance score.",
+      "facts": [
+        "Compliance Manager helps manage your organization's compliance requirements with greater ease and convenience.",
+        "Compliance Manager provides a compliance score that measures progress in completing actions that reduce compliance risk.",
+        "It provides prebuilt assessments for common regulations and standards, plus step-by-step improvement actions.",
+        "Compliance Manager distinguishes between actions managed by your organization and controls managed by Microsoft."
+      ],
+      "traps": [
+        "Compliance Manager gives a compliance score; Defender for Cloud gives a secure score. They measure different things.",
+        "Compliance Manager helps you assess your own compliance; the Service Trust Portal publishes Microsoft's own audit reports."
+      ],
+      "lookalikeIds": [
+        "microsoft-purview",
+        "service-trust-portal",
+        "defender-for-cloud"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/purview/compliance-manager",
+      "keywords": [
+        "Compliance Manager",
+        "compliance score",
+        "assessment",
+        "improvement actions",
+        "regulations",
+        "Purview"
+      ]
+    },
+    {
+      "id": "service-trust-portal",
+      "domainId": "management-governance",
+      "objective": "Describe features and tools in Azure for governance and compliance",
+      "title": "Service Trust Portal",
+      "summary": "A Microsoft portal providing access to audit reports, certifications and documentation about how Microsoft cloud services protect data.",
+      "facts": [
+        "The Microsoft Service Trust Portal provides access to content, tools and resources about Microsoft security, privacy and compliance practices.",
+        "It contains details about Microsoft's implementation of controls and processes that protect cloud services and customer data.",
+        "It provides independent audit reports such as ISO, SOC and other compliance reports for Microsoft cloud services.",
+        "Some documents require signing in with a Microsoft cloud services account to access them."
+      ],
+      "traps": [
+        "The Service Trust Portal publishes Microsoft's audit reports; it does not assess your own Azure resources.",
+        "The Service Trust Portal is not the Microsoft Purview compliance portal, which is where you manage your organization's compliance."
+      ],
+      "lookalikeIds": [
+        "compliance-manager",
+        "microsoft-purview",
+        "sovereign-regions"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/compliance/assurance/stp-get-started",
+      "keywords": [
+        "Service Trust Portal",
+        "audit reports",
+        "ISO",
+        "SOC",
+        "compliance documentation",
+        "trust"
+      ]
+    },
+    {
+      "id": "azure-portal",
+      "domainId": "management-governance",
+      "objective": "Describe features and tools for managing and deploying Azure resources",
+      "title": "Azure portal",
+      "summary": "A web-based unified console for building, managing and monitoring Azure resources through a graphical interface.",
+      "facts": [
+        "The Azure portal is a web-based, unified console that provides an alternative to command-line tools.",
+        "With the portal you can build, manage and monitor everything from simple web apps to complex cloud deployments.",
+        "You can create custom dashboards for an organized view of resources.",
+        "The Azure portal is designed for resiliency and continuous availability, with presence in every Azure datacenter, and it is updated continuously without downtime."
+      ],
+      "traps": [
+        "The portal is a graphical tool; it is not ideal for repeatable automation compared with CLI, PowerShell or templates.",
+        "The Azure portal is not the same as the Azure Status page or Service Health, which report service health."
+      ],
+      "lookalikeIds": [
+        "cloud-shell",
+        "azure-cli",
+        "azure-powershell"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-overview",
+      "keywords": [
+        "Azure portal",
+        "web console",
+        "graphical interface",
+        "dashboards",
+        "GUI",
+        "browser"
+      ]
+    },
+    {
+      "id": "cloud-shell",
+      "domainId": "management-governance",
+      "objective": "Describe features and tools for managing and deploying Azure resources",
+      "title": "Azure Cloud Shell",
+      "summary": "A browser-based, authenticated shell that offers Bash or PowerShell for managing Azure resources.",
+      "facts": [
+        "Azure Cloud Shell is a browser-based shell tool for creating, configuring and managing Azure resources.",
+        "Cloud Shell supports both Azure PowerShell and the Azure CLI (Bash) experiences.",
+        "Cloud Shell is accessible from the Azure portal and does not require installing anything locally.",
+        "Cloud Shell is automatically authenticated with your Azure credentials.",
+        "Cloud Shell can persist files across sessions using an Azure file share."
+      ],
+      "traps": [
+        "Cloud Shell is a hosted environment for running CLI or PowerShell; it is not a separate command language.",
+        "Cloud Shell requires no local installation, unlike Azure CLI or Azure PowerShell installed on your workstation."
+      ],
+      "lookalikeIds": [
+        "azure-cli",
+        "azure-powershell",
+        "azure-portal"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/cloud-shell/overview",
+      "keywords": [
+        "Cloud Shell",
+        "browser-based shell",
+        "Bash",
+        "PowerShell",
+        "no installation",
+        "authenticated"
+      ]
+    },
+    {
+      "id": "azure-cli",
+      "domainId": "management-governance",
+      "objective": "Describe features and tools for managing and deploying Azure resources",
+      "title": "Azure CLI",
+      "summary": "A cross-platform command-line interface for managing Azure resources using commands that start with az.",
+      "facts": [
+        "The Azure CLI is a command-line program for connecting to Azure and executing administrative commands on Azure resources.",
+        "Azure CLI commands start with az, for example az vm create.",
+        "The Azure CLI is cross-platform and can be installed on Windows, Linux and macOS, or used in Cloud Shell.",
+        "The Azure CLI uses Bash-style syntax and is well suited to scripting and automation."
+      ],
+      "traps": [
+        "Azure CLI and Azure PowerShell can perform the same management tasks; the difference is syntax (az commands vs Verb-Noun cmdlets).",
+        "Azure CLI is imperative scripting; ARM templates and Bicep are declarative infrastructure as code."
+      ],
+      "lookalikeIds": [
+        "azure-powershell",
+        "cloud-shell",
+        "arm-templates"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/cli/azure/what-is-azure-cli",
+      "keywords": [
+        "Azure CLI",
+        "az command",
+        "command-line",
+        "Bash",
+        "cross-platform",
+        "scripting"
+      ]
+    },
+    {
+      "id": "azure-powershell",
+      "domainId": "management-governance",
+      "objective": "Describe features and tools for managing and deploying Azure resources",
+      "title": "Azure PowerShell",
+      "summary": "A set of cmdlets (the Az module) for managing Azure resources from PowerShell.",
+      "facts": [
+        "Azure PowerShell is a shell with which developers, DevOps and IT professionals run commands called command-lets (cmdlets).",
+        "Cmdlets call the Azure REST API to perform management tasks in Azure, for example New-AzVM.",
+        "Azure PowerShell is available for Windows, Linux and macOS, and in Azure Cloud Shell.",
+        "Azure PowerShell cmdlets use a Verb-Noun naming convention and are delivered through the Az PowerShell module."
+      ],
+      "traps": [
+        "Azure PowerShell is not limited to Windows; it runs cross-platform on PowerShell 7.",
+        "Azure PowerShell scripts are imperative; ARM templates and Bicep describe the desired end state declaratively."
+      ],
+      "lookalikeIds": [
+        "azure-cli",
+        "cloud-shell",
+        "bicep"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/powershell/azure/what-is-azure-powershell",
+      "keywords": [
+        "Azure PowerShell",
+        "cmdlets",
+        "Az module",
+        "Verb-Noun",
+        "New-AzVM",
+        "scripting"
+      ]
+    },
+    {
+      "id": "azure-arc",
+      "domainId": "management-governance",
+      "objective": "Describe features and tools for managing and deploying Azure resources",
+      "title": "Azure Arc",
+      "summary": "Extends Azure management and governance to resources outside Azure, such as on-premises servers, other clouds and edge environments.",
+      "facts": [
+        "Azure Arc extends Azure compliance and monitoring to hybrid and multi-cloud configurations.",
+        "Azure Arc can manage servers, Kubernetes clusters, Azure data services, SQL Server, and virtual machines in VMware vSphere or System Center Virtual Machine Manager environments.",
+        "Azure Arc projects non-Azure resources into Azure Resource Manager so they appear and can be managed as if running in Azure.",
+        "With Azure Arc you can apply Azure Policy, RBAC, tags and Azure Monitor to resources outside Azure."
+      ],
+      "traps": [
+        "Azure Arc manages resources where they run; it does not migrate them to Azure (that is Azure Migrate).",
+        "Azure Arc is about managing hybrid and multicloud resources from Azure, not about connecting networks like VPN Gateway or ExpressRoute."
+      ],
+      "lookalikeIds": [
+        "hybrid-cloud",
+        "multi-cloud",
+        "data-migration-options",
+        "azure-policy"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/azure-arc/overview",
+      "keywords": [
+        "Azure Arc",
+        "hybrid management",
+        "multicloud",
+        "on-premises servers",
+        "Kubernetes",
+        "Azure Resource Manager projection"
+      ]
+    },
+    {
+      "id": "arm-templates",
+      "domainId": "management-governance",
+      "objective": "Describe features and tools for managing and deploying Azure resources",
+      "title": "Azure Resource Manager (ARM) templates",
+      "summary": "JSON files that declaratively define the infrastructure and configuration to deploy through Azure Resource Manager.",
+      "facts": [
+        "Azure Resource Manager (ARM) is the deployment and management service for Azure; all tools, including the portal, CLI and PowerShell, go through it.",
+        "ARM templates are JavaScript Object Notation (JSON) files that describe resources declaratively.",
+        "ARM templates are idempotent: deploying the same template many times produces the same result.",
+        "Resource Manager orchestrates deployment of interdependent resources in the correct order and deploys in parallel when possible.",
+        "Templates are validated before deployment, and deployments can be tracked and stored in source control."
+      ],
+      "traps": [
+        "ARM templates are declarative (describe the desired end state), not imperative scripts like Azure CLI or PowerShell.",
+        "ARM templates are written in JSON; Bicep is the newer domain-specific language that compiles to ARM JSON.",
+        "Re-deploying an ARM template does not create duplicate resources thanks to idempotency."
+      ],
+      "lookalikeIds": [
+        "bicep",
+        "azure-cli",
+        "azure-policy"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview",
+      "keywords": [
+        "ARM template",
+        "JSON",
+        "declarative",
+        "idempotent",
+        "infrastructure as code",
+        "Resource Manager",
+        "orchestration"
+      ]
+    },
+    {
+      "id": "bicep",
+      "domainId": "management-governance",
+      "objective": "Describe features and tools for managing and deploying Azure resources",
+      "title": "Bicep",
+      "summary": "A domain-specific language that uses declarative syntax to deploy Azure resources and compiles to ARM template JSON.",
+      "facts": [
+        "Bicep is a domain-specific language (DSL) that uses declarative syntax to deploy Azure resources.",
+        "Bicep has a more concise syntax than JSON ARM templates while supporting all resource types and API versions on day one.",
+        "Bicep files are transpiled into ARM template JSON before deployment.",
+        "Bicep supports modules, so you can break complex deployments into reusable files.",
+        "Unlike some third-party tools, Bicep does not require you to manage a separate state file."
+      ],
+      "traps": [
+        "Bicep is declarative infrastructure as code, not a scripting shell like Azure PowerShell.",
+        "Bicep and ARM templates deploy through the same Azure Resource Manager service; Bicep is a simpler language for the same thing."
+      ],
+      "lookalikeIds": [
+        "arm-templates",
+        "azure-powershell",
+        "azure-cli"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview",
+      "keywords": [
+        "Bicep",
+        "domain-specific language",
+        "declarative",
+        "infrastructure as code",
+        "modules",
+        "transpile"
+      ]
+    },
+    {
+      "id": "azure-advisor",
+      "domainId": "management-governance",
+      "objective": "Describe monitoring tools in Azure",
+      "title": "Azure Advisor",
+      "summary": "Evaluates your Azure resources and makes personalized recommendations across five categories.",
+      "facts": [
+        "Azure Advisor evaluates your Azure resources and makes recommendations to improve reliability, security and performance, achieve operational excellence and reduce costs.",
+        "The five recommendation categories are Reliability, Security, Performance, Operational Excellence and Cost.",
+        "Recommendations are available in the Azure portal and through the API, and you can set up notifications.",
+        "Advisor shows an Advisor score to help prioritize improvements.",
+        "Azure Advisor is a free service."
+      ],
+      "traps": [
+        "Azure Advisor makes recommendations; it does not enforce rules like Azure Policy or block deployments.",
+        "Advisor covers cost, performance, reliability, security and operational excellence; Defender for Cloud focuses only on security."
+      ],
+      "lookalikeIds": [
+        "defender-for-cloud",
+        "cost-management",
+        "service-health"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/advisor/advisor-overview",
+      "keywords": [
+        "Azure Advisor",
+        "recommendations",
+        "Reliability",
+        "Security",
+        "Performance",
+        "Operational Excellence",
+        "Cost",
+        "Advisor score"
+      ]
+    },
+    {
+      "id": "azure-status",
+      "domainId": "management-governance",
+      "objective": "Describe monitoring tools in Azure",
+      "title": "Azure Status",
+      "summary": "A global view of the health of all Azure services across all Azure regions.",
+      "facts": [
+        "Azure Status is a broad picture of the health of Azure globally.",
+        "Azure Status informs you of service outages in Azure on the Azure Status page.",
+        "The Azure Status page shows the health of every Azure service in every region, not personalized to your subscription.",
+        "Azure Status is accessible without signing in to an Azure subscription."
+      ],
+      "traps": [
+        "Azure Status is global and not personalized; Service Health is scoped to the services and regions you use.",
+        "Azure Status does not report the health of your individual resources; that is Resource Health."
+      ],
+      "lookalikeIds": [
+        "service-health",
+        "resource-health",
+        "azure-monitor"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/service-health/azure-status-overview",
+      "keywords": [
+        "Azure Status",
+        "global health",
+        "all regions",
+        "service outage",
+        "status page",
+        "not personalized"
+      ]
+    },
+    {
+      "id": "service-health",
+      "domainId": "management-governance",
+      "objective": "Describe monitoring tools in Azure",
+      "title": "Azure Service Health",
+      "summary": "A personalized view of the health of the Azure services and regions you use, including outages, planned maintenance and advisories.",
+      "facts": [
+        "Service Health provides a narrower view of Azure services and regions, focusing on the services and regions you are using.",
+        "Service Health tracks service issues, planned maintenance events and health advisories.",
+        "You can set up Service Health alerts to be notified of issues affecting your subscription.",
+        "Service Health keeps a history of incidents for later review and root cause analysis."
+      ],
+      "traps": [
+        "Service Health is personalized to your subscriptions; Azure Status is global; Resource Health is per individual resource.",
+        "Service Health reports Microsoft platform issues; it does not monitor your application's own performance like Application Insights."
+      ],
+      "lookalikeIds": [
+        "azure-status",
+        "resource-health",
+        "monitor-alerts"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/service-health/overview",
+      "keywords": [
+        "Service Health",
+        "planned maintenance",
+        "service issues",
+        "health advisories",
+        "your subscription",
+        "personalized"
+      ]
+    },
+    {
+      "id": "resource-health",
+      "domainId": "management-governance",
+      "objective": "Describe monitoring tools in Azure",
+      "title": "Azure Resource Health",
+      "summary": "A tailored view of the health of your individual Azure resources.",
+      "facts": [
+        "Resource Health provides information about the health of your individual cloud resources, such as a specific virtual machine.",
+        "Resource Health reports whether a resource is available, unavailable, degraded or unknown.",
+        "Resource Health helps determine whether an issue is caused by an Azure platform event or by your own actions.",
+        "Resource Health keeps a history of past health events for the resource."
+      ],
+      "traps": [
+        "Resource Health = one specific resource; Service Health = services and regions you use; Azure Status = global Azure.",
+        "Resource Health shows availability of a resource; it does not provide detailed performance metrics like Azure Monitor."
+      ],
+      "lookalikeIds": [
+        "service-health",
+        "azure-status",
+        "azure-monitor"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/service-health/resource-health-overview",
+      "keywords": [
+        "Resource Health",
+        "individual resource",
+        "available",
+        "degraded",
+        "unavailable",
+        "specific VM"
+      ]
+    },
+    {
+      "id": "azure-monitor",
+      "domainId": "management-governance",
+      "objective": "Describe monitoring tools in Azure",
+      "title": "Azure Monitor",
+      "summary": "A platform for collecting, analyzing and acting on metrics and logs from Azure, on-premises and multicloud resources.",
+      "facts": [
+        "Azure Monitor collects data on your resources, analyzes that data, visualizes the information and can act on the results.",
+        "Azure Monitor can monitor Azure resources, on-premises resources and even multicloud resources such as VMs hosted with another provider.",
+        "Azure Monitor collects two fundamental types of data: metrics and logs.",
+        "Data can be visualized with dashboards and workbooks, analyzed with Log Analytics, and used to trigger alerts and autoscale actions."
+      ],
+      "traps": [
+        "Azure Monitor is the overarching monitoring platform; Log Analytics, Application Insights and alerts are features within it.",
+        "Azure Monitor reports on your resources' telemetry; Service Health reports on Microsoft platform issues."
+      ],
+      "lookalikeIds": [
+        "log-analytics",
+        "application-insights",
+        "monitor-alerts",
+        "service-health"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/overview",
+      "keywords": [
+        "Azure Monitor",
+        "metrics",
+        "logs",
+        "telemetry",
+        "workbooks",
+        "dashboards",
+        "observability"
+      ]
+    },
+    {
+      "id": "log-analytics",
+      "domainId": "management-governance",
+      "objective": "Describe monitoring tools in Azure",
+      "title": "Log Analytics",
+      "summary": "A tool in the Azure portal to write and run log queries, using Kusto Query Language (KQL), against data collected by Azure Monitor.",
+      "facts": [
+        "Azure Log Analytics is the tool in the Azure portal where you write and run log queries on data gathered by Azure Monitor.",
+        "Log queries are written in Kusto Query Language (KQL).",
+        "Log Analytics supports simple and complex queries and visualizes results in tables and charts.",
+        "Log data is stored in a Log Analytics workspace."
+      ],
+      "traps": [
+        "Log Analytics queries logs with KQL; Application Insights monitors application performance; both are part of Azure Monitor.",
+        "Log Analytics is for querying log data, not for defining governance rules like Azure Policy."
+      ],
+      "lookalikeIds": [
+        "azure-monitor",
+        "application-insights",
+        "sentinel"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview",
+      "keywords": [
+        "Log Analytics",
+        "KQL",
+        "Kusto Query Language",
+        "log query",
+        "workspace",
+        "logs"
+      ]
+    },
+    {
+      "id": "application-insights",
+      "domainId": "management-governance",
+      "objective": "Describe monitoring tools in Azure",
+      "title": "Application Insights",
+      "summary": "A feature of Azure Monitor for application performance management of web applications.",
+      "facts": [
+        "Application Insights, an Azure Monitor feature, monitors your web applications.",
+        "It can monitor applications running in Azure, on-premises or in another cloud environment.",
+        "It collects request rates, response times, failure rates, dependency rates, page views and load performance, exceptions, and user and session counts.",
+        "Application Insights can send synthetic requests periodically to check the status and responsiveness of an application, even when there is low activity.",
+        "Data is collected by installing an SDK in the application or using the Application Insights agent."
+      ],
+      "traps": [
+        "Application Insights monitors application performance (APM); Resource Health and Service Health report platform availability.",
+        "Application Insights is not limited to apps hosted in Azure."
+      ],
+      "lookalikeIds": [
+        "azure-monitor",
+        "log-analytics",
+        "resource-health"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview",
+      "keywords": [
+        "Application Insights",
+        "APM",
+        "application performance",
+        "response time",
+        "exceptions",
+        "web application",
+        "SDK"
+      ]
+    },
+    {
+      "id": "monitor-alerts",
+      "domainId": "management-governance",
+      "objective": "Describe monitoring tools in Azure",
+      "title": "Azure Monitor alerts and action groups",
+      "summary": "Alerts notify you when conditions are found in monitoring data; action groups define who is notified and which actions are taken.",
+      "facts": [
+        "Azure Monitor alerts proactively notify you when Azure Monitor data indicates there might be a problem.",
+        "Alerts can be based on metric values, log search queries or activity log events.",
+        "Action groups define notifications (email, SMS, push, voice) and automated actions such as webhooks, Azure Functions, Logic Apps or ITSM.",
+        "Alerts can be set up to monitor logs and trigger on certain log events, or to monitor metrics and trigger when thresholds are crossed."
+      ],
+      "traps": [
+        "An alert rule defines the condition; an action group defines who is notified and what happens. One action group can be reused by many alert rules.",
+        "Cost budget alerts belong to Cost Management, while metric and log alerts belong to Azure Monitor, although both can use action groups."
+      ],
+      "lookalikeIds": [
+        "azure-monitor",
+        "service-health",
+        "cost-management"
+      ],
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview",
+      "keywords": [
+        "alerts",
+        "action group",
+        "alert rule",
+        "metric alert",
+        "log alert",
+        "notification",
+        "webhook"
+      ]
+    }
+  ]
+}

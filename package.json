@@ -1,0 +1,31 @@
+{
+  "name": "az900-adaptive-trainer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run dev:server & bun run dev:web",
+    "dev:server": "bun --watch src/server.ts",
+    "dev:web": "cd web && bun run dev",
+    "build": "cd web && bun run build",
+    "demo:build": "cd web && bunx vite build --config vite.demo.config.ts",
+    "demo:preview": "cd web && bunx vite preview --config vite.demo.config.ts",
+    "start": "NODE_ENV=production bun src/server.ts",
+    "verify": "bun scripts/verify.ts",
+    "verify:fast": "bun scripts/verify.ts --fast",
+    "verify:full": "bun scripts/verify.ts --full",
+    "review:pre-prod": "bun scripts/review-pre-prod.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "hono": "^4.13.23",
+    "ts-fsrs": "^6.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/bun": "^1.4.5",
+    "sql.js": "1.16.0",
+    "typescript": "^7.0.2"
+  }
+}
