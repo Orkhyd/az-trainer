@@ -1,5 +1,6 @@
 import type {
   AdversarialTrapCard,
+  AnswerBreakdown,
   CardAnswer,
   CardFormat,
   ContrastDrillCard,
@@ -529,6 +530,67 @@ export function gradeObjective(
       ? `Correct. ${key.explanation}`
       : `Not quite. ${detail}${confusion} ${key.explanation}`.trim(),
   };
+}
+
+function trueOf(catalog: Catalog, ownId: string, realId: string | null | undefined): string | null {
+  const real = realId && realId !== ownId ? catalog.byId.get(realId) : undefined;
+  const own = catalog.byId.get(ownId);
+  return real && own ? `This describes ${real.title}, not ${own.title}.` : null;
+}
+
+export function explainObjective(
+  catalog: Catalog,
+  card: StudyCard,
+  key: ObjectiveKey,
+): AnswerBreakdown | null {
+  if (card.format === "exam_mcq" && key.format === "exam_mcq") {
+    const expected = new Set(key.correctOptionIds);
+    const whyWrong = (option: { id: string; text: string }): string | null => {
+      const conceptId = key.optionConceptIds[option.id];
+      const concept = conceptId ? catalog.byId.get(conceptId) : undefined;
+      if (!concept || concept.id === card.conceptId) {
+        return null;
+      }
+      if (card.multiSelect) {
+        return trueOf(catalog, card.conceptId, concept.id);
+      }
+      const summary = sentence(concept.summary);
+      return option.text.trim().toLowerCase() === concept.title.toLowerCase()
+        ? summary
+        : `${concept.title}: ${summary}`;
+    };
+    return {
+      format: "exam_mcq",
+      options: card.options.map((o) => {
+        const correct = expected.has(o.id);
+        const label = `${o.text.trim()}: `;
+        const explanation = key.explanation.startsWith(label)
+          ? key.explanation.slice(label.length)
+          : key.explanation;
+        const whyRight = card.multiSelect ? null : explanation;
+        return { id: o.id, correct, why: correct ? whyRight : whyWrong(o) };
+      }),
+      explanation: card.multiSelect ? key.explanation : null,
+    };
+  }
+  if (card.format === "yes_no_triplet" && key.format === "yes_no_triplet") {
+    return {
+      format: "yes_no_triplet",
+      statements: card.statements.map((s, i) => {
+        const answer = key.answers[i] ?? false;
+        return {
+          id: s.id,
+          answer,
+          why: answer ? null : trueOf(catalog, card.conceptId, key.statementConceptIds[i]),
+        };
+      }),
+      explanation: key.explanation,
+    };
+  }
+  if (key.format === "contrast_drill") {
+    return { format: "contrast_drill", mapping: key.mapping, explanation: key.explanation };
+  }
+  return null;
 }
 
 export interface FreeTextGrade {

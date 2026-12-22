@@ -1,6 +1,7 @@
-import { Check, ShieldAlert, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import type {
   AdversarialTrapCard,
+  AnswerBreakdown,
   CardAnswer,
   ContrastDrillCard,
   ExamMcqCard,
@@ -9,7 +10,7 @@ import type {
   YesNoTripletCard,
 } from "../../../shared/types.ts";
 import { cx } from "../lib/format.ts";
-import { DictationArea, Kbd } from "./ui.tsx";
+import { DictationArea } from "./ui.tsx";
 
 export type YesNo = boolean | null;
 
@@ -71,11 +72,13 @@ export function toggleOption(card: ExamMcqCard, draft: Draft, optionId: string):
   };
 }
 
-export function optionByDigit(card: StudyCard, digit: number): string | null {
-  if (card.format !== "exam_mcq") {
+const LETTERS = "ABCDEFGHI";
+
+export function optionByLetter(card: StudyCard, key: string): string | null {
+  if (card.format !== "exam_mcq" || key.length !== 1) {
     return null;
   }
-  return card.options[digit - 1]?.id ?? null;
+  return card.options[LETTERS.indexOf(key.toUpperCase())]?.id ?? null;
 }
 
 export function draftFromExamAnswer(answer: ExamAnswer | undefined): Draft {
@@ -94,98 +97,118 @@ interface BodyProps<C extends StudyCard> {
   draft: Draft;
   onDraft: DraftUpdate;
   disabled?: boolean;
+  breakdown?: AnswerBreakdown | null;
 }
 
-function Scenario({ text }: { text: string }) {
-  return (
-    <p className="max-w-[72ch] text-[15px] leading-relaxed text-pretty whitespace-pre-line text-slate-300">
-      {text}
-    </p>
-  );
+function stemSize(text: string): string {
+  if (text.length <= 80) {
+    return "text-[clamp(28px,3.7vw,52px)] leading-[1.07]";
+  }
+  return text.length <= 170
+    ? "text-[clamp(25px,2.8vw,40px)] leading-[1.12]"
+    : "text-[clamp(22px,2vw,30px)] leading-[1.25]";
 }
 
-function Prompt({ text }: { text: string }) {
+function Stem({ lead, text }: { lead?: string; text: string }) {
   return (
-    <p className="max-w-[68ch] text-base leading-relaxed font-medium text-pretty whitespace-pre-line text-slate-50 md:text-lg">
-      {text}
-    </p>
+    <div className="flex flex-col gap-3.5">
+      {lead ? (
+        <p className="max-w-[46em] text-[clamp(18px,1.6vw,23px)] leading-[1.4] text-pretty whitespace-pre-line text-slate-200">
+          {lead}
+        </p>
+      ) : null}
+      <h1
+        className={cx(
+          "max-w-[22em] font-bold tracking-[-0.03em] text-balance whitespace-pre-line",
+          stemSize(text),
+        )}
+      >
+        {text}
+      </h1>
+    </div>
   );
 }
 
 function MentalModelBody({ card, draft, onDraft, disabled }: BodyProps<MentalModelCard>) {
   return (
-    <div className="flex flex-col gap-4">
-      <Prompt text={card.prompt} />
-      <DictationArea
-        value={draft.text}
-        onValueChange={(text) => onDraft((d) => ({ ...d, text }))}
-        autoFocusDesktop
-        disabled={disabled}
-        placeholder="Explain it in your own words: what it is, why it exists, when you would use it…"
-        aria-label="Your explanation"
-      />
-    </div>
+    <DictationArea
+      value={draft.text}
+      onValueChange={(text) => onDraft((d) => ({ ...d, text }))}
+      autoFocusDesktop
+      disabled={disabled}
+      placeholder="What it is, why it exists, when you would use it"
+      aria-label={`Your explanation. ${card.prompt}`}
+    />
   );
 }
 
-function ContrastBody({ card, draft, onDraft, disabled }: BodyProps<ContrastDrillCard>) {
-  const assigned = card.items.filter((i) => draft.assignments[i.id]).length;
+function verdictTone(right: boolean, chosen: boolean): string {
+  if (right) {
+    return "border-emerald-400 bg-right";
+  }
+  return chosen ? "border-rose-400 bg-wrong" : "border-slate-800 bg-transparent";
+}
+
+function ContrastBody({ card, draft, onDraft, disabled, breakdown }: BodyProps<ContrastDrillCard>) {
+  const mapping = breakdown?.format === "contrast_drill" ? breakdown.mapping : null;
   return (
-    <div className="flex flex-col gap-4">
-      <Prompt text={card.prompt} />
-      <p className="text-xs text-slate-400 tabular-nums" aria-live="polite">
-        Assign each statement to a concept · {assigned}/{card.items.length} assigned
-      </p>
-      <ol className="flex flex-col divide-y divide-slate-800 border-y border-slate-800">
-        {card.items.map((item, idx) => {
-          const current = draft.assignments[item.id];
-          return (
-            <li key={item.id} className="py-3">
-              <p
-                className={cx(
-                  "mb-3 flex gap-2 text-[15px] leading-relaxed transition-colors",
-                  current ? "text-slate-400" : "text-slate-100",
-                )}
-              >
-                <span className="w-4 shrink-0 pt-px text-xs text-faint tabular-nums">
-                  {idx + 1}.
-                </span>
-                {item.text}
-              </p>
-              <div className="flex flex-wrap gap-2 pl-6">
-                {card.choices.map((choice) => {
-                  const active = current === choice.conceptId;
-                  return (
-                    <button
-                      key={choice.conceptId}
-                      type="button"
-                      aria-pressed={active}
-                      disabled={disabled}
-                      onClick={() =>
-                        onDraft((d) => ({
-                          ...d,
-                          assignments: { ...d.assignments, [item.id]: choice.conceptId },
-                        }))
-                      }
-                      className={cx(
-                        "min-h-11 rounded-full border px-4 text-sm font-medium transition-colors md:min-h-9",
-                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
-                        active
-                          ? "border-sky-400 bg-sky-500/20 text-sky-100"
-                          : "border-slate-700 bg-slate-800/60 text-slate-300 hover:bg-slate-800",
-                      )}
-                    >
-                      {choice.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-    </div>
+    <ol className="flex flex-col gap-2.5">
+      {card.items.map((item) => {
+        const current = draft.assignments[item.id];
+        const truth = mapping?.[item.id];
+        return (
+          <li
+            key={item.id}
+            className="grid items-center gap-x-6 gap-y-3 rounded-[14px] bg-slate-900 p-4 lg:grid-cols-[minmax(0,1fr)_auto]"
+          >
+            <p className="text-[18px] leading-snug text-pretty text-slate-100">{item.text}</p>
+            <div className="flex flex-wrap gap-1.5 lg:max-w-[34em] lg:justify-end">
+              {card.choices.map((choice) => {
+                const active = current === choice.conceptId;
+                const right = truth === choice.conceptId;
+                return (
+                  <button
+                    key={choice.conceptId}
+                    type="button"
+                    aria-pressed={active}
+                    disabled={disabled}
+                    onClick={() =>
+                      onDraft((d) => ({
+                        ...d,
+                        assignments: { ...d.assignments, [item.id]: choice.conceptId },
+                      }))
+                    }
+                    className={cx(
+                      "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border-2 px-3 text-base leading-tight font-semibold transition-colors max-lg:flex-[1_1_40%]",
+                      truth
+                        ? cx(verdictTone(right, active), !right && !active && "text-slate-400")
+                        : active
+                          ? "border-sky-400 bg-slate-800 text-slate-100"
+                          : "border-transparent bg-slate-800 text-slate-300 enabled:hover:border-sky-400",
+                    )}
+                  >
+                    {truth && right ? <Check className="h-4 w-4" aria-label="Right" /> : null}
+                    {truth && active && !right ? (
+                      <X className="h-4 w-4" aria-label="Wrong" />
+                    ) : null}
+                    {choice.label}
+                  </button>
+                );
+              })}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
   );
+}
+
+function optionColumns(card: ExamMcqCard, narrow: boolean): string {
+  const long = card.options.some((o) => o.text.length > 60);
+  if (long || narrow) {
+    return "md:grid-cols-2";
+  }
+  return card.options.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2 xl:grid-cols-4";
 }
 
 function McqBody({
@@ -193,50 +216,80 @@ function McqBody({
   draft,
   onDraft,
   disabled,
-  showKeys,
-}: BodyProps<ExamMcqCard> & { showKeys: boolean }) {
+  breakdown,
+  onPick,
+  narrow,
+}: BodyProps<ExamMcqCard> & {
+  onPick?: ((optionId: string) => void) | undefined;
+  narrow: boolean;
+}) {
+  const verdicts =
+    breakdown?.format === "exam_mcq" ? new Map(breakdown.options.map((o) => [o.id, o])) : null;
+  const long = card.options.some((o) => o.text.length > 60);
   return (
-    <div className="flex flex-col gap-4">
-      <Scenario text={card.scenario} />
-      <Prompt text={card.prompt} />
+    <div className="flex flex-col gap-3.5">
       {card.multiSelect ? (
-        <p className="text-xs font-medium text-amber-300">
-          Select all that apply · each correct selection is required
+        <p className="text-base font-semibold text-amber-300">
+          Pick every right answer. One missing counts as wrong.
         </p>
       ) : null}
-      <div className="flex flex-col gap-2">
+      <div className={cx("grid gap-2 md:gap-3.5", optionColumns(card, narrow))}>
         {card.options.map((option, idx) => {
           const active = draft.selected.includes(option.id);
+          const verdict = verdicts?.get(option.id);
+          const missed = card.multiSelect && verdict?.correct === true && !active;
+          const why = missed ? "You missed this one." : verdict?.why;
           return (
             <button
               key={option.id}
               type="button"
               aria-pressed={active}
+              aria-keyshortcuts={LETTERS[idx]}
               disabled={disabled}
-              onClick={() => onDraft((d) => toggleOption(card, d, option.id))}
+              onClick={() =>
+                onPick ? onPick(option.id) : onDraft((d) => toggleOption(card, d, option.id))
+              }
               className={cx(
-                "flex min-h-12 items-start gap-3 rounded-lg border px-3 py-3 text-left text-[15px] leading-snug transition-colors",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
-                active
-                  ? "border-sky-400 bg-sky-500/15 text-slate-50"
-                  : "border-slate-700 bg-slate-900/60 text-slate-200 hover:border-slate-600 hover:bg-slate-800/70",
+                "flex min-h-16 flex-row flex-wrap items-center gap-x-3 gap-y-2 rounded-[14px] border-2 p-3.5 text-left font-semibold transition-colors md:flex-col md:flex-nowrap md:items-start md:gap-3 md:p-5",
+                long ? "text-[18px] leading-snug" : "text-[19px] leading-[1.2] md:text-[21px]",
+                long || verdict ? null : "md:min-h-[126px] md:justify-between",
+                verdict
+                  ? verdictTone(verdict.correct, active)
+                  : active
+                    ? "border-sky-400 bg-slate-800"
+                    : "border-transparent bg-slate-900 enabled:hover:border-sky-400",
               )}
             >
               <span
+                aria-hidden="true"
                 className={cx(
-                  "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border text-xs font-semibold",
-                  card.multiSelect ? "rounded-md" : "rounded-full",
-                  active
-                    ? "border-sky-400 bg-sky-400 text-slate-950"
-                    : "border-slate-600 text-slate-400",
+                  "grid h-[26px] w-[26px] shrink-0 place-items-center rounded-[5px] text-sm",
+                  verdict?.correct
+                    ? "bg-emerald-400 text-on-sky"
+                    : verdict && active
+                      ? "bg-rose-400 text-on-sky"
+                      : active
+                        ? "bg-sky-400 text-on-sky"
+                        : "bg-slate-800 text-slate-400",
                 )}
               >
-                {active ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : idx + 1}
+                {verdict?.correct || (!verdict && active) ? (
+                  <Check className="h-4 w-4" strokeWidth={3} />
+                ) : verdict && active ? (
+                  <X className="h-4 w-4" strokeWidth={3} />
+                ) : (
+                  LETTERS[idx]
+                )}
               </span>
-              <span className="flex-1">{option.text}</span>
-              {showKeys && idx < 9 ? (
-                <span className="hidden md:inline">
-                  <Kbd>{idx + 1}</Kbd>
+              <span className="min-w-0 max-md:flex-1">
+                {verdict ? (
+                  <span className="sr-only">{verdict.correct ? "Right answer: " : "Wrong: "}</span>
+                ) : null}
+                {option.text}
+              </span>
+              {why ? (
+                <span className="text-base leading-[1.4] font-normal max-md:basis-full text-pretty text-slate-300">
+                  {why}
                 </span>
               ) : null}
             </button>
@@ -247,7 +300,8 @@ function McqBody({
   );
 }
 
-function YesNoBody({ card, draft, onDraft, disabled }: BodyProps<YesNoTripletCard>) {
+function YesNoBody({ card, draft, onDraft, disabled, breakdown }: BodyProps<YesNoTripletCard>) {
+  const verdicts = breakdown?.format === "yes_no_triplet" ? breakdown.statements : null;
   const set = (idx: number, value: boolean) => {
     onDraft((d) => {
       const next: [YesNo, YesNo, YesNo] = [...d.yesNo];
@@ -256,89 +310,95 @@ function YesNoBody({ card, draft, onDraft, disabled }: BodyProps<YesNoTripletCar
     });
   };
   return (
-    <div className="flex flex-col gap-4">
-      <Scenario text={card.scenario} />
-      <Prompt text={card.prompt} />
-      <p className="flex items-center gap-2 text-xs font-medium text-amber-300">
-        <ShieldAlert className="h-4 w-4" aria-hidden="true" />0 partial credit (AZ-900 rule): all
-        three must be right
-      </p>
-      <ul className="flex flex-col divide-y divide-slate-800 border-y border-slate-800">
-        {card.statements.map((statement, idx) => {
-          const value = draft.yesNo[idx];
-          return (
-            <li
-              key={statement.id}
-              className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:gap-4"
-            >
-              <p className="flex-1 text-[15px] leading-relaxed text-slate-200">{statement.text}</p>
-              <div className="grid grid-cols-2 gap-2 sm:w-44">
-                <button
-                  type="button"
-                  aria-label={`Statement ${idx + 1}: Yes`}
-                  aria-pressed={value === true}
-                  disabled={disabled}
-                  onClick={() => set(idx, true)}
-                  className={cx(
-                    "flex min-h-11 items-center justify-center gap-1.5 rounded-lg border text-sm font-semibold transition-colors md:min-h-9",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
-                    value === true
-                      ? "border-emerald-400 bg-emerald-500/20 text-emerald-200"
-                      : "border-slate-700 bg-slate-800/60 text-slate-300 hover:bg-slate-800",
-                  )}
-                >
-                  <Check className="h-4 w-4" aria-hidden="true" />
-                  Yes
-                </button>
-                <button
-                  type="button"
-                  aria-label={`Statement ${idx + 1}: No`}
-                  aria-pressed={value === false}
-                  disabled={disabled}
-                  onClick={() => set(idx, false)}
-                  className={cx(
-                    "flex min-h-11 items-center justify-center gap-1.5 rounded-lg border text-sm font-semibold transition-colors md:min-h-9",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
-                    value === false
-                      ? "border-rose-400 bg-rose-500/20 text-rose-200"
-                      : "border-slate-700 bg-slate-800/60 text-slate-300 hover:bg-slate-800",
-                  )}
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                  No
-                </button>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
+    <ul className="flex flex-col gap-2.5">
+      {card.statements.map((statement, idx) => {
+        const value = draft.yesNo[idx];
+        const verdict = verdicts?.[idx];
+        return (
+          <li
+            key={statement.id}
+            className="grid items-center gap-x-6 gap-y-3 rounded-[14px] bg-slate-900 p-4 md:grid-cols-[minmax(0,1fr)_auto]"
+          >
+            <div>
+              <p className="text-[18px] leading-snug text-pretty">{statement.text}</p>
+              {verdict?.why ? (
+                <p className="mt-1.5 text-base text-pretty text-slate-300">{verdict.why}</p>
+              ) : null}
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 md:w-44">
+              {[true, false].map((choice) => {
+                const active = value === choice;
+                const right = verdict?.answer === choice;
+                return (
+                  <button
+                    key={String(choice)}
+                    type="button"
+                    aria-label={`Statement ${idx + 1}: ${choice ? "Yes" : "No"}`}
+                    aria-pressed={active}
+                    disabled={disabled}
+                    onClick={() => set(idx, choice)}
+                    className={cx(
+                      "flex min-h-12 items-center justify-center gap-1.5 rounded-lg border-2 text-base font-semibold transition-colors",
+                      verdict
+                        ? cx(verdictTone(right, active), !right && !active && "text-slate-400")
+                        : active
+                          ? "border-sky-400 bg-slate-800"
+                          : "border-transparent bg-slate-800 text-slate-300 enabled:hover:border-sky-400",
+                    )}
+                  >
+                    {verdict && right ? <Check className="h-4 w-4" aria-hidden="true" /> : null}
+                    {verdict && active && !right ? (
+                      <X className="h-4 w-4" aria-hidden="true" />
+                    ) : null}
+                    {choice ? "Yes" : "No"}
+                  </button>
+                );
+              })}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
-function TrapBody({ card, draft, onDraft, disabled }: BodyProps<AdversarialTrapCard>) {
+function TrapBody({ draft, onDraft, disabled }: BodyProps<AdversarialTrapCard>) {
   return (
-    <div className="flex flex-col gap-4">
-      <figure className="rounded-lg bg-rose-500/10 p-4">
-        <figcaption className="mb-2 flex items-center gap-2 text-sm font-semibold text-rose-300">
-          <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-          Spot the lie
-        </figcaption>
-        <blockquote className="max-w-[68ch] text-base leading-relaxed text-pretty text-rose-50 md:text-lg">
-          {card.flawedClaim}
-        </blockquote>
-      </figure>
-      <Prompt text={card.prompt} />
-      <DictationArea
-        value={draft.text}
-        onValueChange={(text) => onDraft((d) => ({ ...d, text }))}
-        autoFocusDesktop
-        disabled={disabled}
-        placeholder="What exactly is wrong, and what is actually true?"
-        aria-label="Your rebuttal"
-      />
-    </div>
+    <DictationArea
+      value={draft.text}
+      onValueChange={(text) => onDraft((d) => ({ ...d, text }))}
+      autoFocusDesktop
+      disabled={disabled}
+      placeholder="What is wrong, and what is true instead"
+      aria-label="What is wrong with this claim"
+    />
   );
+}
+
+export function CardStem({ card }: { card: StudyCard }) {
+  switch (card.format) {
+    case "exam_mcq":
+    case "yes_no_triplet":
+      return <Stem lead={card.scenario} text={card.prompt} />;
+    case "adversarial_trap":
+      return (
+        <div className="flex flex-col gap-3.5">
+          <p className="max-w-[46em] text-[clamp(18px,1.6vw,23px)] leading-[1.4] text-pretty text-slate-200">
+            {card.prompt}
+          </p>
+          <blockquote
+            className={cx(
+              "max-w-[26em] font-bold tracking-[-0.03em] text-pretty text-rose-300",
+              stemSize(card.flawedClaim),
+            )}
+          >
+            {card.flawedClaim}
+          </blockquote>
+        </div>
+      );
+    default:
+      return <Stem text={card.prompt} />;
+  }
 }
 
 export function CardBody({
@@ -346,40 +406,29 @@ export function CardBody({
   draft,
   onDraft,
   disabled,
-  showKeys = true,
+  breakdown,
+  onPick,
+  narrow = false,
 }: {
   card: StudyCard;
   draft: Draft;
   onDraft: DraftUpdate;
   disabled?: boolean;
-  showKeys?: boolean;
+  breakdown?: AnswerBreakdown | null;
+  onPick?: ((optionId: string) => void) | undefined;
+  narrow?: boolean;
 }) {
+  const shared = { draft, onDraft, disabled: disabled ?? false, breakdown: breakdown ?? null };
   switch (card.format) {
     case "mental_model":
-      return <MentalModelBody card={card} draft={draft} onDraft={onDraft} disabled={disabled} />;
+      return <MentalModelBody card={card} {...shared} />;
     case "contrast_drill":
-      return <ContrastBody card={card} draft={draft} onDraft={onDraft} disabled={disabled} />;
+      return <ContrastBody card={card} {...shared} />;
     case "exam_mcq":
-      return (
-        <McqBody
-          card={card}
-          draft={draft}
-          onDraft={onDraft}
-          disabled={disabled}
-          showKeys={showKeys}
-        />
-      );
+      return <McqBody card={card} {...shared} onPick={onPick} narrow={narrow} />;
     case "yes_no_triplet":
-      return <YesNoBody card={card} draft={draft} onDraft={onDraft} disabled={disabled} />;
+      return <YesNoBody card={card} {...shared} />;
     case "adversarial_trap":
-      return <TrapBody card={card} draft={draft} onDraft={onDraft} disabled={disabled} />;
+      return <TrapBody card={card} {...shared} />;
   }
 }
-
-export const FORMAT_LABEL: Record<StudyCard["format"], string> = {
-  mental_model: "Mental model",
-  contrast_drill: "Contrast drill",
-  exam_mcq: "Exam question",
-  yes_no_triplet: "Yes / No triplet",
-  adversarial_trap: "Adversarial trap",
-};

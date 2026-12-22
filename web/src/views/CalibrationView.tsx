@@ -1,12 +1,4 @@
-import {
-  AlertTriangle,
-  ArrowLeft,
-  ArrowRight,
-  Compass,
-  Gauge,
-  PlayCircle,
-  Send,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import type {
   CalibrationAnswer,
@@ -18,14 +10,14 @@ import type {
 import {
   buildExamAnswer,
   CardBody,
+  CardStem,
   type Draft,
   draftFromExamAnswer,
   emptyDraft,
-  optionByDigit,
+  optionByLetter,
   toggleOption,
 } from "../components/CardBody.tsx";
 import {
-  Badge,
   Button,
   ConfidencePicker,
   ErrorBanner,
@@ -36,7 +28,7 @@ import {
 } from "../components/ui.tsx";
 import { api, errorMessage } from "../lib/api.ts";
 import { useApp } from "../lib/appContext.ts";
-import { DOMAIN_ACCENT, DOMAIN_META, pct, STAGE_META } from "../lib/format.ts";
+import { cx, DOMAIN_META, pct, STAGE_META } from "../lib/format.ts";
 import { digitFromCode, isPlainKey, isSubmitCombo, useHotkeys } from "../lib/hooks.ts";
 
 const CONF_BY_DIGIT: Record<number, ConfidenceLevel> = { 1: "guess", 2: "unsure", 3: "solid" };
@@ -162,23 +154,16 @@ export function CalibrationView() {
     if (!isPlainKey(event)) {
       return undefined;
     }
-    const digit = digitFromCode(event.code);
-    if (digit === null) {
-      return undefined;
-    }
-    const isMcq = probe.card.format === "exam_mcq";
-    const conf = CONF_BY_DIGIT[digit];
-    if (conf && (event.shiftKey || !isMcq)) {
+    const conf = CONF_BY_DIGIT[digitFromCode(event.code) ?? 0];
+    if (conf) {
       setConfidence(conf);
       return true;
     }
-    if (isMcq && !event.shiftKey && probe.card.format === "exam_mcq") {
-      const card = probe.card;
-      const optionId = optionByDigit(card, digit);
-      if (optionId) {
-        setDraft((d) => toggleOption(card, d, optionId));
-        return true;
-      }
+    const card = probe.card;
+    const optionId = optionByLetter(card, event.key);
+    if (card.format === "exam_mcq" && optionId) {
+      setDraft((d) => toggleOption(card, d, optionId));
+      return true;
     }
     return undefined;
   }, probe !== null);
@@ -189,96 +174,55 @@ export function CalibrationView() {
 
   if (!session || !probe) {
     return (
-      <div className="mx-auto w-full max-w-3xl">
-        <PageHeader
-          title="Calibration"
-          subtitle="A diagnostic sweep across the three AZ-900 domains"
-        />
-        {error ? (
-          <div className="mb-4">
-            <ErrorBanner message={error} />
-          </div>
+      <div className="mx-auto grid w-full max-w-[1240px] content-start gap-6 md:content-center">
+        {error ? <ErrorBanner message={error} /> : null}
+        <h1 className="max-w-[17em] text-[clamp(31px,4.4vw,62px)] leading-[1.04] font-bold tracking-[-0.03em] text-balance">
+          18 questions to find out what you already know.
+        </h1>
+        <p className="max-w-[36em] text-[clamp(18px,1.5vw,21px)] leading-normal text-pretty text-slate-300">
+          It takes about ten minutes and covers the three parts of the exam. What you know starts
+          further along. What you were certain about and got wrong comes first.
+        </p>
+        {dashboard?.calibrated ? (
+          <p className="text-[18px] text-amber-300">
+            You already did this once. Doing it again resets the concepts it asks about.
+          </p>
         ) : null}
-        <Panel className="flex flex-col gap-5 p-6">
-          <div className="flex items-start gap-4">
-            <Compass className="mt-0.5 h-6 w-6 shrink-0 text-sky-300" aria-hidden="true" />
-            <div className="flex-1">
-              <h2 className="text-lg font-semibold text-slate-50">
-                Find out what you already know
-              </h2>
-              <p className="mt-1 max-w-[65ch] text-sm leading-relaxed text-pretty text-slate-400">
-                Answer exam-style questions and rate your confidence for each. Results seed the
-                starting stage of every probed concept, so you skip what you know and confront
-                overconfident blind spots first.
-              </p>
-            </div>
-          </div>
-          <dl className="grid grid-cols-3 divide-x divide-slate-800 border-y border-slate-800 py-3 text-sm">
-            {(
-              [
-                ["18", "questions"],
-                ["~10", "minutes"],
-                ["3", "domains covered"],
-              ] as const
-            ).map(([value, label]) => (
-              <div key={label} className="flex flex-col-reverse px-4 first:pl-0">
-                <dt className="text-slate-400">{label}</dt>
-                <dd className="text-2xl font-semibold text-slate-50 tabular-nums">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          {dashboard?.calibrated ? (
-            <p className="flex items-center gap-2 text-sm text-amber-300">
-              <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-              You already calibrated. Running it again re-seeds the probed concepts.
-            </p>
-          ) : null}
-          <div>
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={start}
-              loading={busy}
-              icon={<PlayCircle className="h-5 w-5" aria-hidden="true" />}
-            >
-              Start calibration
-            </Button>
-          </div>
-        </Panel>
-        <div className="mt-4 text-sm">
-          <button
-            type="button"
-            className="min-h-11 rounded text-slate-400 underline-offset-4 hover:text-slate-200 hover:underline"
+        <div className="flex flex-wrap gap-2.5">
+          <Button
+            variant="primary"
+            size="lg"
+            className="max-md:w-full"
+            onClick={start}
+            loading={busy}
+          >
+            Start the 18 questions
+          </Button>
+          <Button
+            variant="ghost"
+            size="lg"
+            className="max-md:w-full"
             onClick={() => navigate("study")}
           >
-            Skip for now and go to Study
-          </button>
+            Skip it and study
+          </Button>
         </div>
       </div>
     );
   }
 
-  const answeredCount = Object.keys(answers).length;
-
   return (
-    <div className="mx-auto w-full max-w-4xl">
-      <PageHeader
-        title="Calibration"
-        subtitle={`Question ${index + 1} of ${total} · ${answeredCount} answered`}
-      />
-      <ProgressBar value={index + (ready ? 1 : 0)} max={total} className="mb-4" />
-      {error ? (
-        <div className="mb-4">
-          <ErrorBanner message={error} />
-        </div>
-      ) : null}
-      <Panel className="flex flex-col gap-5 p-4 md:p-6">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge className={DOMAIN_ACCENT[probe.domainId]}>
-            {DOMAIN_META[probe.domainId].short}
-          </Badge>
-          <Badge>{probe.card.format === "exam_mcq" ? "Exam question" : "Yes / No triplet"}</Badge>
-        </div>
+    <div className="grid w-full grid-rows-[1fr_auto] gap-6">
+      <div className="mx-auto grid w-full max-w-[1240px] content-start gap-4 md:content-center md:gap-6">
+        <p className="flex flex-wrap gap-x-[22px] gap-y-1 text-base text-slate-400">
+          <b className="font-semibold text-sky-400">{DOMAIN_META[probe.domainId].short}</b>
+          <span className="tabular-nums">
+            Question {index + 1} of {total}
+          </span>
+        </p>
+        {error ? <ErrorBanner message={error} /> : null}
+        <CardStem card={probe.card} />
+        <ConfidencePicker value={confidence} onChange={setConfidence} disabled={busy} />
         <CardBody
           key={probe.id}
           card={probe.card}
@@ -286,56 +230,68 @@ export function CalibrationView() {
           onDraft={setDraft}
           disabled={busy}
         />
-        <div className="flex flex-col gap-4 border-t border-slate-800 pt-4">
-          <ConfidencePicker
-            value={confidence}
-            onChange={setConfidence}
-            shiftKeys={probe.card.format === "exam_mcq"}
-          />
-          <div className="flex items-center justify-between gap-2">
-            <Button
-              variant="ghost"
-              onClick={back}
-              disabled={index === 0 || busy}
-              icon={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
-            >
-              Back
-            </Button>
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={advance}
-              disabled={!ready}
-              loading={busy}
-              icon={
-                isLast ? (
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                )
-              }
-            >
-              {isLast ? "Finish calibration" : "Next"}
-            </Button>
-          </div>
+        <div className="flex min-h-[58px] flex-wrap items-center gap-2.5">
+          <Button
+            variant="primary"
+            size="lg"
+            className="max-md:flex-1"
+            onClick={advance}
+            disabled={!ready}
+            loading={busy}
+          >
+            {isLast ? "See the result" : "Next question"}
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="lg"
+            className="max-md:order-first max-md:px-4"
+            onClick={back}
+            disabled={index === 0 || busy}
+            icon={<ArrowLeft className="h-5 w-5" aria-hidden="true" />}
+          >
+            Back
+          </Button>
+          <span
+            className="text-base text-slate-400 max-md:order-last max-md:w-full"
+            aria-live="polite"
+          >
+            {answer === null
+              ? "Pick an answer to go on."
+              : confidence === null
+                ? "Say how sure you are to go on."
+                : ""}
+          </span>
+          <p className="ml-auto hidden items-center gap-4 text-xs text-faint lg:flex">
+            {probe.card.format === "exam_mcq" ? (
+              <span>
+                <Kbd>A</Kbd> to <Kbd>{"ABCDEFGHI"[probe.card.options.length - 1]}</Kbd> answer
+              </span>
+            ) : null}
+            <span>
+              <Kbd>1</Kbd> to <Kbd>3</Kbd> how sure
+            </span>
+            <span>
+              <Kbd>Ctrl</Kbd> <Kbd>Enter</Kbd> next
+            </span>
+          </p>
         </div>
-      </Panel>
-      <p className="mt-4 hidden items-center gap-3 text-xs text-slate-400 md:flex">
-        <span>
-          <Kbd>Ctrl</Kbd>+<Kbd>Enter</Kbd> next
-        </span>
-        <span>
-          {probe.card.format === "exam_mcq" ? (
-            <>
-              <Kbd>1</Kbd>–<Kbd>4</Kbd> option · <Kbd>⇧1</Kbd>–<Kbd>⇧3</Kbd> confidence
-            </>
-          ) : (
-            <>
-              <Kbd>1</Kbd>–<Kbd>3</Kbd> confidence
-            </>
-          )}
-        </span>
-      </p>
+      </div>
+      <ol
+        className="mx-auto flex w-full max-w-[1240px] gap-[3px]"
+        aria-label={`${Object.keys(answers).length} of ${total} answered`}
+      >
+        {session.probes.map((item, i) => (
+          <li
+            key={item.id}
+            className={cx(
+              "h-3 flex-1 rounded-[3px] md:h-[26px] md:rounded",
+              answers[item.id] ? "bg-sky-400" : "bg-slate-800",
+              i === index && "outline-2 outline-offset-1 outline-white md:outline-3",
+            )}
+          />
+        ))}
+      </ol>
     </div>
   );
 }
@@ -357,35 +313,30 @@ function SummaryScreen({
   const stages: MasteryStage[] = [1, 2, 3, 4];
 
   return (
-    <div className="mx-auto w-full max-w-4xl">
+    <div className="mx-auto w-full max-w-[1240px]">
       <PageHeader
-        title="Calibration complete"
-        subtitle="Your starting map is set. The study queue now adapts to these results."
+        title={`You know ${pct(ratio)} of it already.`}
+        subtitle={`${summary.correctCount} of ${summary.totalProbes} right. Your questions now start from here.`}
         actions={
-          <Button variant="ghost" onClick={onRestart}>
-            Run again
-          </Button>
+          <>
+            <Button variant="ghost" size="lg" onClick={onRestart}>
+              Run it again
+            </Button>
+            <Button variant="primary" size="lg" onClick={() => navigate("study")}>
+              Start studying
+            </Button>
+          </>
         }
       />
-      <div className="grid gap-4 md:grid-cols-3">
-        <Panel className="flex flex-col gap-2">
-          <h2 className="flex items-center gap-2 text-sm font-medium text-slate-300">
-            <Gauge className="h-4 w-4 text-slate-400" aria-hidden="true" />
-            Overall
-          </h2>
-          <span className="text-4xl font-semibold text-slate-50 tabular-nums">{pct(ratio)}</span>
-          <span className="text-sm text-slate-400 tabular-nums">
-            {summary.correctCount} / {summary.totalProbes} correct
-          </span>
-        </Panel>
-        <Panel className="flex flex-col gap-3 md:col-span-2">
-          <h2 className="text-sm font-medium text-slate-300">By domain</h2>
+      <div className="grid gap-4">
+        <Panel className="flex flex-col gap-4">
+          <h2 className="text-lg font-semibold">The three parts of the exam</h2>
           {summary.domainScores.map((d) => (
             <div key={d.domainId} className="flex flex-col gap-1">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-slate-200">{DOMAIN_META[d.domainId].short}</span>
                 <span className="text-slate-400 tabular-nums">
-                  {d.correct}/{d.total} · {pct(d.ratio)}
+                  {d.correct} of {d.total}
                 </span>
               </div>
               <ProgressBar
@@ -405,14 +356,11 @@ function SummaryScreen({
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         <Panel>
-          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-rose-200">
-            <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-            Overconfident misses ({summary.overconfidentConceptIds.length})
+          <h2 className="mb-3 text-lg font-semibold text-balance">
+            You were certain, and wrong: {summary.overconfidentConceptIds.length}
           </h2>
           {summary.overconfidentConceptIds.length === 0 ? (
-            <p className="text-sm text-slate-400">
-              None. Your confidence matched your accuracy, which is a great sign.
-            </p>
+            <p className="text-base text-slate-400">None. When you were certain, you were right.</p>
           ) : (
             <ul className="flex flex-col gap-2">
               {summary.overconfidentConceptIds.map((id) => (
@@ -420,7 +368,7 @@ function SummaryScreen({
                   <button
                     type="button"
                     onClick={() => navigate("study", { conceptId: id })}
-                    className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-rose-500/30 bg-rose-500/5 px-3 py-2 text-left text-sm text-slate-200 hover:bg-rose-500/10"
+                    className="flex min-h-12 w-full items-center justify-between gap-2 rounded-lg bg-wrong px-4 py-2 text-left text-base font-semibold hover:brightness-125"
                   >
                     {conceptTitle(id)}
                     <ArrowRight className="h-4 w-4 text-rose-300" aria-hidden="true" />
@@ -431,9 +379,7 @@ function SummaryScreen({
           )}
         </Panel>
         <Panel>
-          <h2 className="mb-3 text-sm font-semibold text-slate-200">
-            Seeded stages ({seededTotal} concepts)
-          </h2>
+          <h2 className="mb-3 text-lg font-semibold">Where {seededTotal} concepts start</h2>
           <div className="mb-3 flex h-3 overflow-hidden rounded-full bg-slate-800">
             {stages.map((s) =>
               stageCounts[s] > 0 ? (
@@ -445,13 +391,11 @@ function SummaryScreen({
               ) : null,
             )}
           </div>
-          <ul className="grid grid-cols-2 gap-2 text-sm">
+          <ul className="flex flex-col gap-1.5 text-base">
             {stages.map((s) => (
               <li key={s} className="flex items-center gap-2">
-                <span className={`h-2.5 w-2.5 rounded-full ${STAGE_META[s].bar}`} />
-                <span className="text-slate-300">
-                  S{s} {STAGE_META[s].name}
-                </span>
+                <span className={`h-3.5 w-3.5 rounded-[3px] ${STAGE_META[s].bar}`} />
+                <span className="text-slate-300">{STAGE_META[s].name}</span>
                 <span className="ml-auto font-semibold text-slate-100 tabular-nums">
                   {stageCounts[s]}
                 </span>
@@ -459,17 +403,6 @@ function SummaryScreen({
             ))}
           </ul>
         </Panel>
-      </div>
-
-      <div className="mt-6 flex justify-end">
-        <Button
-          variant="primary"
-          size="lg"
-          onClick={() => navigate("study")}
-          icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-        >
-          Start studying
-        </Button>
       </div>
     </div>
   );

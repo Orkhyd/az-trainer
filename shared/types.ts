@@ -140,6 +140,23 @@ export interface SubmitAnswerRequest {
   elapsedMs: number;
 }
 
+export interface OptionVerdict {
+  id: string;
+  correct: boolean;
+  why: string | null;
+}
+
+export interface StatementVerdict {
+  id: string;
+  answer: boolean;
+  why: string | null;
+}
+
+export type AnswerBreakdown =
+  | { format: "exam_mcq"; options: OptionVerdict[]; explanation: string | null }
+  | { format: "yes_no_triplet"; statements: StatementVerdict[]; explanation: string }
+  | { format: "contrast_drill"; mapping: Record<string, string>; explanation: string };
+
 export interface GradeResult {
   cardId: string;
   conceptId: string;
@@ -155,6 +172,7 @@ export interface GradeResult {
   nextDueAt: IsoDateTime;
   intervalDays: number;
   conceptLearnUrl: string;
+  breakdown: AnswerBreakdown | null;
 }
 
 export interface FollowUpRequest {
@@ -210,6 +228,7 @@ export interface CalibrationSummary {
 export interface ConceptProgressItem {
   conceptId: string;
   domainId: DomainId;
+  objective: string;
   title: string;
   stage: MasteryStage;
   dueAt: IsoDateTime | null;

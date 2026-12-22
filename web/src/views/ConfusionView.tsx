@@ -1,21 +1,19 @@
-import { ArrowLeftRight, CheckCircle2, Grid3x3, List, Search, Swords } from "lucide-react";
+import { ArrowLeftRight, Grid3x3, List, Search } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
-import type { ConfusionMatrixResponse, DomainId } from "../../../shared/types.ts";
-import {
-  Badge,
-  Button,
-  EmptyState,
-  ErrorBanner,
-  PageHeader,
-  Panel,
-  Spinner,
-} from "../components/ui.tsx";
+import type { ConfusionMatrixResponse } from "../../../shared/types.ts";
+import { Button, EmptyState, ErrorBanner, PageHeader, Spinner } from "../components/ui.tsx";
 import { api } from "../lib/api.ts";
 import { useApp } from "../lib/appContext.ts";
-import { cx, DOMAIN_ACCENT, DOMAIN_META, formatDateTime, humanizeId } from "../lib/format.ts";
+import { cx, formatDate, humanizeId } from "../lib/format.ts";
 import { useAsync } from "../lib/hooks.ts";
 
 type StatusFilter = "active" | "resolved" | "all";
+
+const STATUS_LABEL: Record<StatusFilter, string> = {
+  active: "Still mixed up",
+  resolved: "Sorted out",
+  all: "All",
+};
 
 interface Pair {
   key: string;
@@ -58,15 +56,15 @@ export function ConfusionView() {
   const [layout, setLayout] = useState<"list" | "matrix">("list");
 
   const lookup = useMemo(() => {
-    const map = new Map<string, { title: string; domainId: DomainId }>();
+    const map = new Map<string, string>();
     for (const c of state.data?.concepts ?? []) {
-      map.set(c.id, { title: c.title, domainId: c.domainId });
+      map.set(c.id, c.title);
     }
     return map;
   }, [state.data]);
 
   const pairs = useMemo(() => (state.data ? buildPairs(state.data) : []), [state.data]);
-  const title = useCallback((id: string) => lookup.get(id)?.title ?? humanizeId(id), [lookup]);
+  const title = useCallback((id: string) => lookup.get(id) ?? humanizeId(id), [lookup]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -80,35 +78,44 @@ export function ConfusionView() {
   const activeCount = pairs.filter((p) => !p.resolved).length;
 
   return (
-    <div className="mx-auto w-full max-w-5xl">
-      <PageHeader
-        title="Confusions"
-        subtitle={`${activeCount} active pair${activeCount === 1 ? "" : "s"} · ${pairs.length - activeCount} resolved`}
-        actions={
-          <Button
-            variant="primary"
-            size="lg"
-            disabled={activeCount === 0}
-            onClick={() => navigate("study", { mode: "confusion" })}
-            icon={<Swords className="h-5 w-5" aria-hidden="true" />}
-          >
-            Crush My Confusions
-          </Button>
-        }
-      />
+    <div className="mx-auto w-full max-w-[1240px]">
+      {pairs.length > 0 ? (
+        <PageHeader
+          title={
+            activeCount === 0
+              ? "No mix-ups left."
+              : `You mix up ${activeCount} pair${activeCount === 1 ? "" : "s"}.`
+          }
+          subtitle={`${pairs.length - activeCount} sorted out so far.`}
+          actions={
+            <Button
+              variant="primary"
+              size="lg"
+              disabled={activeCount === 0}
+              onClick={() => navigate("study", { mode: "confusion" })}
+            >
+              Practise them
+            </Button>
+          }
+        />
+      ) : null}
       {state.loading && !state.data ? <Spinner /> : null}
       {state.error ? <ErrorBanner message={state.error} onRetry={state.reload} /> : null}
       {state.data && pairs.length === 0 ? (
         <EmptyState
-          icon={<CheckCircle2 className="h-10 w-10" aria-hidden="true" />}
-          title="No confusions recorded yet"
+          title="No mix-ups yet."
+          action={
+            <Button variant="primary" size="lg" onClick={() => navigate("study")}>
+              Study now
+            </Button>
+          }
         >
-          When you mix up two look-alike concepts during study, the pair shows up here so you can
-          drill the contrast until it sticks.
+          When you take one concept for another, the pair shows up here so you can practise telling
+          them apart.
         </EmptyState>
       ) : null}
       {state.data && pairs.length > 0 ? (
-        <Panel>
+        <section aria-label="Pairs you mix up">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             {(["active", "resolved", "all"] as const).map((s) => (
               <button
@@ -117,37 +124,37 @@ export function ConfusionView() {
                 aria-pressed={status === s}
                 onClick={() => setStatus(s)}
                 className={cx(
-                  "min-h-9 rounded-full border px-3 text-xs font-medium capitalize max-md:min-h-11",
+                  "min-h-11 rounded-lg px-3.5 text-base font-semibold transition-colors",
                   status === s
-                    ? "border-sky-400 bg-sky-500/15 text-sky-100"
-                    : "border-slate-700 text-slate-400 hover:text-slate-200",
+                    ? "bg-slate-100 text-on-sky"
+                    : "bg-slate-900 text-slate-300 hover:bg-slate-800",
                 )}
               >
-                {s}
+                {STATUS_LABEL[s]}
               </button>
             ))}
-            <label className="relative flex items-center max-sm:w-full sm:ml-auto sm:w-48">
+            <label className="relative flex items-center max-sm:w-full sm:ml-auto sm:w-64">
               <Search
-                className="pointer-events-none absolute left-3 h-4 w-4 text-faint"
+                className="pointer-events-none absolute left-3.5 h-[18px] w-[18px] text-faint"
                 aria-hidden="true"
               />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Filter pairs…"
-                aria-label="Filter pairs"
-                className="h-10 w-full rounded-lg border border-slate-700 bg-slate-950/60 pr-3 pl-9 text-sm text-slate-100 placeholder:text-faint focus:border-sky-500 focus:outline-none max-md:h-11"
+                placeholder="Find a concept"
+                aria-label="Find a concept"
+                className="h-12 w-full rounded-[10px] border-2 border-transparent bg-slate-900 pr-3 pl-10 text-base placeholder:text-faint focus:border-sky-400 focus:outline-none"
               />
             </label>
-            <div className="hidden rounded-lg border border-slate-800 p-0.5 md:flex">
+            <div className="hidden rounded-[10px] bg-slate-900 p-1 md:flex">
               <button
                 type="button"
                 aria-label="List view"
                 aria-pressed={layout === "list"}
                 onClick={() => setLayout("list")}
                 className={cx(
-                  "rounded-md p-2 transition-colors",
+                  "grid h-11 w-11 place-items-center rounded-[7px] transition-colors",
                   layout === "list"
                     ? "bg-slate-800 text-slate-100"
                     : "text-slate-400 hover:text-slate-200",
@@ -161,7 +168,7 @@ export function ConfusionView() {
                 aria-pressed={layout === "matrix"}
                 onClick={() => setLayout("matrix")}
                 className={cx(
-                  "rounded-md p-2 transition-colors",
+                  "grid h-11 w-11 place-items-center rounded-[7px] transition-colors",
                   layout === "matrix"
                     ? "bg-slate-800 text-slate-100"
                     : "text-slate-400 hover:text-slate-200",
@@ -173,73 +180,45 @@ export function ConfusionView() {
           </div>
 
           {visible.length === 0 ? (
-            <p className="py-8 text-center text-sm text-faint">No pair matches this filter.</p>
+            <p className="py-6 text-base text-slate-400">No pair matches.</p>
           ) : layout === "matrix" ? (
             <Matrix pairs={visible} title={title} />
           ) : (
-            <ul className="flex flex-col divide-y divide-slate-800 border-t border-slate-800">
+            <ul className="flex flex-col gap-2.5">
               {visible.map((p) => (
                 <li
                   key={p.key}
-                  className={cx(
-                    "flex flex-col gap-3 py-3 sm:flex-row sm:items-center",
-                    p.resolved && "opacity-70",
-                  )}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 rounded-[14px] bg-slate-900 p-4 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-x-6 md:px-5"
                 >
-                  <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-sm">
-                    <ConceptChip title={title(p.a)} domainId={lookup.get(p.a)?.domainId} />
-                    <ArrowLeftRight className="h-4 w-4 shrink-0 text-faint" aria-hidden="true" />
-                    <ConceptChip title={title(p.b)} domainId={lookup.get(p.b)?.domainId} />
-                  </div>
-                  <div className="flex items-center gap-2 text-xs text-slate-400 tabular-nums">
-                    <Badge
-                      className={
-                        p.count >= 3
-                          ? "border-rose-500/40 bg-rose-500/15 text-rose-200"
-                          : "border-slate-700 bg-slate-800 text-slate-300"
-                      }
+                  <p className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[19px] leading-tight font-semibold">
+                    {title(p.a)}
+                    <ArrowLeftRight
+                      className="h-[18px] w-[18px] shrink-0 text-sky-400"
+                      aria-label="and"
+                    />
+                    {title(p.b)}
+                  </p>
+                  <p className="text-base text-slate-400 tabular-nums max-md:col-start-1">
+                    <span className={p.resolved ? "text-emerald-300" : "text-rose-300"}>
+                      {p.resolved ? "Sorted out" : `${p.count} time${p.count === 1 ? "" : "s"}`}
+                    </span>
+                    , last on {formatDate(p.lastSeenAt)}
+                  </p>
+                  {p.resolved ? null : (
+                    <Button
+                      className="max-md:col-start-2 max-md:row-span-2 max-md:row-start-1"
+                      onClick={() => navigate("study", { mode: "confusion", conceptId: p.a })}
                     >
-                      ×{p.count}
-                    </Badge>
-                    <span className="whitespace-nowrap">{formatDateTime(p.lastSeenAt)}</span>
-                    {p.resolved ? (
-                      <Badge className="border-emerald-500/40 bg-emerald-500/10 text-emerald-300">
-                        Resolved
-                      </Badge>
-                    ) : (
-                      <Badge className="border-amber-500/40 bg-amber-500/10 text-amber-300">
-                        Active
-                      </Badge>
-                    )}
-                  </div>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => navigate("study", { mode: "confusion", conceptId: p.a })}
-                  >
-                    Drill
-                  </Button>
+                      Practise
+                    </Button>
+                  )}
                 </li>
               ))}
             </ul>
           )}
-        </Panel>
+        </section>
       ) : null}
     </div>
-  );
-}
-
-function ConceptChip({ title, domainId }: { title: string; domainId?: DomainId | undefined }) {
-  return (
-    <span
-      className={cx(
-        "inline-flex max-w-full items-center rounded-md border px-2 py-1 font-medium",
-        domainId ? DOMAIN_ACCENT[domainId] : "border-slate-700 text-slate-200",
-      )}
-      title={domainId ? DOMAIN_META[domainId].short : undefined}
-    >
-      <span className="truncate">{title}</span>
-    </span>
   );
 }
 
@@ -292,7 +271,7 @@ function Matrix({ pairs, title }: { pairs: Pair[]; title: (id: string) => string
                     key={col}
                     title={p ? `${title(row)} ↔ ${title(col)} ×${p.count}` : undefined}
                     className={cx(
-                      "h-8 w-8 rounded text-center",
+                      "h-9 w-9 rounded-md text-center",
                       row === col ? "bg-slate-800/40" : p ? "" : "bg-slate-900",
                       p?.resolved ? "text-emerald-200" : "text-rose-50",
                     )}

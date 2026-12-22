@@ -131,11 +131,11 @@ export function SettingsView() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-5xl">
-      <PageHeader title="Settings" subtitle="Study plan, AI engine and device" />
+    <div className="mx-auto w-full max-w-[1240px]">
+      <PageHeader title="Settings" />
       <div className="grid gap-4 lg:grid-cols-5">
         <Panel className="lg:col-span-3">
-          <h2 className="mb-4 text-base font-semibold text-slate-100">Study plan</h2>
+          <h2 className="mb-4 text-lg font-semibold">Study plan</h2>
           {settings.loading && !form ? <Spinner /> : null}
           {settings.error ? (
             <ErrorBanner message={settings.error} onRetry={settings.reload} />
@@ -144,7 +144,7 @@ export function SettingsView() {
             <form onSubmit={save} className="flex flex-col gap-4">
               <Field
                 label="Exam date"
-                hint="Drives the 6-month pacing target"
+                hint="Sets the pace on your progress page"
                 error={undefined}
                 htmlFor="examDate"
               >
@@ -160,7 +160,7 @@ export function SettingsView() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field
                   label="New concepts per day"
-                  hint="0–50"
+                  hint="0 to 50"
                   error={errors.dailyNewConcepts}
                   htmlFor="dailyNewConcepts"
                 >
@@ -180,7 +180,7 @@ export function SettingsView() {
                 </Field>
                 <Field
                   label="Daily review limit"
-                  hint="0–1000"
+                  hint="0 to 1000"
                   error={errors.dailyReviewLimit}
                   htmlFor="dailyReviewLimit"
                 >
@@ -200,8 +200,8 @@ export function SettingsView() {
                 </Field>
               </div>
               <Field
-                label={`Desired retention · ${Math.round(Number(form.desiredRetention) * 100) || 0}%`}
-                hint="Higher retention means shorter FSRS intervals and more reviews"
+                label={`How much to remember: ${Math.round(Number(form.desiredRetention) * 100) || 0}%`}
+                hint="Higher means more reviews, closer together"
                 error={errors.desiredRetention}
                 htmlFor="desiredRetention"
               >
@@ -261,7 +261,7 @@ export function SettingsView() {
         <div className="flex flex-col gap-4 lg:col-span-2">
           <Panel>
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-base font-semibold text-slate-100">Status</h2>
+              <h2 className="text-lg font-semibold">Status</h2>
               <Button
                 size="sm"
                 variant="ghost"
@@ -278,7 +278,7 @@ export function SettingsView() {
                 ok={health.data?.status === "ok"}
                 detail={
                   health.data
-                    ? `v${health.data.version} · up ${formatUptime(health.data.uptimeSeconds)}`
+                    ? `Version ${health.data.version}, up ${formatUptime(health.data.uptimeSeconds)}`
                     : "…"
                 }
               />
@@ -296,11 +296,9 @@ export function SettingsView() {
                 )}
                 <span className="flex-1 text-slate-300">AI engine</span>
                 {settings.data?.geminiConfigured || health.data?.geminiConfigured ? (
-                  <Badge className="border-sky-500/40 bg-sky-500/10 text-sky-300">
-                    Gemini Live
-                  </Badge>
+                  <Badge className="bg-sky-400 text-on-sky">Gemini</Badge>
                 ) : (
-                  <Badge>Local Rubric</Badge>
+                  <Badge>Local rules</Badge>
                 )}
               </li>
             </ul>
@@ -313,7 +311,7 @@ export function SettingsView() {
           </Panel>
 
           <Panel>
-            <h2 className="mb-2 flex items-center gap-2 text-base font-semibold text-slate-100">
+            <h2 className="mb-2 flex items-center gap-2 text-lg font-semibold">
               <Smartphone className="h-4 w-4" aria-hidden="true" />
               Install on Android
             </h2>
@@ -331,7 +329,7 @@ export function SettingsView() {
 
           {pinRequired ? (
             <Panel>
-              <h2 className="mb-2 text-base font-semibold text-slate-100">Session</h2>
+              <h2 className="mb-2 text-lg font-semibold">Session</h2>
               <p className="mb-3 text-sm text-slate-400">This device is unlocked with your PIN.</p>
               <Button
                 variant="danger"
@@ -350,10 +348,8 @@ export function SettingsView() {
 
 function inputClass(invalid: boolean): string {
   return cx(
-    "h-11 w-full rounded-lg border bg-slate-950/60 px-3 text-sm text-slate-100 focus:ring-2 focus:outline-none md:h-10",
-    invalid
-      ? "border-rose-500 focus:ring-rose-500/30"
-      : "border-slate-700 focus:border-sky-500 focus:ring-sky-500/30",
+    "h-12 w-full rounded-[10px] border-2 bg-slate-950 px-3.5 text-base focus:outline-none",
+    invalid ? "border-rose-400" : "border-slate-700 focus:border-sky-400",
   );
 }
 

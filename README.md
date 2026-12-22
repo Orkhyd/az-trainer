@@ -6,7 +6,7 @@ Adaptive practice for the Microsoft AZ-900 (Azure Fundamentals) exam. Live demo:
 
 - Covers the 3 exam domains with a syllabus of 96 concepts, each with facts, common traps and look-alike concepts.
 - Five card formats, unlocked by mastery stage: mental model (free text), contrast drill, exam-style multiple choice, yes/no triplet, adversarial trap (spot the flaw in a claim).
-- Spaced repetition scheduled with FSRS (`ts-fsrs`), driven by correctness and your stated confidence (guess, unsure, solid).
+- Spaced repetition scheduled with FSRS (`ts-fsrs`), driven by correctness and your stated confidence (guessing, fairly sure, certain).
 - Mock exams of 40 questions.
 - Dashboard with per-domain progress, due reviews, readiness score and pacing against an exam date.
 - Confidence calibration view and a confusion matrix of concepts you mix up.

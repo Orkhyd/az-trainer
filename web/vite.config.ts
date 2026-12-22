@@ -23,8 +23,8 @@ export default defineConfig({
         display: "standalone",
         display_override: ["window-controls-overlay", "standalone"],
         orientation: "any",
-        background_color: "#020617",
-        theme_color: "#020617",
+        background_color: "#061024",
+        theme_color: "#061024",
         categories: ["education", "productivity"],
         icons: [
           { src: "pwa-192x192.png", sizes: "192x192", type: "image/png", purpose: "any" },

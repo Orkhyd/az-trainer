@@ -1,4 +1,4 @@
-import { AlertTriangle, Bot, Cpu, Loader2, Mic, MicOff, RotateCw } from "lucide-react";
+import { AlertTriangle, Loader2, Mic, MicOff, RotateCw } from "lucide-react";
 import {
   type ButtonHTMLAttributes,
   forwardRef,
@@ -7,41 +7,25 @@ import {
   useEffect,
   useRef,
 } from "react";
-import type { CardSource, ConfidenceLevel, MasteryStage } from "../../../shared/types.ts";
+import type { ConfidenceLevel, MasteryStage } from "../../../shared/types.ts";
 import { CONFIDENCE_META, cx, STAGE_META } from "../lib/format.ts";
 import { appendDictation, useSpeech } from "../lib/speech.ts";
 
-type Variant =
-  | "primary"
-  | "secondary"
-  | "ghost"
-  | "outline"
-  | "danger"
-  | "danger-outline"
-  | "warning-soft"
-  | "success";
+type Variant = "primary" | "secondary" | "ghost" | "danger" | "warning-soft";
 type Size = "sm" | "md" | "lg";
 
 const VARIANT: Record<Variant, string> = {
-  primary:
-    "bg-sky-500 text-slate-950 hover:bg-sky-400 active:bg-sky-600 focus-visible:ring-sky-300",
-  secondary:
-    "bg-slate-800 text-slate-100 hover:bg-slate-700 border border-slate-700 focus-visible:ring-slate-400",
-  ghost: "text-slate-300 hover:bg-slate-800 hover:text-slate-100 focus-visible:ring-slate-400",
-  outline:
-    "border border-slate-700 text-slate-200 hover:border-slate-600 hover:bg-slate-800 focus-visible:ring-slate-400",
-  "danger-outline":
-    "border border-rose-500/40 text-rose-200 hover:bg-rose-500/15 focus-visible:ring-rose-300",
-  "warning-soft":
-    "border border-amber-400 bg-amber-500/15 text-amber-100 hover:bg-amber-500/25 focus-visible:ring-amber-300",
-  danger: "bg-rose-500/90 text-white hover:bg-rose-500 focus-visible:ring-rose-300",
-  success: "bg-emerald-500 text-slate-950 hover:bg-emerald-400 focus-visible:ring-emerald-300",
+  primary: "bg-sky-400 font-bold text-on-sky hover:bg-sky-300",
+  secondary: "bg-slate-800 text-slate-100 hover:bg-slate-700",
+  ghost: "text-slate-400 hover:bg-slate-800 hover:text-slate-100",
+  "warning-soft": "bg-amber-300 text-on-sky hover:bg-amber-200",
+  danger: "bg-wrong text-rose-300 hover:bg-rose-400 hover:text-on-sky",
 };
 
 const SIZE: Record<Size, string> = {
-  sm: "min-h-9 px-3 text-sm gap-1.5 max-md:min-h-11",
-  md: "min-h-10 px-4 text-sm gap-2 max-md:min-h-11",
-  lg: "min-h-12 px-5 text-base gap-2",
+  sm: "min-h-11 px-3.5 text-sm gap-1.5",
+  md: "min-h-11 px-4 text-sm gap-2",
+  lg: "min-h-[54px] px-7 text-[18px] gap-2",
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -61,8 +45,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       type="button"
       disabled={disabled || loading}
       className={cx(
-        "inline-flex items-center justify-center rounded-lg font-medium transition-colors",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950",
+        "inline-flex items-center justify-center rounded-[10px] font-semibold transition-colors",
         "disabled:cursor-not-allowed disabled:opacity-50",
         VARIANT[variant],
         SIZE[size],
@@ -76,14 +59,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   );
 });
 
-export type PanelTone = "default" | "raised" | "success" | "danger" | "warning";
+export type PanelTone = "default" | "raised" | "success" | "danger";
 
 const PANEL_TONE: Record<PanelTone, string> = {
-  default: "border-slate-800 bg-slate-900/70",
-  raised: "border-slate-700 bg-slate-900",
-  success: "border-emerald-500/40 bg-emerald-950/30",
-  danger: "border-rose-500/40 bg-rose-950/30",
-  warning: "border-amber-500/40 bg-amber-950/25",
+  default: "bg-slate-900",
+  raised: "bg-slate-900",
+  success: "bg-right",
+  danger: "bg-wrong",
 };
 
 export function Panel({
@@ -101,7 +83,7 @@ export function Panel({
   "aria-labelledby"?: string;
 }) {
   return (
-    <Tag className={cx("rounded-xl border p-4 md:p-5", PANEL_TONE[tone], className)} {...rest}>
+    <Tag className={cx("rounded-[14px] p-4 md:p-6", PANEL_TONE[tone], className)} {...rest}>
       {children}
     </Tag>
   );
@@ -120,8 +102,8 @@ export function Badge({
     <span
       title={title}
       className={cx(
-        "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap",
-        className ?? "border-slate-700 bg-slate-800 text-slate-300",
+        "inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold whitespace-nowrap",
+        className ?? "bg-slate-800 text-slate-300",
       )}
     >
       {children}
@@ -131,7 +113,7 @@ export function Badge({
 
 export function Kbd({ children }: { children: ReactNode }) {
   return (
-    <kbd className="rounded border border-slate-700 bg-slate-800 px-1.5 py-0.5 font-mono text-[11px] text-slate-300">
+    <kbd className="inline-grid h-[26px] min-w-[26px] place-items-center rounded-[5px] bg-slate-800 px-1.5 font-sans text-xs font-semibold text-slate-400">
       {children}
     </kbd>
   );
@@ -150,7 +132,7 @@ export function ErrorBanner({ message, onRetry }: { message: string; onRetry?: (
   return (
     <div
       role="alert"
-      className="flex flex-wrap items-center gap-3 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
+      className="flex flex-wrap items-center gap-3 rounded-[10px] bg-wrong px-4 py-3 text-sm text-rose-300"
     >
       <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
       <span className="flex-1">{message}</span>
@@ -163,7 +145,7 @@ export function ErrorBanner({ message, onRetry }: { message: string; onRetry?: (
   );
 }
 
-export function StageDots({ stage, compact }: { stage: MasteryStage; compact?: boolean }) {
+export function StageDots({ stage }: { stage: MasteryStage }) {
   const stages: MasteryStage[] = [1, 2, 3, 4];
   return (
     <div
@@ -176,59 +158,32 @@ export function StageDots({ stage, compact }: { stage: MasteryStage; compact?: b
         <span
           key={s}
           className={cx(
-            "flex items-center justify-center rounded-full text-[11px] font-semibold tabular-nums",
-            compact ? "h-2 w-5" : "h-5 min-w-7 px-1.5",
-            s <= stage
-              ? cx(STAGE_META[stage].bar, "text-slate-950")
-              : "bg-slate-800 text-slate-400",
+            "h-3 w-6 rounded-[3px]",
+            s <= stage ? STAGE_META[stage].bar : "bg-slate-800",
           )}
-        >
-          {compact ? null : `S${s}`}
-        </span>
+        />
       ))}
     </div>
   );
 }
 
-export function SourceBadge({ source }: { source: CardSource }) {
-  return source === "gemini" ? (
-    <Badge className="border-sky-500/40 bg-sky-500/10 text-sky-300" title="Generated by Gemini">
-      <Bot className="h-3 w-3" aria-hidden="true" />
-      Gemini
-    </Badge>
-  ) : (
-    <Badge
-      className="border-slate-600 bg-slate-800 text-slate-300"
-      title="Generated from the local syllabus"
-    >
-      <Cpu className="h-3 w-3" aria-hidden="true" />
-      Local
-    </Badge>
-  );
-}
-
-const CONF_ACTIVE: Record<ConfidenceLevel, string> = {
-  guess: "border-rose-400 bg-rose-500/15 text-rose-200",
-  unsure: "border-amber-400 bg-amber-500/15 text-amber-200",
-  solid: "border-emerald-400 bg-emerald-500/15 text-emerald-200",
-};
-
 export function ConfidencePicker({
   value,
   onChange,
   disabled,
-  shiftKeys,
 }: {
   value: ConfidenceLevel | null;
   onChange: (value: ConfidenceLevel) => void;
   disabled?: boolean;
-  shiftKeys?: boolean;
 }) {
   const levels: ConfidenceLevel[] = ["guess", "unsure", "solid"];
   return (
-    <fieldset className="flex flex-col gap-2" disabled={disabled}>
-      <legend className="mb-2 text-sm font-medium text-slate-300">How sure are you?</legend>
-      <div className="grid grid-cols-3 gap-2">
+    <fieldset
+      className="flex flex-wrap items-center gap-x-3.5 gap-y-2.5 text-base text-slate-400"
+      disabled={disabled}
+    >
+      <legend className="contents">Before you answer, how sure are you?</legend>
+      <div className="flex rounded-[10px] bg-slate-900 p-1 max-md:w-full">
         {levels.map((level) => {
           const meta = CONFIDENCE_META[level];
           const active = value === level;
@@ -237,18 +192,14 @@ export function ConfidencePicker({
               key={level}
               type="button"
               aria-pressed={active}
+              aria-keyshortcuts={meta.key}
+              title={`Key ${meta.key}`}
               onClick={() => onChange(level)}
               className={cx(
-                "flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 text-sm font-medium transition-colors",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
-                active
-                  ? CONF_ACTIVE[level]
-                  : "border-slate-700 bg-slate-800/60 text-slate-300 hover:bg-slate-800",
+                "min-h-11 rounded-[7px] px-[18px] font-semibold transition-colors max-md:flex-1 max-md:px-0",
+                active ? "bg-slate-800 text-slate-100" : "text-slate-400 hover:text-slate-100",
               )}
             >
-              <span className="hidden md:inline">
-                <Kbd>{shiftKeys ? `⇧${meta.key}` : meta.key}</Kbd>
-              </span>
               {meta.label}
             </button>
           );
@@ -300,11 +251,10 @@ export function MicButton({
       aria-label={listening ? "Stop dictation" : "Start dictation"}
       title={listening ? "Stop dictation" : "Dictate your answer"}
       className={cx(
-        "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition-colors",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
+        "flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] transition-colors",
         listening
-          ? "border-rose-400 bg-rose-500/20 text-rose-200 motion-safe:animate-pulse"
-          : "border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700",
+          ? "bg-rose-400 text-on-sky motion-safe:animate-pulse"
+          : "bg-slate-800 text-slate-300 hover:bg-slate-700",
       )}
     >
       {listening ? (
@@ -349,8 +299,8 @@ export function DictationArea({
           value={value}
           onChange={(e) => onValueChange(e.target.value)}
           className={cx(
-            "min-h-36 w-full flex-1 resize-y rounded-lg border border-slate-700 bg-slate-950/60 p-3 text-[15px] leading-relaxed text-slate-100",
-            "placeholder:text-faint focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30 focus:outline-none",
+            "min-h-40 w-full flex-1 resize-y rounded-[14px] border-2 border-transparent bg-slate-900 p-4 text-[18px] leading-normal text-slate-100",
+            "placeholder:text-faint focus:border-sky-400 focus:outline-none",
             className,
           )}
           {...rest}
@@ -372,22 +322,21 @@ export function DictationArea({
 }
 
 export function EmptyState({
-  icon,
   title,
   children,
   action,
 }: {
-  icon: ReactNode;
   title: string;
   children?: ReactNode;
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-slate-700 px-6 py-14 text-center">
-      <div className="text-faint">{icon}</div>
-      <h2 className="text-lg font-semibold text-slate-100">{title}</h2>
+    <div className="flex flex-col items-start gap-4 py-6">
+      <h2 className="max-w-[21em] text-[clamp(29px,3.4vw,46px)] leading-[1.08] font-bold tracking-[-0.03em] text-balance">
+        {title}
+      </h2>
       {children ? (
-        <div className="max-w-md text-sm leading-relaxed text-pretty text-slate-400">
+        <div className="max-w-[34em] text-[18px] leading-normal text-pretty text-slate-400">
           {children}
         </div>
       ) : null}
@@ -406,12 +355,12 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-balance text-slate-50 md:text-2xl">
+        <h1 className="text-[clamp(29px,3vw,42px)] leading-[1.08] font-bold tracking-[-0.03em] text-balance">
           {title}
         </h1>
-        {subtitle ? <p className="mt-1 text-sm text-slate-400">{subtitle}</p> : null}
+        {subtitle ? <p className="mt-2 text-base text-slate-400">{subtitle}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </header>

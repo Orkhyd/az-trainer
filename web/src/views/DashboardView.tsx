@@ -1,39 +1,21 @@
-import {
-  CalendarClock,
-  Crosshair,
-  Flame,
-  Gauge,
-  Search,
-  Swords,
-  TrendingUp,
-  X,
-  Zap,
-} from "lucide-react";
+import { Search, X } from "lucide-react";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import type {
   ConceptProgressItem,
   DashboardData,
   DomainId,
-  DomainProgress,
   MasteryStage,
 } from "../../../shared/types.ts";
-import {
-  Badge,
-  Button,
-  ErrorBanner,
-  PageHeader,
-  Panel,
-  Spinner,
-  StageDots,
-} from "../components/ui.tsx";
+import { DOMAIN_IDS } from "../../../shared/types.ts";
+import { Button, ErrorBanner, PageHeader, Spinner, StageDots } from "../components/ui.tsx";
 import { useApp } from "../lib/appContext.ts";
 import {
   cx,
-  DOMAIN_ACCENT,
   DOMAIN_META,
   formatDate,
   formatDateTime,
-  PACING_META,
+  isDue,
+  isSolid,
   pct,
   readinessPct,
   relativeDue,
@@ -43,301 +25,152 @@ import {
 const STAGES: MasteryStage[] = [1, 2, 3, 4];
 const PASS_LINE = 70;
 
+type Filter = MasteryStage | "due" | "confused";
+
 export function DashboardView() {
   const { dashboard, dashboardError, refreshDashboard } = useApp();
   if (!dashboard) {
     return dashboardError ? (
       <ErrorBanner message={dashboardError} onRetry={() => void refreshDashboard()} />
     ) : (
-      <Spinner label="Loading dashboard…" />
+      <Spinner label="Loading your progress" />
     );
   }
-  return <DashboardContent data={dashboard} />;
+  return <Progress data={dashboard} />;
 }
 
-function DashboardContent({ data }: { data: DashboardData }) {
+function Progress({ data }: { data: DashboardData }) {
   const { navigate } = useApp();
+  const ready = readinessPct(data.readinessScore);
+  const solid = data.concepts.filter(isSolid).length;
   return (
-    <div className="mx-auto w-full max-w-7xl">
+    <div className="mx-auto w-full max-w-[1240px]">
       <PageHeader
-        title="Dashboard"
-        subtitle={`${data.pacing.conceptsMastered} of ${data.pacing.conceptsTotal} concepts exam-ready`}
+        title={
+          ready >= PASS_LINE
+            ? `${ready}% ready. You're above the pass line.`
+            : `${ready}% ready. ${PASS_LINE - ready} points to the pass line.`
+        }
+        subtitle={`${solid} of ${data.concepts.length} concepts are solid.`}
         actions={
-          <Button
-            variant="primary"
-            onClick={() => navigate("study")}
-            icon={<Zap className="h-4 w-4" aria-hidden="true" />}
-          >
-            Study now
-          </Button>
+          <>
+            <Button size="lg" onClick={() => navigate("calibration")}>
+              {data.calibrated ? "Calibrate again" : "Calibrate"}
+            </Button>
+            <Button variant="primary" size="lg" onClick={() => navigate("study")}>
+              Study now
+            </Button>
+          </>
         }
       />
-      <div className="grid gap-4 lg:grid-cols-3">
-        <ReadinessCard score={data.readinessScore} />
-        <PacingCard data={data} />
-        <DueCard data={data} />
-      </div>
-      <div className="mt-4 grid gap-4 md:grid-cols-3">
-        {data.domains.map((d) => (
-          <DomainCard key={d.domainId} domain={d} />
-        ))}
-      </div>
-      <Heatmap concepts={data.concepts} />
+      <ReadyBar value={ready} />
+      <Pace data={data} />
+      <Concepts concepts={data.concepts} />
     </div>
   );
 }
 
-function KpiLabel({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+function ReadyBar({ value }: { value: number }) {
   return (
-    <h2 className="flex items-center gap-2 text-sm font-medium text-slate-300">
-      <span className="text-slate-400">{icon}</span>
-      {children}
-    </h2>
-  );
-}
-
-function ReadinessCard({ score }: { score: number }) {
-  const value = readinessPct(score);
-  const r = 70;
-  const circumference = Math.PI * r;
-  const offset = circumference * (1 - value / 100);
-  const angle = Math.PI * (1 - PASS_LINE / 100);
-  const tx = 90 + Math.cos(angle) * r;
-  const ty = 90 - Math.sin(angle) * r;
-  const passing = value >= PASS_LINE;
-  const arcTone = passing ? "text-emerald-400" : value >= 50 ? "text-sky-400" : "text-amber-400";
-  return (
-    <Panel className="flex flex-col gap-3">
-      <KpiLabel icon={<Gauge className="h-4 w-4" aria-hidden="true" />}>Exam readiness</KpiLabel>
-      <div className="flex items-center gap-4">
-        <svg
-          viewBox="0 0 180 104"
-          className="h-24 w-40 shrink-0"
-          role="img"
-          aria-label={`Readiness ${value}%, pass line ${PASS_LINE}%`}
-        >
-          <path
-            d="M 20 90 A 70 70 0 0 1 160 90"
-            fill="none"
-            className="text-slate-800"
-            stroke="currentColor"
-            strokeWidth="14"
-            strokeLinecap="round"
-          />
-          <path
-            d="M 20 90 A 70 70 0 0 1 160 90"
-            fill="none"
-            className={arcTone}
-            stroke="currentColor"
-            strokeWidth="14"
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            strokeDashoffset={offset}
-            style={{ transition: "stroke-dashoffset 600ms ease" }}
-          />
-          <line
-            x1={90 + Math.cos(angle) * (r - 12)}
-            y1={90 - Math.sin(angle) * (r - 12)}
-            x2={tx + Math.cos(angle) * 12}
-            y2={ty - Math.sin(angle) * 12}
-            className="text-slate-200"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <text
-            x="90"
-            y="86"
-            textAnchor="middle"
-            className="fill-slate-50 tabular-nums"
-            fontSize="30"
-            fontWeight="600"
-          >
-            {value}%
-          </text>
-        </svg>
-        <div className="flex min-w-0 flex-col gap-1 text-sm">
-          <span className={cx("font-semibold", passing ? "text-emerald-300" : "text-amber-300")}>
-            {passing ? "Above the pass line" : `${PASS_LINE - value} pts below the pass line`}
-          </span>
-          <span className="text-pretty text-slate-400">
-            Weighted by official domain weights. Target {PASS_LINE}% or more.
-          </span>
-        </div>
+    <div
+      className="relative mt-2 mb-9"
+      role="img"
+      aria-label={`${value}% ready, the pass line is at ${PASS_LINE}%`}
+    >
+      <div className="h-6 overflow-hidden rounded-md bg-slate-800">
+        <div
+          className={cx("h-full", value >= PASS_LINE ? "bg-emerald-400" : "bg-sky-400")}
+          style={{ width: `${value}%` }}
+        />
       </div>
-    </Panel>
+      <div
+        className="absolute -top-1.5 h-9 border-l-[3px] border-white"
+        style={{ left: `${PASS_LINE}%` }}
+      >
+        <span className="absolute top-9 -translate-x-1/2 text-xs whitespace-nowrap text-slate-300">
+          Pass, {PASS_LINE}%
+        </span>
+      </div>
+    </div>
   );
 }
 
-function PacingCard({ data }: { data: DashboardData }) {
+function paceLine(data: DashboardData): string {
+  const { requiredPerDay, actualPerDay, state } = data.pacing;
+  if (requiredPerDay === null) {
+    return "Set an exam date in Settings to get a pace.";
+  }
+  const need = `The exam needs ${requiredPerDay.toFixed(1)}.`;
+  if (state === "behind") {
+    return `${need} You're behind.`;
+  }
+  return actualPerDay > requiredPerDay ? `${need} You're ahead.` : `${need} You're on track.`;
+}
+
+function Pace({ data }: { data: DashboardData }) {
   const p = data.pacing;
-  const meta = PACING_META[p.state];
   return (
-    <Panel className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <KpiLabel icon={<TrendingUp className="h-4 w-4" aria-hidden="true" />}>
-          6-month pacing
-        </KpiLabel>
-        <Badge className={meta.tone}>{meta.label}</Badge>
-      </div>
-      <div className="flex items-baseline gap-2">
-        <span className="text-4xl font-semibold text-slate-50 tabular-nums">
-          {p.daysRemaining ?? "—"}
-        </span>
-        <span className="text-sm text-slate-400">
-          days left{p.examDate ? ` · exam ${formatDate(p.examDate)}` : ""}
-        </span>
-      </div>
-      <dl className="mt-auto grid grid-cols-3 divide-x divide-slate-800 border-t border-slate-800 pt-3 text-sm tabular-nums">
-        <div className="pr-3">
-          <dt className="text-xs text-slate-400">Required</dt>
-          <dd className="font-semibold text-slate-100">
-            {p.requiredPerDay === null ? "—" : `${p.requiredPerDay.toFixed(2)}/d`}
-          </dd>
-        </div>
-        <div className="px-3">
-          <dt className="text-xs text-slate-400">Actual</dt>
-          <dd
-            className={cx(
-              "font-semibold",
-              p.requiredPerDay !== null && p.actualPerDay < p.requiredPerDay
-                ? "text-amber-300"
-                : "text-emerald-300",
-            )}
-          >
-            {p.actualPerDay.toFixed(2)}/d
-          </dd>
-        </div>
-        <div className="pl-3">
-          <dt className="text-xs text-slate-400">Streak</dt>
-          <dd className="flex items-center gap-1 font-semibold text-orange-300">
-            <Flame className="h-4 w-4" aria-hidden="true" />
-            {p.streakDays}d
-          </dd>
-        </div>
-      </dl>
-    </Panel>
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4">
+      <Figure value={p.daysRemaining === null ? "None" : String(p.daysRemaining)} label="days left">
+        {p.examDate ? `Exam on ${formatDate(p.examDate)}` : "No exam date yet"}
+      </Figure>
+      <Figure value={p.actualPerDay.toFixed(1)} label="new solid concepts a day">
+        {paceLine(data)}
+      </Figure>
+      <Figure value={String(data.dueNow)} label="due now">
+        {data.reviewsToday === 0 ? "None answered today" : `${data.reviewsToday} answered today`}
+      </Figure>
+      <Figure
+        value={String(p.streakDays)}
+        label={p.streakDays === 1 ? "day in a row" : "days in a row"}
+      >
+        {p.streakDays === 0 ? "Answer one to start again" : "Keep it going"}
+      </Figure>
+    </dl>
   );
 }
 
-function DueCard({ data }: { data: DashboardData }) {
-  const { navigate } = useApp();
+function Figure({ value, label, children }: { value: string; label: string; children: ReactNode }) {
   return (
-    <Panel className="flex flex-col gap-3">
-      <KpiLabel icon={<CalendarClock className="h-4 w-4" aria-hidden="true" />}>
-        Due now & today
-      </KpiLabel>
-      <div className="flex items-end gap-6 tabular-nums">
-        <div>
-          <span
-            className={cx(
-              "text-4xl font-semibold",
-              data.dueNow > 0 ? "text-amber-300" : "text-emerald-300",
-            )}
-          >
-            {data.dueNow}
-          </span>
-          <span className="ml-2 text-sm text-slate-400">due now</span>
-        </div>
-        <div>
-          <span className="text-2xl font-semibold text-slate-100">{data.reviewsToday}</span>
-          <span className="ml-2 text-sm text-slate-400">reviews today</span>
-        </div>
-      </div>
-      <div className="mt-auto flex flex-wrap gap-2">
-        <Button size="sm" variant="primary" onClick={() => navigate("study")}>
-          Clear the queue
-        </Button>
-        <Button
-          size="sm"
-          onClick={() => navigate("study", { mode: "confusion" })}
-          icon={<Swords className="h-4 w-4" aria-hidden="true" />}
-        >
-          Crush confusions
-        </Button>
-      </div>
-    </Panel>
+    <div className="flex flex-col">
+      <dt className="order-2 text-base font-semibold">{label}</dt>
+      <dd className="order-1 text-[clamp(34px,3.4vw,48px)] leading-none font-bold tracking-[-0.03em] tabular-nums">
+        {value}
+      </dd>
+      <dd className="order-3 mt-0.5 text-base text-pretty text-slate-400">{children}</dd>
+    </div>
   );
 }
 
-function DomainCard({ domain }: { domain: DomainProgress }) {
-  const meta = DOMAIN_META[domain.domainId];
-  return (
-    <Panel className="flex flex-col gap-3">
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <h2 className="font-semibold text-slate-100">{meta.short}</h2>
-          <p className="text-xs text-pretty text-slate-400">{domain.title}</p>
-        </div>
-        <Badge className={DOMAIN_ACCENT[domain.domainId]}>
-          {domain.weightMin}–{domain.weightMax}%
-        </Badge>
-      </div>
-      <div className="flex items-baseline justify-between">
-        <span className="text-2xl font-semibold text-slate-50 tabular-nums">
-          {pct(domain.masteryRatio)}
-        </span>
-        <span className="text-xs text-slate-400 tabular-nums">
-          {domain.conceptCount} concepts · {domain.dueCount} due
-        </span>
-      </div>
-      <div className="flex h-2.5 overflow-hidden rounded-full bg-slate-800">
-        {STAGES.map((s) =>
-          domain.stageCounts[s] > 0 ? (
-            <div
-              key={s}
-              className={STAGE_META[s].bar}
-              style={{
-                width: `${(domain.stageCounts[s] / Math.max(1, domain.conceptCount)) * 100}%`,
-              }}
-              title={`Stage ${s}: ${domain.stageCounts[s]}`}
-            />
-          ) : null,
-        )}
-      </div>
-      <dl className="grid grid-cols-4 text-xs tabular-nums">
-        {STAGES.map((s) => (
-          <div key={s} className="flex items-baseline gap-1.5" title={STAGE_META[s].name}>
-            <dt className="flex items-center gap-1.5 text-slate-400">
-              <span className={cx("h-2 w-2 rounded-full", STAGE_META[s].bar)} aria-hidden="true" />S
-              {s}
-            </dt>
-            <dd className={cx("font-semibold", STAGE_META[s].text)}>{domain.stageCounts[s]}</dd>
-          </div>
-        ))}
-      </dl>
-    </Panel>
-  );
+function matches(concept: ConceptProgressItem, filter: Filter, now: number): boolean {
+  if (filter === "due") {
+    return isDue(concept, now);
+  }
+  return filter === "confused"
+    ? concept.confusedWithConceptIds.length > 0
+    : concept.stage === filter;
 }
 
-function Heatmap({ concepts }: { concepts: ConceptProgressItem[] }) {
-  const { navigate, conceptTitle } = useApp();
-  const [domainFilter, setDomainFilter] = useState<DomainId | "all">("all");
-  const [stageFilter, setStageFilter] = useState<Set<MasteryStage>>(() => new Set());
+function Concepts({ concepts }: { concepts: ConceptProgressItem[] }) {
+  const [filters, setFilters] = useState<Set<Filter>>(() => new Set());
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return concepts.filter(
-      (c) =>
-        (domainFilter === "all" || c.domainId === domainFilter) &&
-        (stageFilter.size === 0 || stageFilter.has(c.stage)) &&
-        (!q || c.title.toLowerCase().includes(q) || c.conceptId.toLowerCase().includes(q)),
-    );
-  }, [concepts, domainFilter, stageFilter, query]);
-
-  const grouped = useMemo(() => {
-    const map = new Map<DomainId, ConceptProgressItem[]>();
-    for (const c of filtered) {
-      const list = map.get(c.domainId) ?? [];
-      list.push(c);
-      map.set(c.domainId, list);
-    }
-    return [...map.entries()];
-  }, [filtered]);
-
-  const selected = selectedId ? concepts.find((c) => c.conceptId === selectedId) : undefined;
   const now = Date.now();
+  const q = query.trim().toLowerCase();
+  const selected = selectedId ? concepts.find((c) => c.conceptId === selectedId) : undefined;
+
+  const shown = useMemo(() => {
+    const at = Date.now();
+    return new Set(
+      concepts
+        .filter(
+          (c) =>
+            (filters.size === 0 || [...filters].some((f) => matches(c, f, at))) &&
+            (!q || c.title.toLowerCase().includes(q)),
+        )
+        .map((c) => c.conceptId),
+    );
+  }, [concepts, filters, q]);
 
   useEffect(() => {
     if (!selectedId) {
@@ -352,205 +185,244 @@ function Heatmap({ concepts }: { concepts: ConceptProgressItem[] }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [selectedId]);
 
-  const toggleStage = (s: MasteryStage) => {
-    setStageFilter((prev) => {
+  const toggle = (filter: Filter) => {
+    setFilters((prev) => {
       const next = new Set(prev);
-      if (next.has(s)) {
-        next.delete(s);
-      } else {
-        next.add(s);
+      if (!next.delete(filter)) {
+        next.add(filter);
       }
       return next;
     });
   };
 
-  const domainOptions: Array<DomainId | "all"> = [
-    "all",
-    "cloud-concepts",
-    "architecture-services",
-    "management-governance",
-  ];
-
   return (
-    <Panel className="mt-4">
-      <div className="mb-4 flex flex-wrap items-center gap-3">
-        <h2 className="mr-auto text-base font-semibold text-slate-100">
-          Concept heatmap{" "}
-          <span className="text-sm font-normal text-slate-400 tabular-nums">
-            {filtered.length}/{concepts.length}
-          </span>
+    <section className="mt-12" aria-labelledby="concepts-title">
+      <div className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <h2 id="concepts-title" className="text-[26px] font-bold tracking-[-0.02em]">
+          All {concepts.length} concepts
         </h2>
-        <label className="relative flex items-center">
+        <label className="relative flex items-center max-sm:w-full sm:ml-auto">
           <Search
-            className="pointer-events-none absolute left-3 h-4 w-4 text-faint"
+            className="pointer-events-none absolute left-3.5 h-[18px] w-[18px] text-faint"
             aria-hidden="true"
           />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search concepts…"
-            aria-label="Search concepts"
-            className="h-10 w-full rounded-lg border border-slate-700 bg-slate-950/60 pr-3 pl-9 text-sm text-slate-100 placeholder:text-faint focus:border-sky-500 focus:outline-none sm:w-56 max-md:h-11"
+            placeholder="Find a concept"
+            aria-label="Find a concept"
+            className="h-12 w-full rounded-[10px] border-2 border-transparent bg-slate-900 pr-3 pl-10 text-base placeholder:text-faint focus:border-sky-400 focus:outline-none sm:w-64"
           />
         </label>
-      </div>
-      <div className="mb-4 flex flex-wrap gap-2">
-        {domainOptions.map((d) => (
-          <FilterChip key={d} active={domainFilter === d} onClick={() => setDomainFilter(d)}>
-            {d === "all" ? "All domains" : DOMAIN_META[d].short}
+        <fieldset className="flex w-full flex-wrap gap-2">
+          <legend className="sr-only">Show only</legend>
+          <FilterChip active={filters.has("due")} onClick={() => toggle("due")}>
+            <Swatch className="bg-amber-300" />
+            Due now
           </FilterChip>
-        ))}
-        <span className="mx-1 hidden w-px bg-slate-800 sm:block" aria-hidden="true" />
-        {STAGES.map((s) => (
-          <FilterChip key={s} active={stageFilter.has(s)} onClick={() => toggleStage(s)}>
-            <span className={cx("h-2.5 w-2.5 rounded-sm", STAGE_META[s].bar)} aria-hidden="true" />S
-            {s} {STAGE_META[s].name}
-          </FilterChip>
-        ))}
-      </div>
-
-      <div className="flex flex-col gap-4 lg:flex-row">
-        <div className="flex min-w-0 flex-1 flex-col gap-4">
-          {grouped.length === 0 ? (
-            <p className="py-8 text-center text-sm text-faint">No concept matches.</p>
-          ) : null}
-          {grouped.map(([domainId, items]) => (
-            <div key={domainId}>
-              <h3 className="mb-2 text-sm font-medium text-slate-300">
-                {DOMAIN_META[domainId].short}{" "}
-                <span className="font-normal text-slate-400 tabular-nums">{items.length}</span>
-              </h3>
-              <div className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-1.5">
-                {items.map((c) => {
-                  const due = c.dueAt !== null && new Date(c.dueAt).getTime() <= now;
-                  const confused = c.confusedWithConceptIds.length > 0;
-                  return (
-                    <button
-                      key={c.conceptId}
-                      type="button"
-                      onClick={() => setSelectedId(c.conceptId)}
-                      title={`${c.title} · S${c.stage}${due ? " · due" : ""}`}
-                      aria-label={`${c.title}, stage ${c.stage}${due ? ", due" : ""}`}
-                      aria-pressed={selectedId === c.conceptId}
-                      className={cx(
-                        "relative aspect-square min-h-11 rounded-md border transition-colors md:min-h-0",
-                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300",
-                        STAGE_META[c.stage].cell,
-                        selectedId === c.conceptId && "ring-2 ring-sky-300",
-                        c.reviewCount === 0 && "opacity-60",
-                      )}
-                    >
-                      {due ? (
-                        <span className="absolute top-1 left-1 h-1.5 w-1.5 rounded-full bg-amber-300" />
-                      ) : null}
-                      {confused ? (
-                        <span className="absolute right-1 bottom-1 h-1.5 w-1.5 rounded-full bg-rose-400" />
-                      ) : null}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+          {STAGES.map((s) => (
+            <FilterChip key={s} active={filters.has(s)} onClick={() => toggle(s)}>
+              <Swatch className={STAGE_META[s].map} />
+              {STAGE_META[s].name}
+            </FilterChip>
           ))}
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400">
-            <span className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-300" />
-              due
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
-              active confusion
-            </span>
-            <span>faded = never reviewed</span>
-          </div>
-        </div>
+          <FilterChip active={filters.has("confused")} onClick={() => toggle("confused")}>
+            <span className="h-2.5 w-2.5 rounded-full bg-rose-400" aria-hidden="true" />
+            Mixed up
+          </FilterChip>
+        </fieldset>
+      </div>
 
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="flex min-w-0 flex-col gap-7">
+          {shown.size === 0 ? (
+            <p className="text-base text-slate-400">No concept matches.</p>
+          ) : null}
+          {DOMAIN_IDS.map((domainId) => (
+            <DomainGrid
+              key={domainId}
+              domainId={domainId}
+              items={concepts.filter((c) => c.domainId === domainId)}
+              shown={shown}
+              selectedId={selectedId}
+              onSelect={setSelectedId}
+              now={now}
+            />
+          ))}
+        </div>
         {selected ? (
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label="Close details"
-            onClick={() => setSelectedId(null)}
-            className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+          <ConceptSheet
+            concept={selected}
+            now={now}
+            onSelect={setSelectedId}
+            onClose={() => setSelectedId(null)}
           />
-        ) : null}
-        {selected ? (
-          <aside
-            aria-label={`${selected.title} details`}
-            className="fixed inset-x-0 bottom-0 z-50 max-h-[75dvh] overflow-y-auto rounded-t-2xl border border-slate-700 bg-slate-900 p-5 shadow-2xl shadow-black/60 lg:static lg:z-auto lg:max-h-none lg:w-80 lg:shrink-0 lg:self-start lg:rounded-none lg:border-0 lg:border-l lg:border-slate-800 lg:bg-transparent lg:py-0 lg:pr-0 lg:pl-5 lg:shadow-none max-lg:pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
-          >
-            <div className="mb-3 flex items-start gap-2">
-              <div className="flex-1">
-                <Badge className={DOMAIN_ACCENT[selected.domainId]}>
-                  {DOMAIN_META[selected.domainId].short}
-                </Badge>
-                <h3 className="mt-2 text-base font-semibold text-slate-50">{selected.title}</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedId(null)}
-                className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-800 md:h-9 md:w-9"
-                aria-label="Close details"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="mb-4 flex items-center gap-2">
-              <StageDots stage={selected.stage} />
-              <span className={cx("text-sm", STAGE_META[selected.stage].text)}>
-                {STAGE_META[selected.stage].name}
-              </span>
-            </div>
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-slate-800 pt-4 text-sm">
-              <Detail label="Due">{relativeDue(selected.dueAt, now)}</Detail>
-              <Detail label="Last review">{formatDateTime(selected.lastReviewedAt)}</Detail>
-              <Detail label="Reviews">{selected.reviewCount}</Detail>
-              <Detail label="Lapses">
-                <span className={selected.lapseCount > 0 ? "text-amber-300" : undefined}>
-                  {selected.lapseCount}
-                </span>
-              </Detail>
-              <Detail label="Recall odds">
-                {selected.retrievability === null ? "—" : pct(selected.retrievability)}
-              </Detail>
-              <Detail label="Due date">{formatDate(selected.dueAt)}</Detail>
-            </dl>
-            {selected.confusedWithConceptIds.length > 0 ? (
-              <div className="mt-4">
-                <h4 className="mb-2 text-sm font-medium text-rose-300">Confused with</h4>
-                <ul className="flex flex-wrap gap-1.5">
-                  {selected.confusedWithConceptIds.map((id) => (
-                    <li key={id}>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedId(id)}
-                        className="min-h-9 rounded-md border border-rose-500/40 bg-rose-500/10 px-2 text-xs text-rose-200 hover:bg-rose-500/20 max-md:min-h-11"
-                      >
-                        {conceptTitle(id)}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-            <Button
-              variant="primary"
-              className="mt-5 w-full"
-              onClick={() => navigate("study", { conceptId: selected.conceptId })}
-              icon={<Crosshair className="h-4 w-4" aria-hidden="true" />}
-            >
-              Drill Now
-            </Button>
-          </aside>
         ) : (
-          <p className="hidden w-80 shrink-0 self-stretch border-l border-slate-800 pl-5 text-sm text-pretty text-slate-400 lg:block">
-            Select a concept tile to see its stage, schedule, lapses and confusions.
+          <p className="hidden rounded-[14px] bg-slate-900 p-6 text-base text-pretty text-slate-400 lg:block">
+            Pick a square to see the concept, when it comes back, and what you take it for.
           </p>
         )}
       </div>
-    </Panel>
+    </section>
   );
+}
+
+function DomainGrid({
+  domainId,
+  items,
+  shown,
+  selectedId,
+  onSelect,
+  now,
+}: {
+  domainId: DomainId;
+  items: ConceptProgressItem[];
+  shown: Set<string>;
+  selectedId: string | null;
+  onSelect: (id: string) => void;
+  now: number;
+}) {
+  const visible = items.filter((c) => shown.has(c.conceptId));
+  if (visible.length === 0) {
+    return null;
+  }
+  return (
+    <div>
+      <h3 className="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-4 text-[18px] font-semibold">
+        {DOMAIN_META[domainId].short}
+        <span className="text-base font-normal text-slate-400 tabular-nums">
+          {items.filter(isSolid).length} of {items.length} solid, {DOMAIN_META[domainId].weight} of
+          the exam
+        </span>
+      </h3>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-1.5">
+        {visible.map((c) => {
+          const due = isDue(c, now);
+          const confused = c.confusedWithConceptIds.length > 0;
+          return (
+            <button
+              key={c.conceptId}
+              type="button"
+              onClick={() => onSelect(c.conceptId)}
+              title={c.title}
+              aria-label={[
+                c.title,
+                c.reviewCount === 0 ? "not started" : STAGE_META[c.stage].name.toLowerCase(),
+                due ? "due now" : null,
+                confused ? "mixed up" : null,
+              ]
+                .filter(Boolean)
+                .join(", ")}
+              aria-pressed={selectedId === c.conceptId}
+              className={cx(
+                "relative h-11 rounded-md transition-[filter] hover:brightness-125",
+                due
+                  ? "bg-amber-300"
+                  : c.reviewCount === 0
+                    ? "bg-slate-800"
+                    : STAGE_META[c.stage].map,
+                selectedId === c.conceptId && "outline-3 outline-offset-2 outline-white",
+              )}
+            >
+              {confused ? (
+                <span className="absolute right-1 bottom-1 h-3 w-3 rounded-full border-2 border-slate-950 bg-rose-400" />
+              ) : null}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function ConceptSheet({
+  concept,
+  now,
+  onSelect,
+  onClose,
+}: {
+  concept: ConceptProgressItem;
+  now: number;
+  onSelect: (id: string) => void;
+  onClose: () => void;
+}) {
+  const { navigate, conceptTitle } = useApp();
+  return (
+    <>
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label="Close details"
+        onClick={onClose}
+        className="fixed inset-0 z-40 bg-black/60 lg:hidden"
+      />
+      <aside
+        aria-label={`${concept.title} details`}
+        className="flex flex-col gap-4 bg-slate-900 p-5 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-50 max-lg:max-h-[80dvh] max-lg:overflow-y-auto max-lg:rounded-t-[18px] max-lg:pb-[calc(1.25rem+env(safe-area-inset-bottom))] lg:sticky lg:top-4 lg:rounded-[14px] lg:p-6"
+      >
+        <div className="flex items-start gap-3">
+          <h3 className="flex-1 text-[23px] leading-tight font-bold tracking-[-0.02em] text-balance">
+            {concept.title}
+          </h3>
+          <button
+            type="button"
+            onClick={onClose}
+            className="-mt-2 -mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-800 hover:text-slate-100"
+            aria-label="Close details"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="flex items-center gap-3 text-base font-semibold">
+          <StageDots stage={concept.stage} />
+          {concept.reviewCount === 0 ? "Not started" : STAGE_META[concept.stage].name}
+        </div>
+        <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 text-base tabular-nums">
+          <Detail label="Comes back">{relativeDue(concept.dueAt, now)}</Detail>
+          <Detail label="Last seen">
+            {concept.lastReviewedAt ? formatDateTime(concept.lastReviewedAt) : "Never"}
+          </Detail>
+          <Detail label="Answered">
+            {concept.reviewCount} times, {concept.lapseCount} missed
+          </Detail>
+          {concept.retrievability === null ? null : (
+            <Detail label="Chance you know it">{pct(concept.retrievability)}</Detail>
+          )}
+        </dl>
+        {concept.confusedWithConceptIds.length > 0 ? (
+          <div>
+            <h4 className="mb-2 text-base font-semibold text-rose-300">You take it for</h4>
+            <ul className="flex flex-wrap gap-1.5">
+              {concept.confusedWithConceptIds.map((id) => (
+                <li key={id}>
+                  <button
+                    type="button"
+                    onClick={() => onSelect(id)}
+                    className="min-h-11 rounded-lg bg-slate-800 px-3.5 text-left text-base font-semibold hover:bg-slate-700"
+                  >
+                    {conceptTitle(id)}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        <Button
+          variant="primary"
+          size="lg"
+          className="w-full"
+          onClick={() => navigate("study", { conceptId: concept.conceptId })}
+        >
+          Practise this one
+        </Button>
+      </aside>
+    </>
+  );
+}
+
+function Swatch({ className }: { className: string }) {
+  return <span className={cx("h-3.5 w-3.5 rounded-[3px]", className)} aria-hidden="true" />;
 }
 
 function FilterChip({
@@ -568,10 +440,10 @@ function FilterChip({
       aria-pressed={active}
       onClick={onClick}
       className={cx(
-        "flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors max-md:min-h-11",
+        "flex min-h-11 items-center gap-2 rounded-lg px-3.5 text-base font-semibold transition-colors",
         active
-          ? "border-sky-400 bg-sky-500/15 text-sky-100"
-          : "border-slate-700 bg-slate-900 text-slate-400 hover:text-slate-200",
+          ? "bg-slate-100 text-on-sky"
+          : "bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-slate-100",
       )}
     >
       {children}
@@ -581,9 +453,9 @@ function FilterChip({
 
 function Detail({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div>
-      <dt className="text-xs text-slate-400">{label}</dt>
-      <dd className="font-medium text-slate-100 tabular-nums">{children}</dd>
-    </div>
+    <>
+      <dt className="text-slate-400">{label}</dt>
+      <dd className="font-semibold">{children}</dd>
+    </>
   );
 }

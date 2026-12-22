@@ -18,7 +18,13 @@ import type {
   SyllabusData,
 } from "../shared/types.ts";
 import { createAppHandle } from "./app.ts";
-import { type AnswerKey, generateLocalCard, gradeLocalFreeText, gradeObjective } from "./cards.ts";
+import {
+  type AnswerKey,
+  explainObjective,
+  generateLocalCard,
+  gradeLocalFreeText,
+  gradeObjective,
+} from "./cards.ts";
 import { allocateByWeight, buildCatalog } from "./catalog.ts";
 import { type AppConfig, loadConfig } from "./config.ts";
 import type { AppContext } from "./context.ts";
@@ -680,6 +686,62 @@ describe("local deterministic card engine", () => {
     );
     expect(wrongDrill.correct).toBe(false);
     expect(wrongDrill.misconceptionTag).toMatch(/^confused-with:/);
+  });
+
+  test("each answer explains itself once the card is graded", () => {
+    const mcq = generateLocalCard(catalog, spec("exam_mcq", 0));
+    if (mcq.card.format !== "exam_mcq" || mcq.answerKey.format !== "exam_mcq") {
+      throw new Error("bad card");
+    }
+    const single = explainObjective(catalog, mcq.card, mcq.answerKey);
+    if (single?.format !== "exam_mcq") {
+      throw new Error("bad breakdown");
+    }
+    expect(single.options.map((o) => o.id)).toEqual(mcq.card.options.map((o) => o.id));
+    expect(single.options.filter((o) => o.correct).map((o) => o.id)).toEqual(
+      mcq.answerKey.correctOptionIds,
+    );
+    expect(single.explanation).toBeNull();
+    for (const option of single.options) {
+      const text = mcq.card.options.find((o) => o.id === option.id)?.text ?? "";
+      expect(option.why).toBeTruthy();
+      expect(option.why?.startsWith(`${text}:`)).toBe(false);
+    }
+
+    const multi = generateLocalCard(catalog, spec("exam_mcq", 2));
+    if (multi.answerKey.format !== "exam_mcq") {
+      throw new Error("bad key");
+    }
+    const several = explainObjective(catalog, multi.card, multi.answerKey);
+    if (several?.format !== "exam_mcq") {
+      throw new Error("bad breakdown");
+    }
+    expect(several.explanation).toBe(multi.answerKey.explanation);
+    expect(several.options.filter((o) => o.correct).every((o) => o.why === null)).toBe(true);
+    expect(
+      several.options.filter((o) => !o.correct).every((o) => o.why?.startsWith("This describes ")),
+    ).toBe(true);
+
+    const yn = generateLocalCard(catalog, spec("yes_no_triplet", 3));
+    if (yn.answerKey.format !== "yes_no_triplet") {
+      throw new Error("bad key");
+    }
+    const triplet = explainObjective(catalog, yn.card, yn.answerKey);
+    if (triplet?.format !== "yes_no_triplet") {
+      throw new Error("bad breakdown");
+    }
+    expect(triplet.statements.map((s) => s.answer)).toEqual([...yn.answerKey.answers]);
+    expect(triplet.statements.every((s) => (s.why === null) === s.answer)).toBe(true);
+
+    const drill = generateLocalCard(catalog, spec("contrast_drill", 0));
+    if (drill.answerKey.format !== "contrast_drill") {
+      throw new Error("bad key");
+    }
+    expect(explainObjective(catalog, drill.card, drill.answerKey)).toEqual({
+      format: "contrast_drill",
+      mapping: drill.answerKey.mapping,
+      explanation: drill.answerKey.explanation,
+    });
   });
 
   test("free-text grading covers key points and asks one Socratic follow-up when partial", () => {

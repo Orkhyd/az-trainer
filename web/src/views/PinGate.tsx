@@ -1,4 +1,3 @@
-import { KeyRound, Lock } from "lucide-react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import type { AuthStatus } from "../../../shared/types.ts";
 import { Button } from "../components/ui.tsx";
@@ -38,17 +37,10 @@ export function PinGate({ onAuthenticated }: { onAuthenticated: (status: AuthSta
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-slate-950 px-4">
-      <form
-        onSubmit={submit}
-        className="w-full max-w-sm rounded-2xl border border-slate-800 bg-slate-900/80 p-6 shadow-2xl shadow-black/40"
-      >
+      <form onSubmit={submit} className="w-full max-w-sm rounded-[18px] bg-slate-900 p-7">
         <div className="mb-6 flex flex-col items-center gap-3 text-center">
           <img src="/icon.svg" alt="" className="h-14 w-14 rounded-xl" />
-          <h1 className="text-lg font-semibold text-slate-50">AZ-900 Adaptive Trainer</h1>
-          <p className="flex items-center gap-1.5 text-sm text-slate-400">
-            <Lock className="h-4 w-4" aria-hidden="true" />
-            Enter your PIN to continue
-          </p>
+          <h1 className="text-[26px] font-bold tracking-[-0.02em]">Enter your PIN</h1>
         </div>
         <label htmlFor="pin" className="sr-only">
           PIN
@@ -61,7 +53,7 @@ export function PinGate({ onAuthenticated }: { onAuthenticated: (status: AuthSta
           autoComplete="current-password"
           value={pin}
           onChange={(e) => setPin(e.target.value)}
-          className="mb-3 h-12 w-full rounded-lg border border-slate-700 bg-slate-950 px-4 text-center font-mono text-xl tracking-[0.5em] text-slate-50 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30 focus:outline-none"
+          className="mb-3 h-14 w-full rounded-[10px] border-2 border-slate-700 bg-slate-950 px-4 text-center text-2xl tracking-[0.4em] focus:border-sky-400 focus:outline-none"
           placeholder="••••"
         />
         {error ? (
@@ -76,7 +68,6 @@ export function PinGate({ onAuthenticated }: { onAuthenticated: (status: AuthSta
           className="w-full"
           loading={busy}
           disabled={!pin.trim()}
-          icon={<KeyRound className="h-4 w-4" aria-hidden="true" />}
         >
           Unlock
         </Button>

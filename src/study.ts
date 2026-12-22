@@ -1,4 +1,5 @@
 import type {
+  AnswerBreakdown,
   CardFormat,
   ConfidenceLevel,
   FollowUpRequest,
@@ -8,7 +9,7 @@ import type {
   StudyCard,
   SubmitAnswerRequest,
 } from "../shared/types.ts";
-import { type CardSpec, gradeObjective, type ObjectiveKey } from "./cards.ts";
+import { type CardSpec, explainObjective, gradeObjective, type ObjectiveKey } from "./cards.ts";
 import { requireConcept } from "./catalog.ts";
 import type { AppContext } from "./context.ts";
 import { isStudyCardFreeText } from "./gemini.ts";
@@ -190,6 +191,7 @@ interface Outcome {
   confusedWithConceptId: string | null;
   elapsedMs: number;
   status: CardStatus;
+  breakdown: AnswerBreakdown | null;
 }
 
 function confusionPartner(card: StudyCard): string | null {
@@ -274,6 +276,7 @@ function finalizeReview(ctx: AppContext, row: ActiveCard, outcome: Outcome): Gra
     nextDueAt: next.dueAt,
     intervalDays: comp.intervalDays,
     conceptLearnUrl: concept.learnUrl,
+    breakdown: outcome.breakdown,
   };
 }
 
@@ -342,6 +345,7 @@ export async function submitAnswer(
         nextDueAt: state?.dueAt ?? ctx.now().toISOString(),
         intervalDays: 0,
         conceptLearnUrl: concept.learnUrl,
+        breakdown: null,
       };
     }
     return finalizeReview(ctx, row, {
@@ -355,12 +359,14 @@ export async function submitAnswer(
       confusedWithConceptId: grade.confusedWithConceptId,
       elapsedMs: req.elapsedMs,
       status: "graded",
+      breakdown: null,
     });
   }
   if (row.answerKey.format === "mental_model" || row.answerKey.format === "adversarial_trap") {
     throw new HttpError(500, "Corrupted answer key");
   }
-  const grade = gradeObjective(ctx.catalog, card, row.answerKey as ObjectiveKey, answer);
+  const key: ObjectiveKey = row.answerKey;
+  const grade = gradeObjective(ctx.catalog, card, key, answer);
   return finalizeReview(ctx, row, {
     correct: grade.correct,
     score: grade.score,
@@ -372,6 +378,7 @@ export async function submitAnswer(
     confusedWithConceptId: grade.confusedWithConceptId,
     elapsedMs: req.elapsedMs,
     status: "graded",
+    breakdown: explainObjective(ctx.catalog, card, key),
   });
 }
 
@@ -411,5 +418,6 @@ export async function submitFollowUp(ctx: AppContext, req: FollowUpRequest): Pro
     confusedWithConceptId: grade.confusedWithConceptId ?? pending.confusedWithConceptId,
     elapsedMs: pending.elapsedMs,
     status: "followup_done",
+    breakdown: null,
   });
 }

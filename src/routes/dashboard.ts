@@ -35,6 +35,7 @@ export function buildDashboard(ctx: AppContext): DashboardData {
     return {
       conceptId: c.id,
       domainId: c.domainId,
+      objective: c.objective,
       title: c.title,
       stage: s?.stage ?? 1,
       dueAt: s?.dueAt ?? null,
